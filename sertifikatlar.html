@@ -1,21 +1,448 @@
-<!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sertifikatlar — {ism}</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<!DOCTYPE html><html lang="uz" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sertifikatlar — Ism Familiya · Huquqshunos Ekspert</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A35B',
+        'on-primary': '#0B0F17',
+        'primary-hover': '#E0BE7A',
+        'primary-container': '#271900',
+        'on-primary-container': '#E0BE7A',
+        'surface': '#0B0F17',
+        'on-surface': '#EDE6D8',
+        'surface-alt': '#111723',
+        'surface-card': '#141A26',
+        'on-surface-muted': '#A3A8B2',
+        'border-subtle': '#272C37',
+        'border-gold': '#C9A35B',
+        'success': '#4ADE80',
+        'success-container': '#0B2917',
+        'warning': '#FBBF24',
+        'warning-container': '#2B1E06',
+        'error': '#F87171',
+        'error-container': '#2E0E12',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '2.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body, .font-display, .font-headline, .font-title {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
 </head>
-<body>
-<header class="nav" id="nav"></header>
-<div class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Bosh sahifa</a> / Sertifikatlar</div><h1>Sertifikatlar</h1></div></div>
-<section style="padding-top:40px">
-  <div class="wrap">
-    <div class="toolbar"><div class="chips" id="chips"></div><input class="search" id="q" placeholder="Qidirish..."></div>
-    <div class="grid g3" id="grid"></div>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-border-subtle">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+          <svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path d="M18 2L33 7.5V19.5C33 28.8 26.6 35.9 18 38.5C9.4 35.9 3 28.8 3 19.5V7.5L18 2Z" stroke="#C9A35B" stroke-width="1.5" fill="#141A26"></path>
+            <path d="M18 5.5L29.5 9.8V19.3C29.5 26.8 24.4 32.6 18 34.8C11.6 32.6 6.5 26.8 6.5 19.3V9.8L18 5.5Z" stroke="#C9A35B" stroke-opacity="0.35" stroke-width="1"></path>
+            <text x="18" y="24" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600" letter-spacing="1">IF</text>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase tracking-wider leading-none">ISM FAMILIYA</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted leading-tight">Huquqshunos · Ekspert</span>
+          </div>
+        </a>
+
+        <nav aria-label="Asosiy navigatsiya" class="hidden xl:flex items-center gap-6">
+          <a href="index.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Bosh sahifa</a>
+          <a href="index.html#men-haqimda" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Men haqimda</a>
+          <a href="faoliyat.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Faoliyat</a>
+          <a href="maqolalar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Maqolalar</a>
+          <a href="video.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Video</a>
+          <a href="sertifikatlar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface border-b-2 border-primary py-1 whitespace-nowrap">Sertifikatlar</a>
+          <a href="index.html#kontaktlar" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Kontaktlar</a>
+        </nav>
+
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex flex-col items-end">
+            <a href="tel:+998712004500" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">+998 71 200 45 00</a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted whitespace-nowrap">Har kuni 9:00 – 18:00</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-1.5 border-l border-border-subtle pl-4" role="group" aria-label="Tilni tanlash">
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">UZ</button>
+            <span class="text-border-subtle">|</span>
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface uppercase transition-colors duration-state-change">RU</button>
+            <span class="text-border-subtle">|</span>
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface uppercase transition-colors duration-state-change">EN</button>
+          </div>
+
+          <a href="index.html#kontaktlar" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-primary rounded border border-border-gold hover:bg-primary-container hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Bog&#39;lanish</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HEADER + TYPE TABS -->
+      <section class="bg-surface-alt border-b border-border-subtle py-14">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-8">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-on-surface-muted">
+            <a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-primary transition-colors duration-state-change">Bosh sahifa</a>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Sertifikatlar</span>
+          </nav>
+
+          <div class="flex flex-col gap-2 max-w-4xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">SERTIFIKATLAR VA MUKOFOTLAR</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-2xl">
+              Xalqaro arbitraj, mediatsiya, malaka oshirish kurslari va davlat mukofotlari guvohnomalari. Kattalashtirish uchun kartani bosing.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Sertifikat turi bo&#39;yicha filtr">
+            <button type="button" data-type="all" aria-pressed="true" class="cert-tab px-4 py-2 rounded bg-primary text-on-primary border border-border-gold transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Barchasi</span>
+            </button>
+            <button type="button" data-type="malaka" aria-pressed="false" class="cert-tab px-4 py-2 rounded bg-surface-card text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Malaka oshirish</span>
+            </button>
+            <button type="button" data-type="xalqaro" aria-pressed="false" class="cert-tab px-4 py-2 rounded bg-surface-card text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Xalqaro</span>
+            </button>
+            <button type="button" data-type="mukofot" aria-pressed="false" class="cert-tab px-4 py-2 rounded bg-surface-card text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Mukofotlar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 FRAMED CERTIFICATE CARDS -->
+      <section class="bg-surface py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+
+            <!-- 1 -->
+            <button type="button" data-type="xalqaro" data-title="Xalqaro tijorat arbitraji" data-issuer="Toshkent xalqaro arbitraj markazi (TIAC)" data-year="2024" data-code="TIAC-2024-089" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">military_tech</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2024</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Xalqaro arbitraj</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">Toshkent xalqaro arbitraj markazi</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 2 -->
+            <button type="button" data-type="mukofot" data-title="Adliya a&#39;lochisi ko&#39;krak nishoni" data-issuer="O&#39;zbekiston Respublikasi Adliya vazirligi" data-year="2022" data-code="AV-2022-412" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">workspace_premium</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2022</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Adliya a&#39;lochisi</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">O&#39;zbekiston Respublikasi Adliya vazirligi</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 3 -->
+            <button type="button" data-type="malaka" data-title="Professional mediator guvohnomasi" data-issuer="Yuristlar malakasini oshirish markazi" data-year="2021" data-code="YMOM-2021-118" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2021</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Mediator guvohnomasi</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">Yuristlar malakasini oshirish markazi</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 4 -->
+            <button type="button" data-type="xalqaro" data-title="Korporativ boshqaruv va komplayens" data-issuer="Xalqaro huquq va biznes akademiyasi" data-year="2019" data-code="ILBA-2019-774" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">school</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2019</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Komplayens sertifikati</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">Xalqaro huquq va biznes akademiyasi</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 5 -->
+            <button type="button" data-type="xalqaro" data-title="Investitsiya huquqi va M&amp;A bitimlari" data-issuer="London Law &amp; Finance Institute" data-year="2023" data-code="LLFI-2023-305" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">public</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2023</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Investitsiya huquqi</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">London huquq va moliya instituti</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 6 -->
+            <button type="button" data-type="mukofot" data-title="Yilning eng faol huquqshunosi" data-issuer="O&#39;zbekiston Advokatlar palatasi" data-year="2024" data-code="OAP-2024-019" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">emoji_events</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2024</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Yil huquqshunosi</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">O&#39;zbekiston Advokatlar palatasi</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 7 -->
+            <button type="button" data-type="malaka" data-title="Iqtisodiy sudlovda elektron tizimlar" data-issuer="Sudyalar oliy maktabi" data-year="2020" data-code="SOM-2020-540" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">gavel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2020</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Iqtisodiy sudlov</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">Sudyalar oliy maktabi dasturi</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- 8 -->
+            <button type="button" data-type="malaka" data-title="Soliq huquqi va audit ekspertizasi" data-issuer="Toshkent davlat yuridik universiteti" data-year="2018" data-code="TDYU-2018-231" class="cert-card text-left bg-surface-card border border-border-gold rounded p-2 flex flex-col hover:bg-surface-alt transition-colors duration-state-change">
+              <div class="border border-border-subtle rounded-sm p-5 flex flex-col justify-between gap-6 flex-1 w-full">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2018</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Soliq huquqi</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">Toshkent davlat yuridik universiteti</p>
+                </div>
+              </div>
+            </button>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" class="hidden fixed inset-0 z-50 bg-surface/90 flex items-center justify-center p-6">
+      <div class="bg-surface-card border border-border-gold rounded p-2 max-w-xl w-full">
+        <div class="border border-border-subtle rounded-sm p-8 flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-border-subtle pb-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">workspace_premium</span>
+              <span id="lb-year" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tabular-nums">2024</span>
+            </div>
+            <button id="lb-close" type="button" aria-label="Yopish" class="w-10 h-10 rounded-full bg-surface border border-border-subtle text-on-surface hover:border-border-gold hover:text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-2 text-center py-6">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Rasmiy guvohnoma</span>
+            <h2 id="lb-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Xalqaro tijorat arbitraji</h2>
+            <p id="lb-issuer" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Toshkent xalqaro arbitraj markazi (TIAC)</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-border-subtle pt-4">
+            <span id="lb-code" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Ro&#39;yxat raqami: TIAC-2024-089</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Tasdiqlangan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-border-subtle relative overflow-hidden pt-16 pb-10">
+      <svg aria-hidden="true" width="280" height="220" viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none select-none absolute -bottom-8 right-10 opacity-5">
+        <text x="140" y="185" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="210" font-weight="700" letter-spacing="8">IF</text>
+      </svg>
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10 flex flex-col gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+                <path d="M18 2L33 7.5V19.5C33 28.8 26.6 35.9 18 38.5C9.4 35.9 3 28.8 3 19.5V7.5L18 2Z" stroke="#C9A35B" stroke-width="1.5" fill="#141A26"></path>
+                <text x="18" y="24" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600" letter-spacing="1">IF</text>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase tracking-wider leading-none">ISM FAMILIYA</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Huquqshunos · Ekspert</span>
+              </div>
+            </div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary italic">&#34;Qonun — hamma uchun teng&#34;</p>
+          </div>
+          <div class="lg:col-span-2 flex flex-col gap-4">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Navigatsiya</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Bosh sahifa</a></li>
+              <li><a href="maqolalar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Maqolalar</a></li>
+              <li><a href="video.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Video</a></li>
+              <li><a href="sertifikatlar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Sertifikatlar</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Bo&#39;limlar</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Adliya tizimi</a></li>
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Sud tizimi</a></li>
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Biznes ombudsman</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Kontaktlar</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">call</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">+998 71 200 45 00</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">mail</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">info@huquq-ekspert.uz</span></li>
+              <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-body-md mt-0.5" aria-hidden="true">location_on</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Toshkent sh., Amir Temur shoh ko&#39;chasi, 107B</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-border-subtle pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026. Barcha huquqlar himoyalangan.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Toshkent · O&#39;zbekiston</p>
+        </div>
+      </div>
+    </footer>
   </div>
-</section>
-<footer id="footer"></footer>
-<script src="assets/js/app.js"></script>
-<script>archivePage('sertifikatlar');</script>
-</body>
-</html>
+
+  <script>window.PAGE="sertifikatlar";</script><script src="assets/js/stitch-data.js"></script>
+<script>
+    const cTabs = document.querySelectorAll('.cert-tab');
+    const cCards = document.querySelectorAll('.cert-card');
+    const lb = document.getElementById('cert-lightbox');
+    const lbTitle = document.getElementById('lb-title');
+    const lbIssuer = document.getElementById('lb-issuer');
+    const lbYear = document.getElementById('lb-year');
+    const lbCode = document.getElementById('lb-code');
+    const lbClose = document.getElementById('lb-close');
+
+    cTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.getAttribute('data-type');
+        cTabs.forEach((t) => {
+          const isMatch = t === tab;
+          t.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          t.classList.toggle('bg-primary', isMatch);
+          t.classList.toggle('text-on-primary', isMatch);
+          t.classList.toggle('border-border-gold', isMatch);
+          t.classList.toggle('bg-surface-card', !isMatch);
+          t.classList.toggle('text-on-surface-muted', !isMatch);
+          t.classList.toggle('border-border-subtle', !isMatch);
+        });
+        cCards.forEach((c) => {
+          c.classList.toggle('hidden', selected !== 'all' && c.getAttribute('data-type') !== selected);
+        });
+      });
+    });
+
+    cCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (lbTitle) lbTitle.textContent = card.getAttribute('data-title') || '';
+        if (lbIssuer) lbIssuer.textContent = card.getAttribute('data-issuer') || '';
+        if (lbYear) lbYear.textContent = card.getAttribute('data-year') || '';
+        if (lbCode) lbCode.textContent = "Ro'yxat raqami: " + (card.getAttribute('data-code') || '');
+        if (lb) lb.classList.remove('hidden');
+      });
+    });
+
+    if (lbClose && lb) {
+      lbClose.addEventListener('click', () => lb.classList.add('hidden'));
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) lb.classList.add('hidden');
+      });
+    }
+  </script>
+
+
+<script>window.stitchAfter && stitchAfter();</script>
+</body></html>

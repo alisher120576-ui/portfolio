@@ -1,222 +1,421 @@
-<!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Admin panel</title>
-<link rel="stylesheet" href="../assets/css/style.css">
-<style>
-body{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-aside{background:#080b11;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
-aside .logo{margin-bottom:30px}
-aside button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:#cfc8ba;padding:11px 12px;font:500 13px var(--sans);cursor:pointer;text-align:left;border-left:2px solid transparent}
-aside button.on,aside button:hover{color:var(--gold);background:#141A26;border-left-color:var(--gold)}
-main{padding:28px 34px;overflow:auto}
-h1{font-family:var(--serif);font-size:32px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:22px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
-.kpi{background:var(--card);border:1px solid var(--line);padding:20px}
-.kpi b{font-family:var(--serif);font-size:40px;display:block;line-height:1}
-.kpi span{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px}
-th{text-align:left;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:12px;border-bottom:1px solid var(--line)}
-td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:hover td{background:#18202E}
-.badge{display:inline-block;padding:3px 9px;font-size:11px;font-weight:600;border-radius:2px;white-space:nowrap}
-.b-red{background:#E06B5B22;color:var(--red)}.b-amber{background:#E0A84B22;color:var(--amber)}.b-green{background:#5BBE8A22;color:var(--green)}.b-gray{background:#ffffff10;color:var(--muted)}
-.row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line-gold);padding:22px;margin-bottom:22px}
-.f label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
-.f label.w{grid-column:1/-1}
-.f input,.f select,.f textarea{background:#0e131c;border:1px solid var(--line);color:var(--text);padding:10px;font:13px var(--sans)}
-.f textarea{min-height:80px;resize:vertical}
-.x{background:none;border:1px solid var(--line);color:var(--muted);padding:5px 9px;cursor:pointer;font-size:12px;margin:2px}
-.x:hover{color:var(--gold);border-color:var(--gold)}
-.msg{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--gold);padding:12px 18px;display:none;z-index:9}
-.note{background:#141A26;border:1px solid var(--line);padding:14px 18px;font-size:13px;color:#cfc8ba;margin-bottom:20px}
-.sub{font-size:12px;color:var(--muted);margin-top:4px}
-@media(max-width:900px){body{grid-template-columns:1fr}aside{position:static;height:auto}.kpis{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}}
-</style>
+<!DOCTYPE html><html lang="uz"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin panel</title><meta name="robots" content="noindex,nofollow">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A35B',
+        'on-primary': '#0B0F17',
+        'primary-hover': '#E0BE7A',
+        'primary-container': '#271900',
+        'on-primary-container': '#E0BE7A',
+        'surface': '#0B0F17',
+        'on-surface': '#EDE6D8',
+        'surface-alt': '#111723',
+        'surface-card': '#141A26',
+        'on-surface-muted': '#A3A8B2',
+        'border-subtle': '#272C37',
+        'border-gold': '#C9A35B',
+        'success': '#4ADE80',
+        'success-container': '#0B2917',
+        'warning': '#FBBF24',
+        'warning-container': '#2B1E06',
+        'error': '#F87171',
+        'error-container': '#2E0E12',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '2.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body, .font-display, .font-headline, .font-title {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
 </head>
-<body>
-<aside>
-  <div class="logo"><span class="mono">A</span><span><b>Admin</b><small>Boshqaruv paneli</small></span></div>
-  <nav id="side"></nav>
-</aside>
-<main id="main"></main>
-<div class="msg" id="msg"></div>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- SIDEBAR (Stitch) -->
+    <aside class="w-64 shrink-0 bg-surface-alt border-r border-border-subtle min-h-screen hidden md:flex flex-col justify-between p-6 sticky top-0 h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="../index.html" class="flex items-center gap-3">
+          <svg width="32" height="36" viewBox="0 0 36 40" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M18 2L33 7.5V19.5C33 28.8 26.6 35.9 18 38.5C9.4 35.9 3 28.8 3 19.5V7.5L18 2Z" stroke="#C9A35B" stroke-width="1.5" fill="#141A26"></path>
+            <text x="18" y="24" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600" letter-spacing="1">IF</text>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface uppercase leading-none">ADMIN PANEL</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Shaxsiy kabinet</span>
+          </div>
+        </a>
+        <nav id="side" aria-label="Admin navigatsiya" class="flex flex-col gap-1.5"></nav>
+      </div>
+      <div class="border-t border-border-subtle pt-4 flex items-center justify-between gap-3">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface">Ism Familiya</span>
+          <span class="font-body text-body-sm text-on-surface-muted">Ekspert · Admin</span>
+        </div>
+        <a href="../index.html" aria-label="Saytga qaytish" class="w-9 h-9 rounded bg-surface-card border border-border-subtle hover:border-border-gold flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-20 bg-surface border-b border-border-subtle px-8 flex items-center justify-between gap-6 sticky top-0 z-20">
+        <div class="flex flex-col">
+          <h1 id="ptitle" class="font-headline text-headline-md text-on-surface uppercase">BOSHQARUV PANELI</h1>
+          <span id="psub" class="font-body text-body-sm text-on-surface-muted"></span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="../index.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-card border border-border-subtle hover:border-border-gold text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-primary text-title-md">open_in_new</span>
+            <span class="font-label text-label-md">Ommaviy sayt</span>
+          </a>
+          <button id="addBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary border border-border-gold hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">add</span>
+            <span id="addTxt" class="font-label text-label-lg">Yangi murojaat</span>
+          </button>
+        </div>
+      </header>
+      <main id="main" class="flex-1 p-8 flex flex-col gap-8"></main>
+    </div>
+  </div>
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded bg-surface-card border border-border-gold text-on-surface font-label text-label-md"></div>
 
 <script>
-/* ================== SOZLAMALAR ==================
-   Token va repo nomlari faqat shu brauzerning localStorage'ida saqlanadi.
-   Murojaat/topshiriqlar MAXFIY (private) repoda turadi — ochiq saytga chiqmaydi. */
-const CFG = JSON.parse(localStorage.getItem('adminCfg')||'{}');
+/* ============ Admin panel (GitHub API orqali) ============
+   Token faqat shu brauzerda (localStorage). Murojaat/topshiriqlar MAXFIY repoda. */
+const CFG = JSON.parse(localStorage.getItem('adminCfg') || '{}');
 const saveCfg = () => localStorage.setItem('adminCfg', JSON.stringify(CFG));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today = () => new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tashkent'})).toISOString().slice(0,10);
-const daysLeft = d => d ? Math.round((new Date(d) - new Date(today()))/864e5) : null;
-const toast = t => { const m=document.getElementById('msg'); m.textContent=t; m.style.display='block'; setTimeout(()=>m.style.display='none',3500); };
+const TODAY = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Tashkent'}));
+const todayISO = () => `${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,'0')}-${String(TODAY.getDate()).padStart(2,'0')}`;
+const daysLeft = d => d ? Math.round((new Date(d) - new Date(todayISO())) / 864e5) : null;
+const dmy = d => d ? d.split('-').reverse().join('.') : '—';
+const OY = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const CLOSED = ['bajarildi','yopildi','bekor'];
+const $ = s => document.querySelector(s);
+function toast(t){ const m = $('#toast'); m.textContent = t; m.classList.remove('hidden'); setTimeout(() => m.classList.add('hidden'), 3500); }
 
 /* ---------- GitHub API ---------- */
 const b64e = s => btoa(unescape(encodeURIComponent(s)));
-const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
-async function gh(path, opts={}){
-  const r = await fetch(`https://api.github.com${path}`, {...opts, headers:{Authorization:`Bearer ${CFG.token}`, Accept:'application/vnd.github+json', ...(opts.headers||{})}});
-  if(!r.ok) throw new Error(`${r.status}: ${(await r.json().catch(()=>({}))).message||''}`);
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+async function gh(path, opts = {}) {
+  const r = await fetch(`https://api.github.com${path}`, {...opts, headers: {Authorization: `Bearer ${CFG.token}`, Accept: 'application/vnd.github+json'}});
+  if (!r.ok) throw new Error(`${r.status}: ${(await r.json().catch(() => ({}))).message || ''}`);
   return r.json();
 }
-const repoOf = where => where==='private' ? CFG.privRepo : CFG.pubRepo;
-const cache = {};
-async function readJSON(where, file){
-  const j = await gh(`/repos/${CFG.owner}/${repoOf(where)}/contents/${file}`);
-  cache[where+file] = j.sha; return JSON.parse(b64d(j.content));
+const repoOf = w => w === 'private' ? CFG.privRepo : CFG.pubRepo;
+const SHA = {};
+async function readJSON(w, f) { const j = await gh(`/repos/${CFG.owner}/${repoOf(w)}/contents/${f}`); SHA[w+f] = j.sha; return JSON.parse(b64d(j.content)); }
+async function writeJSON(w, f, data, msg) {
+  const j = await gh(`/repos/${CFG.owner}/${repoOf(w)}/contents/${f}`, {method: 'PUT', body: JSON.stringify({message: msg, content: b64e(JSON.stringify(data, null, 2) + '\n'), sha: SHA[w+f]})});
+  SHA[w+f] = j.content.sha;
 }
-async function writeJSON(where, file, data, msg){
-  const j = await gh(`/repos/${CFG.owner}/${repoOf(where)}/contents/${file}`, {method:'PUT', body:JSON.stringify({
-    message: msg, content: b64e(JSON.stringify(data,null,2)+'\n'), sha: cache[where+file]})});
-  cache[where+file] = j.content.sha;
-}
-async function uploadFile(file){
-  const buf = new Uint8Array(await file.arrayBuffer()); let bin=''; for(let i=0;i<buf.length;i+=0x8000) bin+=String.fromCharCode(...buf.subarray(i,i+0x8000));
-  const name = `uploads/${Date.now()}-${file.name.replace(/[^\w.-]+/g,'_')}`;
-  await gh(`/repos/${CFG.owner}/${CFG.pubRepo}/contents/${name}`, {method:'PUT', body:JSON.stringify({message:`Fayl yuklandi: ${file.name}`, content:btoa(bin)})});
+async function uploadFile(file) {
+  const buf = new Uint8Array(await file.arrayBuffer()); let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  const name = `uploads/${Date.now()}-${file.name.replace(/[^\w.-]+/g, '_')}`;
+  await gh(`/repos/${CFG.owner}/${CFG.pubRepo}/contents/${name}`, {method: 'PUT', body: JSON.stringify({message: `Fayl yuklandi: ${file.name}`, content: btoa(bin)})});
   return name;
 }
 
-/* ---------- Bo'lim sxemalari ---------- */
+/* ---------- Sxemalar ---------- */
 const DAVR = ['adliya','sud','ombudsman','hozirgi'];
 const HOLAT = ['yangi','jarayonda','bajarildi','yopildi','bekor'];
+const UST = ['past',"o'rta",'yuqori'];
 const SCHEMA = {
-  murojaatlar:{where:'private', file:'data/murojaatlar.json', title:'Murojaatlar', prefix:'M',
-    fields:[['kelgan_sana','date'],['raqam'],['murojaatchi'],['muddat','date'],['mavzu','textarea'],['qisqa_tahlil','textarea'],['ustuvorlik','select',['past','o\'rta','yuqori']],['holat','select',HOLAT],['muddat_asosi'],['izoh','textarea']],
-    cols:['id','kelgan_sana','murojaatchi','mavzu']},
-  topshiriqlar:{where:'private', file:'data/topshiriqlar.json', title:'Topshiriqlar', prefix:'T',
-    fields:[['berilgan_sana','date'],['hujjat'],['kim_bergan'],['muddat','date'],['mazmun','textarea'],['ustuvorlik','select',['past','o\'rta','yuqori']],['holat','select',HOLAT],['izoh','textarea']],
-    cols:['id','berilgan_sana','kim_bergan','mazmun']},
-  maqolalar:{where:'public', file:'data/maqolalar.json', title:'Maqolalar',
-    fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['qisqa','textarea'],['havola'],['manba'],['rasm','file'],['fayl','file']], cols:['sana','davr','sarlavha']},
-  videolar:{where:'public', file:'data/videolar.json', title:'Video',
-    fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['manba'],['youtube'],['davomiylik'],['muqova','file'],['fayl','file']], cols:['sana','davr','sarlavha']},
-  sertifikatlar:{where:'public', file:'data/sertifikatlar.json', title:'Sertifikatlar',
-    fields:[['davr','select',DAVR],['turi','select',['malaka','xalqaro','mukofot']],['yil'],['sarlavha','text','w'],['beruvchi'],['rasm','file']], cols:['yil','davr','sarlavha']},
+  murojaatlar: {where:'private', file:'data/murojaatlar.json', title:'Murojaatlar', one:'murojaat', prefix:'M', icon:'inbox',
+    fields:[['kelgan_sana','date'],['raqam'],['murojaatchi'],['muddat','date'],['mavzu','textarea'],['qisqa_tahlil','textarea'],['ustuvorlik','select',UST],['holat','select',HOLAT],['muddat_asosi'],['izoh','textarea']],
+    cols:[['id','ID'],['kelgan_sana','Kelgan sana'],['murojaatchi','Murojaatchi'],['mavzu','Mavzu']]},
+  topshiriqlar: {where:'private', file:'data/topshiriqlar.json', title:'Topshiriqlar', one:'topshiriq', prefix:'T', icon:'task_alt',
+    fields:[['berilgan_sana','date'],['hujjat'],['kim_bergan'],['muddat','date'],['mazmun','textarea'],['ustuvorlik','select',UST],['holat','select',HOLAT],['izoh','textarea']],
+    cols:[['id','ID'],['berilgan_sana','Berilgan sana'],['kim_bergan','Kim bergan'],['mazmun','Mazmuni']]},
+  maqolalar: {where:'public', file:'data/maqolalar.json', title:'Maqolalar', one:'maqola', icon:'article',
+    fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['qisqa','textarea'],['havola'],['manba'],['rasm','file'],['fayl','file']],
+    cols:[['sana','Sana'],['davr','Davr'],['sarlavha','Sarlavha']]},
+  videolar: {where:'public', file:'data/videolar.json', title:'Video', one:'video', icon:'play_circle',
+    fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['tavsif','textarea'],['manba'],['youtube'],['davomiylik'],['muqova','file'],['fayl','file']],
+    cols:[['sana','Sana'],['davr','Davr'],['sarlavha','Sarlavha']]},
+  sertifikatlar: {where:'public', file:'data/sertifikatlar.json', title:'Sertifikatlar', one:'sertifikat', icon:'verified',
+    fields:[['davr','select',DAVR],['turi','select',['malaka','xalqaro','mukofot']],['yil'],['raqam'],['sarlavha','text','w'],['beruvchi'],['rasm','file']],
+    cols:[['yil','Yil'],['davr','Davr'],['sarlavha','Sarlavha']]},
 };
-const LABEL = {kelgan_sana:'Kelgan sana',berilgan_sana:'Berilgan sana',raqam:'Kiruvchi raqam',murojaatchi:'Murojaatchi',muddat:'Muddat',mavzu:'Mavzu',qisqa_tahlil:'Qisqa tahlil',ustuvorlik:'Ustuvorlik',holat:'Holat',muddat_asosi:'Muddat asosi',izoh:'Izoh',hujjat:'Hujjat (raqam/sana)',kim_bergan:'Kim bergan',mazmun:'Mazmuni',davr:'Davr',sana:'Sana',sarlavha:'Sarlavha',qisqa:'Qisqacha',havola:'Havola (URL)',manba:'Manba',rasm:'Rasm',fayl:'Fayl (PDF/video)',youtube:'YouTube havola',davomiylik:'Davomiyligi',muqova:'Muqova rasmi',turi:'Turi',yil:'Yil',beruvchi:'Beruvchi tashkilot',id:'ID'};
+const LABEL = {kelgan_sana:'Kelgan sana',berilgan_sana:'Berilgan sana',raqam:'Raqam',murojaatchi:'Murojaatchi',muddat:'Muddat',mavzu:'Mavzu',qisqa_tahlil:'Qisqa tahlil',ustuvorlik:'Ustuvorlik',holat:'Holat',muddat_asosi:'Muddat asosi',izoh:'Izoh',hujjat:'Hujjat (raqam/sana)',kim_bergan:'Kim bergan',mazmun:'Mazmuni',davr:'Davr',sana:'Sana',sarlavha:'Sarlavha',qisqa:'Qisqacha',tavsif:'Tavsif',havola:'Havola (URL)',manba:'Manba',rasm:'Rasm',fayl:'Fayl (PDF/video)',youtube:'YouTube havola',davomiylik:'Davomiyligi',muqova:'Muqova rasmi',turi:'Turi',yil:'Yil',beruvchi:'Beruvchi tashkilot'};
 
-function badge(it){
-  if(['bajarildi','yopildi','bekor'].includes(it.holat)) return `<span class="badge b-green">${esc(it.holat)}</span>`;
-  const d = daysLeft(it.muddat); if(d===null) return '<span class="badge b-gray">—</span>';
-  const c = d<0?'b-red':d<=5?'b-amber':'b-green';
-  return `<span class="badge ${c}">${d<0?`${-d} kun o'tgan`:d===0?'BUGUN':d+' kun'}</span>`;
+/* ---------- Stitch komponentlari ---------- */
+function badge(it) {
+  if (CLOSED.includes(it.holat)) return `<span class="px-2.5 py-1 rounded-sm bg-success-container text-success border border-success font-label text-label-sm">Bajarilgan</span>`;
+  const d = daysLeft(it.muddat); if (d === null) return '—';
+  const c = d < 0 ? 'bg-error-container text-error border-error' : d <= 3 ? 'bg-warning-container text-warning border-warning' : 'bg-primary-container text-primary border-border-gold';
+  return `<span class="px-2.5 py-1 rounded-sm ${c} border font-label text-label-sm tabular-nums whitespace-nowrap">${d} kun</span>`;
+}
+const holatCls = it => CLOSED.includes(it.holat) ? 'text-success' : daysLeft(it.muddat) < 0 ? 'text-error' : daysLeft(it.muddat) <= 3 ? 'text-warning' : 'text-on-surface';
+const holatTxt = it => !CLOSED.includes(it.holat) && daysLeft(it.muddat) < 0 ? 'Kechikkan' : (it.holat || '').replace(/^./, c => c.toUpperCase());
+const kpi = (label, val, sub, icon, tone) => {
+  const t = {gold:['border-border-gold','text-on-surface-muted','bg-primary-container border-border-gold text-primary','text-primary'],
+    warn:['border-warning','text-warning','bg-warning-container border-warning text-warning','text-warning'],
+    err:['border-error','text-error','bg-error-container border-error text-error','text-error'],
+    ok:['border-success','text-success','bg-success-container border-success text-success','text-success']}[tone];
+  return `<div class="bg-surface-card border ${t[0]} rounded p-6 flex flex-col gap-3">
+    <div class="flex items-center justify-between gap-2"><span class="font-label text-label-sm ${t[1]} uppercase whitespace-nowrap">${label}</span>
+    <span class="w-9 h-9 rounded ${t[2]} border flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">${icon}</span></span></div>
+    <div class="flex items-baseline justify-between"><span class="font-headline text-headline-lg ${t[3]} tabular-nums leading-none">${val}</span>
+    <span class="font-body text-body-sm text-on-surface-muted">${sub}</span></div></div>`;
+};
+const TH = 'py-3.5 px-4 font-label text-label-sm text-primary uppercase';
+const TD = 'py-4 px-4 font-body text-body-sm';
+const inputCls = 'w-full px-4 py-3 rounded bg-surface text-on-surface placeholder-on-surface-muted border border-border-subtle focus:border-border-gold focus:ring-1 focus:ring-primary focus:outline-none font-body text-body-md';
+const btnGold = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary border border-border-gold hover:bg-primary-hover transition-colors font-label text-label-lg';
+const btnLine = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-transparent text-primary border border-border-gold hover:bg-primary-container transition-colors font-label text-label-lg';
+const iconBtn = (icon, label, on) => `<button type="button" aria-label="${label}" title="${label}" onclick="${on}" class="text-primary hover:text-primary-hover"><span class="material-symbols-outlined text-title-md">${icon}</span></button>`;
+
+/* ---------- Navigatsiya ---------- */
+const TABS = [['dash','dashboard','Boshqaruv paneli'],['murojaatlar','inbox','Murojaatlar'],['topshiriqlar','task_alt','Topshiriqlar'],['maqolalar','article','Maqolalar'],['videolar','play_circle','Video'],['sertifikatlar','verified','Sertifikatlar'],['cfg','settings','Sozlamalar']];
+let tab = CFG.token ? (location.hash.slice(1) || 'dash') : 'cfg', openCount = 0;
+function side() {
+  $('#side').innerHTML = TABS.map(([k, ic, t]) => k === tab
+    ? `<a href="#${k}" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded bg-primary-container text-primary border border-border-gold"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-md">${ic}</span><span class="font-label text-label-lg">${t}</span></span>${k==='murojaatlar'&&openCount?`<span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">${openCount}</span>`:''}</a>`
+    : `<a href="#${k}" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card border border-transparent transition-colors duration-state-change"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-md">${ic}</span><span class="font-label text-label-lg">${t}</span></span>${k==='murojaatlar'&&openCount?`<span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">${openCount}</span>`:''}</a>`).join('');
+}
+window.addEventListener('hashchange', () => { tab = location.hash.slice(1) || 'dash'; render(); });
+
+async function render() {
+  side();
+  const S = SCHEMA[tab];
+  $('#ptitle').textContent = tab === 'dash' ? 'BOSHQARUV PANELI' : tab === 'cfg' ? 'SOZLAMALAR' : S.title.toUpperCase();
+  $('#psub').textContent = `${TODAY.getDate()} ${OY[TODAY.getMonth()]}, ${TODAY.getFullYear()} · Murojaatlar va ishlar nazorati`;
+  const target = S || SCHEMA.murojaatlar;
+  $('#addTxt').textContent = `Yangi ${target.one}`;
+  $('#addBtn').onclick = () => { if (!S) { location.hash = 'murojaatlar'; setTimeout(() => editItem('murojaatlar', -1), 600); } else editItem(tab, -1); };
+  $('#addBtn').classList.toggle('hidden', tab === 'cfg');
+  if (tab === 'cfg') return cfgView();
+  if (!CFG.token) { location.hash = 'cfg'; return; }
+  $('#main').innerHTML = '<p class="text-on-surface-muted">Yuklanmoqda…</p>';
+  try { tab === 'dash' ? await dashView() : await listView(tab); }
+  catch (e) { $('#main').innerHTML = `<div class="bg-error-container border border-error rounded p-6 text-error">Xatolik: ${esc(e.message)}. Sozlamalarni tekshiring.</div>`; }
 }
 
-/* ---------- Ekranlar ---------- */
-const TABS = [['dash','◈ Boshqaruv paneli'],['murojaatlar','✉ Murojaatlar'],['topshiriqlar','☰ Topshiriqlar'],['maqolalar','§ Maqolalar'],['videolar','▶ Video'],['sertifikatlar','✦ Sertifikatlar'],['cfg','⚙ Sozlamalar']];
-let tab = CFG.token ? 'dash' : 'cfg';
-const main = document.getElementById('main');
-function side(){ document.getElementById('side').innerHTML = TABS.map(([k,t])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${t}</button>`).join(''); }
-function go(k){ tab=k; side(); render(); }
-
-async function render(){
-  if(tab==='cfg') return cfgView();
-  if(!CFG.token) return go('cfg');
-  main.innerHTML = '<p class="muted">Yuklanmoqda…</p>';
-  try{ tab==='dash' ? await dashView() : await listView(tab); }
-  catch(e){ main.innerHTML = `<div class="note">Xatolik: ${esc(e.message)}<br>Sozlamalarni tekshiring.</div>`; }
-}
-
-function cfgView(){
-  main.innerHTML = `<h1>Sozlamalar</h1>
-  <div class="note">GitHub'da <b>Settings → Developer settings → Fine-grained tokens</b> orqali token yarating: faqat ikkita repo (sayt va maxfiy kuzatuv repo) uchun <b>Contents: Read and write</b> ruxsati. Token faqat shu brauzerda saqlanadi.</div>
-  <form class="f" id="cf">
-    <label>GitHub foydalanuvchi nomi<input name="owner" value="${esc(CFG.owner||'')}" required></label>
-    <label>GitHub token<input name="token" type="password" value="${esc(CFG.token||'')}" required></label>
-    <label>Sayt repo (ochiq)<input name="pubRepo" value="${esc(CFG.pubRepo||'portfolio')}" required></label>
-    <label>Kuzatuv repo (maxfiy)<input name="privRepo" value="${esc(CFG.privRepo||'ish-kuzatuv')}" required></label>
-    <div><button class="btn btn-gold">Saqlash</button> <button type="button" class="btn btn-line" onclick="localStorage.removeItem('adminCfg');location.reload()">Chiqish (tokenni o'chirish)</button></div>
-  </form>`;
-  document.getElementById('cf').onsubmit = e => { e.preventDefault(); Object.assign(CFG, Object.fromEntries(new FormData(e.target))); saveCfg(); toast('Saqlandi'); go('dash'); };
-}
-
-async function dashView(){
-  const [m,t] = await Promise.all([readJSON('private','data/murojaatlar.json'), readJSON('private','data/topshiriqlar.json')]);
-  const all = [...m.map(x=>({...x,_t:'Murojaat',_txt:x.mavzu})), ...t.map(x=>({...x,_t:'Topshiriq',_txt:x.mazmun}))];
-  const open = all.filter(x=>!['bajarildi','yopildi','bekor'].includes(x.holat));
-  const soon = open.filter(x=>{const d=daysLeft(x.muddat); return d!==null&&d>=0&&d<=3;});
-  const over = open.filter(x=>daysLeft(x.muddat)<0);
-  open.sort((a,b)=>(a.muddat||'9').localeCompare(b.muddat||'9'));
-  main.innerHTML = `<h1>Boshqaruv paneli</h1>
-  <div class="kpis">
-    <div class="kpi"><b>${open.length}</b><span>Ochiq ishlar (${m.length} murojaat / ${t.length} topshiriq jami)</span></div>
-    <div class="kpi"><b style="color:var(--amber)">${soon.length}</b><span>Muddati yaqin (≤3 kun)</span></div>
-    <div class="kpi"><b style="color:var(--red)">${over.length}</b><span>Muddati o'tgan</span></div>
-    <div class="kpi"><b style="color:var(--green)">${all.length-open.length}</b><span>Bajarilgan</span></div>
+function cfgView() {
+  $('#main').innerHTML = `
+  <div class="bg-surface-card border border-border-subtle rounded p-6 text-on-surface-muted font-body text-body-md max-w-3xl">
+    GitHub → <b class="text-on-surface">Settings → Developer settings → Fine-grained tokens</b> orqali token yarating: faqat
+    <b class="text-on-surface">portfolio</b> va <b class="text-on-surface">ish-kuzatuv</b> repolari uchun <b class="text-primary">Contents: Read and write</b> ruxsati. Token faqat shu brauzerda saqlanadi.
   </div>
-  <table><tr><th>ID</th><th>Turi</th><th>Mazmuni</th><th>Muddat</th><th>Qolgan</th><th>Keyingi ish</th></tr>
-  ${open.map(x=>{const nx=(x.talab_etiladigan_ishlar||[]).find(i=>!i.bajarildi);
-    return `<tr><td>${esc(x.id)}</td><td>${x._t}</td><td>${esc(x._txt)}</td><td>${esc(x.muddat)}</td><td>${badge(x)}</td><td>${nx?`${esc(nx.matn)}<div class="sub">${esc(nx.muddat||'')}</div>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Ochiq ish yo\'q</td></tr>'}
-  </table>`;
+  <form id="cf" class="bg-surface-card border border-border-gold rounded p-6 grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl">
+    ${[['owner','GitHub foydalanuvchi nomi','alisher120576-ui'],['token','GitHub token',''],['pubRepo','Sayt repo (ochiq)','portfolio'],['privRepo','Kuzatuv repo (maxfiy)','ish-kuzatuv']].map(([n,l,d]) =>
+      `<label class="flex flex-col gap-2"><span class="font-label text-label-md text-on-surface">${l}</span><input name="${n}" ${n==='token'?'type="password"':''} required value="${esc(CFG[n]||d)}" class="${inputCls}"></label>`).join('')}
+    <div class="md:col-span-2 flex flex-wrap gap-3"><button class="${btnGold}">Saqlash</button>
+    <button type="button" class="${btnLine}" onclick="localStorage.removeItem('adminCfg');location.reload()">Chiqish (tokenni o'chirish)</button></div>
+  </form>`;
+  $('#cf').onsubmit = e => { e.preventDefault(); Object.assign(CFG, Object.fromEntries(new FormData(e.target))); saveCfg(); toast('Saqlandi'); location.hash = 'dash'; };
 }
 
-let editIdx = null;
-async function listView(k){
-  const S = SCHEMA[k]; const data = await readJSON(S.where, S.file);
-  const isTask = S.where==='private';
-  const rows = [...data.keys()].sort((a,b)=>String(data[b][S.cols[0]]).localeCompare(String(data[a][S.cols[0]])));
-  main.innerHTML = `<h1>${S.title}</h1>
-  ${isTask?'<div class="note">Asosiy usul: hujjatni Claude\'ga bering — u tahlil qilib shu yerga qo\'shadi. Bu forma qo\'lda tuzatish uchun.</div>':''}
-  <div class="row"><button class="btn btn-gold btn-sm" onclick="editItem('${k}',-1)">+ Yangi qo'shish</button></div>
+async function dashView() {
+  const [m, t] = await Promise.all([readJSON('private','data/murojaatlar.json'), readJSON('private','data/topshiriqlar.json')]);
+  const all = [...m.map(x => ({...x, _t:'murojaatlar', _who:x.murojaatchi, _txt:x.mavzu, _in:x.kelgan_sana})), ...t.map(x => ({...x, _t:'topshiriqlar', _who:x.kim_bergan, _txt:x.mazmun, _in:x.berilgan_sana}))];
+  const open = all.filter(x => !CLOSED.includes(x.holat)).sort((a, b) => (a.muddat||'9').localeCompare(b.muddat||'9'));
+  const soon = open.filter(x => { const d = daysLeft(x.muddat); return d !== null && d >= 0 && d <= 3; });
+  const over = open.filter(x => daysLeft(x.muddat) < 0);
+  openCount = m.filter(x => !CLOSED.includes(x.holat)).length; side();
+  // eslatmalar: muddati bugun/o'tgan/yaqin ishlar va oraliq ishlar
+  const rem = [];
+  open.forEach(x => {
+    const d = daysLeft(x.muddat);
+    if (d !== null && d <= 3) rem.push({d, t:`${x.id} — ${x._txt}`, s:`Yakuniy muddat · ${dmy(x.muddat)}`});
+    (x.talab_etiladigan_ishlar||[]).filter(i => !i.bajarildi).forEach(i => { const di = daysLeft(i.muddat); if (di !== null && di <= 2) rem.push({d:di, t:`${x.id} — ${i.matn}`, s:`Oraliq ish · ${dmy(i.muddat)}`}); });
+  });
+  rem.sort((a, b) => a.d - b.d);
+  // kalendar
+  const y = TODAY.getFullYear(), mo = TODAY.getMonth(), first = (new Date(y, mo, 1).getDay() + 6) % 7, nd = new Date(y, mo + 1, 0).getDate();
+  const dl = new Set(open.map(x => x.muddat));
+  let cal = ['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(d => `<span class="font-label text-label-sm text-on-surface-muted py-1">${d}</span>`).join('') + '<span class="py-1.5"></span>'.repeat(first);
+  for (let d = 1; d <= nd; d++) {
+    const iso = `${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`, wd = (first + d - 1) % 7;
+    const cls = d === TODAY.getDate() ? 'bg-primary text-on-primary rounded font-semibold' : dl.has(iso) ? (daysLeft(iso) < 0 ? 'text-error font-semibold' : 'text-warning font-semibold') : wd >= 5 ? 'text-on-surface-muted' : 'text-on-surface';
+    cal += `<span class="py-1.5 text-body-sm tabular-nums ${cls}" ${dl.has(iso) ? `title="Muddat: ${open.filter(x=>x.muddat===iso).map(x=>x.id).join(', ')}"` : ''}>${d}</span>`;
+  }
+  $('#main').innerHTML = `
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    ${kpi('Ochiq ishlar', open.length, 'Faol jarayonda', 'folder_open', 'gold')}
+    ${kpi('Muddati yaqin ≤3 kun', soon.length, 'Diqqat talab etadi', 'schedule', 'warn')}
+    ${kpi("Muddati o'tgan", over.length, 'Shoshilinch chora', 'priority_high', 'err')}
+    ${kpi('Bajarilgan', all.length - open.length, 'Yakunlangan', 'check_circle', 'ok')}
+  </section>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section class="lg:col-span-8 bg-surface-card border border-border-subtle rounded overflow-hidden">
+      <div class="p-6 border-b border-border-subtle flex flex-wrap items-center justify-between gap-4">
+        <h2 class="font-title text-title-lg text-on-surface">Ochiq murojaat va topshiriqlar</h2>
+        <span class="font-body text-body-sm text-on-surface-muted">Jami: ${open.length} ta faol</span>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+        <thead><tr class="bg-surface-alt border-b border-border-subtle">${['ID','Kelgan sana','Murojaatchi / kimdan','Mavzu','Muddat','Qolgan kun','Holat','Amallar'].map(h=>`<th class="${TH}">${h}</th>`).join('')}</tr></thead>
+        <tbody class="divide-y divide-border-subtle">${open.map(x => `<tr class="hover:bg-surface-alt transition-colors duration-state-change">
+          <td class="${TD} text-on-surface tabular-nums whitespace-nowrap">${esc(x.id)}</td><td class="${TD} text-on-surface-muted tabular-nums">${dmy(x._in)}</td>
+          <td class="${TD} text-on-surface">${esc(x._who)}</td><td class="${TD} text-on-surface-muted">${esc(x._txt)}</td>
+          <td class="${TD} text-on-surface-muted tabular-nums">${dmy(x.muddat)}</td><td class="py-4 px-4">${badge(x)}</td>
+          <td class="${TD} ${holatCls(x)}">${holatTxt(x)}</td>
+          <td class="py-4 px-4">${iconBtn('visibility','Ochish',`location.hash='${x._t}';setTimeout(()=>editById('${x._t}','${x.id}'),700)`)}</td></tr>`).join('') || `<tr><td colspan="8" class="${TD} text-on-surface-muted">Ochiq ish yo'q</td></tr>`}</tbody>
+      </table></div>
+    </section>
+    <aside class="lg:col-span-4 flex flex-col gap-6">
+      <div class="bg-surface-card border border-border-subtle rounded p-6 flex flex-col gap-4">
+        <h2 class="font-title text-title-lg text-on-surface">${OY[mo]} ${y}</h2>
+        <div class="grid grid-cols-7 gap-1 text-center">${cal}</div>
+      </div>
+      <div class="bg-surface-card border border-border-gold rounded p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-3">
+          <h2 class="font-title text-title-lg text-on-surface">Bugungi eslatmalar</h2>
+          <span class="font-label text-label-sm text-primary tabular-nums">${rem.length} ta</span>
+        </div>
+        <ul class="flex flex-col gap-4">${rem.map(r => `<li class="flex items-start gap-3 pb-3 border-b border-border-subtle last:border-0 last:pb-0">
+          <span class="w-2 h-2 rounded-full ${r.d < 0 ? 'bg-error' : r.d === 0 ? 'bg-warning' : 'bg-primary'} mt-2 shrink-0"></span>
+          <div class="flex flex-col gap-0.5"><span class="font-body text-body-sm text-on-surface font-medium">${esc(r.t)}</span>
+          <span class="font-body text-body-sm text-on-surface-muted tabular-nums">${r.s} · ${r.d < 0 ? `${-r.d} kun o'tgan` : r.d === 0 ? 'BUGUN' : r.d + ' kun qoldi'}</span></div></li>`).join('') || '<li class="font-body text-body-sm text-on-surface-muted">Shoshilinch eslatma yo\'q</li>'}</ul>
+      </div>
+    </aside>
+  </div>`;
+}
+
+let DATA = [];
+async function listView(k) {
+  const S = SCHEMA[k]; DATA = await readJSON(S.where, S.file);
+  const isTask = S.where === 'private';
+  if (k === 'murojaatlar') { openCount = DATA.filter(x => !CLOSED.includes(x.holat)).length; side(); }
+  const rows = [...DATA.keys()].sort((a, b) => String(DATA[b][S.cols[0][0] === 'id' ? S.cols[1][0] : S.cols[0][0]] || '').localeCompare(String(DATA[a][S.cols[0][0] === 'id' ? S.cols[1][0] : S.cols[0][0]] || '')));
+  $('#main').innerHTML = `
+  ${isTask ? `<div class="bg-surface-card border border-border-subtle rounded p-5 font-body text-body-sm text-on-surface-muted flex items-start gap-3"><span class="material-symbols-outlined text-primary">smart_toy</span>Asosiy usul: hujjatni Claude'ga bering — u tahlil qilib, muddat va bajariladigan ishlarni shu yerga qo'shadi. Bu forma qo'lda tuzatish uchun.</div>` : ''}
   <div id="form"></div>
-  <table><tr>${S.cols.map(c=>`<th>${LABEL[c]}</th>`).join('')}${isTask?'<th>Muddat</th><th>Holat</th>':''}<th></th></tr>
-  ${rows.map(i=>{const it=data[i]; return `<tr>${S.cols.map(c=>`<td>${esc(String(it[c]??'').slice(0,120))}</td>`).join('')}
-    ${isTask?`<td>${esc(it.muddat)}</td><td>${badge(it)}</td>`:''}
-    <td style="white-space:nowrap">${isTask&&!['bajarildi','yopildi'].includes(it.holat)?`<button class="x" onclick="done('${k}',${i})">✓ Bajarildi</button>`:''}
-    <button class="x" onclick="editItem('${k}',${i})">Tahrir</button><button class="x" onclick="del('${k}',${i})">O'chirish</button></td></tr>`}).join('')||'<tr><td colspan="9" class="muted">Bo\'sh</td></tr>'}
-  </table>`;
-  window._data = data;
+  <section class="bg-surface-card border border-border-subtle rounded overflow-hidden">
+    <div class="p-6 border-b border-border-subtle flex items-center justify-between gap-4">
+      <h2 class="font-title text-title-lg text-on-surface">${S.title}</h2>
+      <span class="font-body text-body-sm text-on-surface-muted">Jami: ${DATA.length} ta</span>
+    </div>
+    <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+      <thead><tr class="bg-surface-alt border-b border-border-subtle">${S.cols.map(([, h]) => `<th class="${TH}">${h}</th>`).join('')}${isTask ? `<th class="${TH}">Muddat</th><th class="${TH}">Qolgan kun</th><th class="${TH}">Holat</th>` : ''}<th class="${TH}">Amallar</th></tr></thead>
+      <tbody class="divide-y divide-border-subtle">${rows.map(i => { const it = DATA[i]; return `<tr class="hover:bg-surface-alt transition-colors duration-state-change">
+        ${S.cols.map(([c]) => `<td class="${TD} ${c === 'id' ? 'text-on-surface whitespace-nowrap' : 'text-on-surface-muted'}">${esc(String(c.includes('sana') ? dmy(it[c]) : it[c] ?? '').slice(0, 110))}</td>`).join('')}
+        ${isTask ? `<td class="${TD} text-on-surface-muted tabular-nums">${dmy(it.muddat)}</td><td class="py-4 px-4">${badge(it)}</td><td class="${TD} ${holatCls(it)}">${holatTxt(it)}</td>` : ''}
+        <td class="py-4 px-4 whitespace-nowrap flex gap-3">${isTask && !CLOSED.includes(it.holat) ? iconBtn('check_circle', 'Bajarildi', `done('${k}',${i})`) : ''}${iconBtn('edit', 'Tahrirlash', `editItem('${k}',${i})`)}${iconBtn('delete', "O'chirish", `del('${k}',${i})`)}</td></tr>`; }).join('') || `<tr><td colspan="9" class="${TD} text-on-surface-muted">Hozircha bo'sh</td></tr>`}</tbody>
+    </table></div>
+  </section>`;
 }
 
-function editItem(k, i){
-  const S = SCHEMA[k]; const it = i>=0 ? window._data[i] : {}; editIdx = i;
-  const isTask = S.where==='private';
-  const fld = ([n,type='text',opt]) => {
-    const v = it[n] ?? (type==='select' && Array.isArray(opt) ? '' : '');
-    const cls = type==='textarea'||opt==='w' ? 'w' : '';
-    if(type==='select') return `<label>${LABEL[n]}<select name="${n}">${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
-    if(type==='textarea') return `<label class="w">${LABEL[n]}<textarea name="${n}">${esc(v)}</textarea></label>`;
-    if(type==='file') return `<label>${LABEL[n]}<input name="${n}" value="${esc(v)}" placeholder="URL yoki fayl tanlang"><input type="file" data-for="${n}"></label>`;
-    return `<label class="${cls}">${LABEL[n]}<input type="${type==='date'?'date':'text'}" name="${n}" value="${esc(v)}"></label>`;
+function editById(k, id) { const i = DATA.findIndex(x => x.id === id); if (i >= 0) editItem(k, i); }
+function editItem(k, i) {
+  const S = SCHEMA[k]; const it = i >= 0 ? DATA[i] : {}; const isTask = S.where === 'private';
+  const fld = ([n, type = 'text', opt]) => {
+    const v = it[n] ?? '', lab = `<span class="font-label text-label-md text-on-surface">${LABEL[n]}</span>`;
+    if (type === 'select') return `<label class="flex flex-col gap-2">${lab}<select name="${n}" class="${inputCls}">${opt.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
+    if (type === 'textarea') return `<label class="flex flex-col gap-2 md:col-span-2">${lab}<textarea name="${n}" rows="3" class="${inputCls}">${esc(v)}</textarea></label>`;
+    if (type === 'file') return `<label class="flex flex-col gap-2">${lab}<input name="${n}" value="${esc(v)}" placeholder="URL yoki fayl tanlang" class="${inputCls}"><input type="file" data-for="${n}" class="font-body text-body-sm text-on-surface-muted file:mr-3 file:px-4 file:py-2 file:rounded file:border file:border-border-gold file:bg-transparent file:text-primary"></label>`;
+    return `<label class="flex flex-col gap-2 ${opt === 'w' ? 'md:col-span-2' : ''}">${lab}<input type="${type === 'date' ? 'date' : 'text'}" name="${n}" value="${esc(v)}" class="${inputCls}"></label>`;
   };
-  const ishlar = (it.talab_etiladigan_ishlar||[]).map(x=>`${x.bajarildi?'[x]':'[ ]'} ${x.muddat||''} | ${x.matn}`).join('\n');
-  document.getElementById('form').innerHTML = `<form class="f" id="ef">${S.fields.map(fld).join('')}
-    ${isTask?`<label class="w">Bajariladigan ishlar (har qatorda: <code>[ ] 2026-12-05 | ish matni</code>, bajarilgani <code>[x]</code>)<textarea name="_ishlar" style="min-height:110px">${esc(ishlar)}</textarea></label>`:''}
-    <div><button class="btn btn-gold">Saqlash</button> <button type="button" class="btn btn-line" onclick="document.getElementById('form').innerHTML=''">Bekor</button></div></form>`;
-  document.getElementById('ef').onsubmit = async e => {
-    e.preventDefault(); const btn=e.target.querySelector('button'); btn.disabled=true; btn.textContent='Saqlanmoqda…';
-    try{
-      const f = new FormData(e.target); const obj = {...it};
-      for(const [n,type] of S.fields){ if(type!=='file') obj[n]=f.get(n); }
-      for(const inp of e.target.querySelectorAll('input[type=file]')){
-        const n=inp.dataset.for; obj[n]=f.get(n);
-        if(inp.files[0]) obj[n] = await uploadFile(inp.files[0]);
-      }
-      if(isTask) obj.talab_etiladigan_ishlar = String(f.get('_ishlar')||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
-        const m=l.match(/^\[(x| )\]\s*(\d{4}-\d{2}-\d{2})?\s*\|?\s*(.*)$/i)||[,' ','',l];
-        return {matn:m[3].trim(), muddat:m[2]||'', bajarildi:m[1].toLowerCase()==='x'};});
-      const data = window._data;
-      if(i<0){ obj.id = S.prefix ? nextId(data,S.prefix) : slug(obj.sarlavha); data.push(obj); } else data[i]=obj;
-      await writeJSON(S.where, S.file, data, `${S.title}: ${i<0?'qo\'shildi':'tahrirlandi'} ${obj.id}`);
+  const ishlar = (it.talab_etiladigan_ishlar || []).map(x => `${x.bajarildi ? '[x]' : '[ ]'} ${x.muddat || ''} | ${x.matn}`).join('\n');
+  $('#form').innerHTML = `<form id="ef" class="bg-surface-card border border-border-gold rounded p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+    <h2 class="md:col-span-2 font-title text-title-lg text-on-surface">${i < 0 ? 'Yangi ' + S.one : esc(it.id || it.sarlavha)}</h2>
+    ${S.fields.map(fld).join('')}
+    ${isTask ? `<label class="flex flex-col gap-2 md:col-span-2"><span class="font-label text-label-md text-on-surface">Bajariladigan ishlar — har qatorda: <code class="text-primary">[ ] 2026-12-05 | ish matni</code> (bajarilgani <code class="text-primary">[x]</code>)</span><textarea name="_ishlar" rows="5" class="${inputCls}">${esc(ishlar)}</textarea></label>` : ''}
+    <div class="md:col-span-2 flex gap-3"><button class="${btnGold}"><span class="material-symbols-outlined text-title-md">save</span>Saqlash</button>
+    <button type="button" class="${btnLine}" onclick="document.getElementById('form').innerHTML=''">Bekor qilish</button></div></form>`;
+  $('#ef').onsubmit = async e => {
+    e.preventDefault(); const btn = e.target.querySelector('button'); btn.disabled = true; btn.lastChild.textContent = 'Saqlanmoqda…';
+    try {
+      const f = new FormData(e.target), obj = {...it};
+      S.fields.forEach(([n, type]) => { if (type !== 'file') obj[n] = f.get(n); });
+      for (const inp of e.target.querySelectorAll('input[type=file]')) { const n = inp.dataset.for; obj[n] = f.get(n); if (inp.files[0]) obj[n] = await uploadFile(inp.files[0]); }
+      if (isTask) obj.talab_etiladigan_ishlar = String(f.get('_ishlar') || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+        const m = l.match(/^\[(x| )\]\s*(\d{4}-\d{2}-\d{2})?\s*\|?\s*(.*)$/i) || [, ' ', '', l];
+        return {matn: m[3].trim(), muddat: m[2] || '', bajarildi: m[1].toLowerCase() === 'x'}; });
+      if (i < 0) { obj.id = S.prefix ? nextId(DATA, S.prefix) : slug(obj.sarlavha); DATA.push(obj); } else DATA[i] = obj;
+      await writeJSON(S.where, S.file, DATA, `${S.title}: ${i < 0 ? "qo'shildi" : 'tahrirlandi'} ${obj.id}`);
       toast('Saqlandi ✓'); listView(k);
-    }catch(err){ toast('Xato: '+err.message); btn.disabled=false; btn.textContent='Saqlash'; }
+    } catch (err) { toast('Xato: ' + err.message); btn.disabled = false; }
   };
-  scrollTo(0,0);
+  scrollTo({top: 0, behavior: 'smooth'});
 }
-const slug = s => (s||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'-'+Date.now().toString(36);
-function nextId(data, p){ const y=new Date().getFullYear(); const n=Math.max(0,...data.filter(x=>String(x.id).startsWith(`${p}-${y}-`)).map(x=>+x.id.split('-')[2]))+1; return `${p}-${y}-${String(n).padStart(3,'0')}`; }
-async function done(k,i){ const S=SCHEMA[k]; const d=window._data; d[i].holat='bajarildi'; d[i].bajarilgan_sana=today();
-  await writeJSON(S.where,S.file,d,`${d[i].id} bajarildi`); toast('Belgilandi ✓'); listView(k); }
-async function del(k,i){ const S=SCHEMA[k]; const d=window._data; if(!confirm(`"${d[i].id}" o'chirilsinmi?`)) return;
-  const [r]=d.splice(i,1); await writeJSON(S.where,S.file,d,`${S.title}: o'chirildi ${r.id}`); toast('O\'chirildi'); listView(k); }
+const slug = s => (s || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '-' + Date.now().toString(36);
+function nextId(d, p) { const y = TODAY.getFullYear(); const n = Math.max(0, ...d.filter(x => String(x.id).startsWith(`${p}-${y}-`)).map(x => +x.id.split('-')[2])) + 1; return `${p}-${y}-${String(n).padStart(3, '0')}`; }
+async function done(k, i) { const S = SCHEMA[k]; DATA[i].holat = 'bajarildi'; DATA[i].bajarilgan_sana = todayISO(); await writeJSON(S.where, S.file, DATA, `${DATA[i].id} bajarildi`); toast('Bajarildi ✓'); listView(k); }
+async function del(k, i) { const S = SCHEMA[k]; if (!confirm(`"${DATA[i].id || DATA[i].sarlavha}" o'chirilsinmi?`)) return; const [r] = DATA.splice(i, 1); await writeJSON(S.where, S.file, DATA, `${S.title}: o'chirildi ${r.id}`); toast("O'chirildi"); listView(k); }
 
-side(); render();
+render();
 </script>
-</body>
-</html>
+</body></html>

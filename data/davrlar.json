@@ -2,37 +2,37 @@
   {
     "id": "adliya",
     "nomi": "Adliya vazirligi",
-    "yillar": "20XX – 20XX",
-    "lavozim": "Lavozim nomi",
-    "tavsif": "Adliya organlarida normativ-huquqiy hujjatlar ekspertizasi va huquqiy targ'ibot bilan shug'ullangan davr.",
-    "yutuqlar": ["Yutuq 1", "Yutuq 2"],
-    "ikon": "building"
+    "yillar": "2011 – 2016",
+    "lavozim": "Katta huquqiy maslahatchi",
+    "tavsif": "Qonun loyihalarini huquqiy ekspertizadan o'tkazish va normativ-huquqiy bazani tizimlashtirish.",
+    "yutuqlar": [],
+    "ikon": "account_balance"
   },
   {
     "id": "sud",
     "nomi": "Sud tizimi",
-    "yillar": "20XX – 20XX",
-    "lavozim": "Lavozim nomi",
-    "tavsif": "Sud tizimida ishlar ko'rilishi, sud amaliyotini umumlashtirish bilan bog'liq faoliyat.",
-    "yutuqlar": ["Yutuq 1", "Yutuq 2"],
-    "ikon": "scales"
+    "yillar": "2016 – 2020",
+    "lavozim": "Iqtisodiy sud sudyasi",
+    "tavsif": "Korporativ, soliq va shartnomaviy nizolarni odil sudlov tamoyillari asosida ko'rib chiqish.",
+    "yutuqlar": [],
+    "ikon": "gavel"
   },
   {
     "id": "ombudsman",
     "nomi": "Biznes ombudsman",
-    "yillar": "20XX – 20XX",
-    "lavozim": "Lavozim nomi",
-    "tavsif": "Tadbirkorlik subyektlarining huquq va qonuniy manfaatlarini himoya qilish, murojaatlar bilan ishlash.",
-    "yutuqlar": ["Yutuq 1", "Yutuq 2"],
-    "ikon": "shield"
+    "yillar": "2020 – 2023",
+    "lavozim": "Bo'lim boshlig'i",
+    "tavsif": "Investorlar va tadbirkorlarning qonuniy manfaatlarini davlat organlari oldida himoya qilish.",
+    "yutuqlar": [],
+    "ikon": "verified_user"
   },
   {
     "id": "hozirgi",
     "nomi": "Hozirgi faoliyat",
-    "yillar": "20XX – h.v.",
-    "lavozim": "Lavozim nomi",
-    "tavsif": "Hozirgi ish joyidagi faoliyat: murojaatlar va topshiriqlar ijrosi.",
-    "yutuqlar": ["Yutuq 1"],
-    "ikon": "star"
+    "yillar": "2023 – HOZIR",
+    "lavozim": "Mustaqil ekspert · Advokat",
+    "tavsif": "Murakkab korporativ nizolar, xalqaro arbitraj va strategik huquqiy konsalting xizmatlari.",
+    "yutuqlar": [],
+    "ikon": "workspace_premium"
   }
 ]

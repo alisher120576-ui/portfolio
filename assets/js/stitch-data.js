@@ -1,0 +1,218 @@
+/* Stitch dizayni ustiga data/*.json ma'lumotlarini joylaydi.
+ * Qoida: JSON massivi bo'sh bo'lsa — Stitch'dagi namuna kartochkalar qoladi;
+ * yozuv bo'lsa — Stitch kartochkasi shablon sifatida klonlanib, to'ldiriladi.
+ * Stitch'ning o'z skriptlari (filtr, lightbox, video almashtirish) shu skriptdan
+ * KEYIN ishlaydi, shuning uchun yangi kartochkalarda ham ishlaydi. */
+(function () {
+  const ROOT = location.pathname.includes('/admin/') ? '../' : '';
+  function load(name) {
+    try {
+      const x = new XMLHttpRequest();
+      x.open('GET', ROOT + 'data/' + name + '.json?v=' + Date.now(), false);
+      x.send();
+      return x.status === 200 ? JSON.parse(x.responseText) : null;
+    } catch (e) { return null; }
+  }
+  const D = {
+    davrlar: load('davrlar') || [],
+    maqolalar: load('maqolalar') || [],
+    videolar: load('videolar') || [],
+    sertifikatlar: load('sertifikatlar') || [],
+  };
+  const DAVR = Object.fromEntries(D.davrlar.map(d => [d.id, d]));
+  const davrNomi = id => (DAVR[id] && DAVR[id].nomi) || id || '';
+  const OY = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+  const sana = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return d ? `${d} ${OY[+m - 1]}, ${y}` : s; };
+  const yil = s => (s || '').slice(0, 4);
+  const ytId = u => ((u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+  const cover = v => v.muqova || (ytId(v.youtube) ? `https://i.ytimg.com/vi/${ytId(v.youtube)}/hqdefault.jpg` : '');
+  const byDate = (a, b) => String(b.sana || b.yil || '').localeCompare(String(a.sana || a.yil || ''));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const setText = (el, t) => { if (el) el.textContent = t; };
+  const setImg = (img, src, alt) => { if (img && src) { img.src = src; if (alt) img.alt = alt; } };
+
+  /** Konteynerdagi shablon kartochkalarni ma'lumot bilan almashtiradi */
+  function fill(container, selector, items, filler, limit) {
+    if (!container || !items.length) return false;
+    const tpl = $(selector, container);
+    if (!tpl) return false;
+    $$(selector, container).forEach(n => n.remove());
+    const anchor = container.querySelector(':scope > :not(' + selector + ')');
+    items.slice(0, limit || items.length).forEach((it, i) => {
+      const n = tpl.cloneNode(true);
+      n.classList.remove('hidden');
+      filler(n, it, i);
+      anchor ? container.insertBefore(n, anchor) : container.appendChild(n);
+    });
+    return true;
+  }
+
+  const maqolalar = D.maqolalar.slice().sort(byDate);
+  const videolar = D.videolar.slice().sort(byDate);
+  const sertifikatlar = D.sertifikatlar.slice().sort(byDate);
+
+  function articleFill(n, a) {
+    n.setAttribute('data-category', a.davr); n.setAttribute('data-period', a.davr);
+    setImg($('img', n), a.rasm, a.sarlavha);
+    if (!a.rasm && $('img', n)) $('img', n).style.opacity = '.25';
+    const spans = $$('span[data-design-text-token]', n);
+    setText(spans[0], davrNomi(a.davr)); setText(spans[1], sana(a.sana));
+    setText($('h2, h3', n), a.sarlavha); setText($('p', n), a.qisqa);
+    const link = $('a', n); const url = a.havola || a.fayl;
+    if (link) { link.href = url || '#'; if (url) { link.target = '_blank'; link.rel = 'noopener'; } }
+  }
+
+  function videoAttrs(n, v) {
+    const dvr = DAVR[v.davr];
+    n.setAttribute('data-period', v.davr);
+    ['data-src', 'data-video-src'].forEach(k => n.hasAttribute(k) && n.setAttribute(k, cover(v)));
+    n.setAttribute('data-cat', `${davrNomi(v.davr)} · ${yil(v.sana)}`);
+    n.setAttribute('data-dur', v.davomiylik || ''); n.setAttribute('data-video-duration', v.davomiylik || '');
+    n.setAttribute('data-title', v.sarlavha); n.setAttribute('data-video-title', v.sarlavha);
+    n.setAttribute('data-desc', v.tavsif || v.manba || ''); n.setAttribute('data-video-desc', v.tavsif || v.manba || '');
+    n.setAttribute('data-play', v.youtube || v.fayl || '');
+    setImg($('img', n), cover(v), v.sarlavha);
+    const lab = $$('span[data-design-text-token]', n);
+    // [0]=davomiylik, [1]=davr
+    setText(lab[0], v.davomiylik || ''); setText(lab[1], dvr ? dvr.nomi : v.davr);
+    setText($('h3, h4', n), v.sarlavha); setText($('p', n), v.tavsif || v.manba || '');
+  }
+
+  function setFeatured(v, ids) {
+    setImg(document.getElementById(ids.img), cover(v), v.sarlavha);
+    setText(document.getElementById(ids.title), v.sarlavha);
+    setText(document.getElementById(ids.desc), v.tavsif || v.manba || '');
+    setText(document.getElementById(ids.dur), v.davomiylik || '');
+    if (ids.cat) setText(document.getElementById(ids.cat), `${davrNomi(v.davr)} · ${yil(v.sana)}`);
+    window.__currentVideo = v.youtube || v.fayl || '';
+  }
+
+  const ICON = { xalqaro: 'military_tech', mukofot: 'workspace_premium', malaka: 'verified' };
+  function certFill(n, c) {
+    n.setAttribute('data-type', c.turi || 'malaka');
+    n.setAttribute('data-title', c.sarlavha); n.setAttribute('data-issuer', c.beruvchi || '');
+    n.setAttribute('data-year', c.yil || ''); n.setAttribute('data-code', c.raqam || '—');
+    n.setAttribute('data-img', c.rasm || '');
+    const icon = $('.material-symbols-outlined', n); if (icon) icon.textContent = ICON[c.turi] || 'verified';
+    setText($$('span[data-design-text-token]', n)[0], c.yil || '');
+    setText($('h2, h3', n), c.sarlavha); setText($('p', n), c.beruvchi || '');
+  }
+
+  function careerFill(n, d) {
+    $('.material-symbols-outlined', n).textContent = d.ikon || 'work';
+    setText($('span[data-design-text-token="label-sm"]', n), d.yillar);
+    setText($('h3', n), d.nomi); setText($('header p', n), d.lavozim);
+    setText($('p[data-design-text-token="body-md"]', n), d.tavsif);
+    const a = $('footer a', n); if (a) a.href = 'faoliyat.html#' + d.id;
+  }
+
+  const page = window.PAGE;
+
+  if (page === 'home') {
+    const career = $('#faoliyat .grid');
+    if (career && D.davrlar.length) {
+      const cards = $$('article', career);
+      D.davrlar.slice(0, cards.length).forEach((d, i) => careerFill(cards[i], d));
+    }
+    fill($('#maqolalar .grid'), '.article-card', maqolalar, articleFill, 3);
+    if (videolar.length) {
+      setFeatured(videolar[0], { img: 'featured-video-img', title: 'featured-video-title', desc: 'featured-video-desc', dur: 'featured-video-duration' });
+      fill($('#video .lg\\:col-span-4'), '.video-thumb-btn', videolar.slice(1).concat(videolar.length < 4 ? [] : []), videoAttrs, 3);
+    }
+    const certGrid = $('#sertifikatlar .grid');
+    if (certGrid && sertifikatlar.length) fill(certGrid, 'article', sertifikatlar, (n, c) => {
+      $('.material-symbols-outlined', n).textContent = ICON[c.turi] || 'verified';
+      setText($('span[data-design-text-token="label-sm"]', n), c.yil);
+      setText($('h3', n), c.sarlavha); setText($('p', n), c.beruvchi);
+    }, 4);
+  }
+
+  if (page === 'maqolalar') {
+    if (fill($('#articles-grid'), '.archive-card', maqolalar, articleFill)) {
+      const info = $('nav[aria-label="Sahifalash"]');
+      if (info) info.innerHTML = `<span class="font-body text-body-sm text-on-surface-muted tabular-nums">Jami ${maqolalar.length} ta maqola</span>`;
+    }
+  }
+
+  if (page === 'video' && videolar.length) {
+    setFeatured(videolar[0], { img: 'player-img', title: 'player-title', desc: 'player-desc', dur: 'player-duration', cat: 'player-cat' });
+    fill($$('section .grid').find(g => $('.video-card', g)), '.video-card', videolar, videoAttrs);
+  }
+
+  if (page === 'sertifikatlar' && sertifikatlar.length) {
+    fill($$('section .grid').find(g => $('.cert-card', g)), '.cert-card', sertifikatlar, certFill);
+  }
+
+  if (page === 'faoliyat') {
+    const cnt = (arr, id) => arr.filter(x => x.davr === id).length;
+    const tl = $('#timeline');
+    if (tl) tl.innerHTML = D.davrlar.map(d => `
+      <li id="${d.id}" class="ml-10 scroll-mt-28">
+        <span class="absolute -left-5 flex w-10 h-10 rounded-full ${d.id === 'hozirgi' ? 'bg-primary text-on-primary' : 'bg-surface-card text-primary'} border border-border-gold items-center justify-center">
+          <span class="material-symbols-outlined text-title-md">${d.ikon || 'work'}</span></span>
+        <article class="bg-surface-card border ${d.id === 'hozirgi' ? 'border-border-gold' : 'border-border-subtle'} rounded p-6 lg:p-8 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-title text-title-lg text-on-surface">${d.nomi}</h2>
+            <span class="font-label text-label-sm text-primary uppercase tabular-nums">${d.yillar}</span>
+          </div>
+          <p class="font-body text-body-sm text-primary">${d.lavozim}</p>
+          <p class="font-body text-body-md text-on-surface-muted">${d.tavsif}</p>
+          ${(d.yutuqlar || []).length ? `<ul class="flex flex-col gap-2">${d.yutuqlar.map(y => `<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-title-md shrink-0">check_circle</span><span class="font-body text-body-md text-on-surface">${y}</span></li>`).join('')}</ul>` : ''}
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-border-subtle">
+            <a href="maqolalar.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">Maqolalar (${cnt(D.maqolalar, d.id)})</a>
+            <a href="video.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">Video (${cnt(D.videolar, d.id)})</a>
+            <a href="sertifikatlar.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">Sertifikatlar (${cnt(D.sertifikatlar, d.id)})</a>
+          </div>
+        </article>
+      </li>`).join('');
+    // menyuda Faoliyat faol bo'lsin
+    $$('header nav a').forEach(a => {
+      const on = a.getAttribute('href') === 'faoliyat.html';
+      ['text-on-surface', 'border-b-2', 'border-primary'].forEach(c => a.classList.toggle(c, on));
+      a.classList.toggle('text-on-surface-muted', !on);
+    });
+  }
+
+  /* ---- Stitch skriptlaridan keyin ishlaydi ---- */
+  window.stitchAfter = function () {
+    // ?davr=sud -> tegishli tabni bosish
+    const davr = new URLSearchParams(location.search).get('davr');
+    if (davr) {
+      const tab = $(`button[data-period="${davr}"]`) || $(`button[data-filter="${davr}"]`);
+      if (tab) tab.click();
+      else $$('.cert-card').forEach(c => { const it = D.sertifikatlar.find(s => s.sarlavha === c.getAttribute('data-title')); if (it && it.davr !== davr) c.classList.add('hidden'); });
+    }
+    // Video: play tugmasi haqiqiy videoni ochadi
+    const modal = document.createElement('div');
+    modal.className = 'hidden fixed inset-0 z-[60] bg-surface/95 flex items-center justify-center p-6';
+    modal.innerHTML = '<div class="w-full max-w-5xl relative"><button type="button" aria-label="Yopish" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-surface-card border border-border-gold text-primary flex items-center justify-center"><span class="material-symbols-outlined">close</span></button><div class="vbox aspect-video bg-black border border-border-gold rounded overflow-hidden"></div></div>';
+    document.body.appendChild(modal);
+    const close = () => { modal.classList.add('hidden'); $('.vbox', modal).innerHTML = ''; };
+    modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('button')) close(); });
+    const play = src => {
+      if (!src) return;
+      const id = ytId(src);
+      $('.vbox', modal).innerHTML = id
+        ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        : `<video class="w-full h-full" src="${src}" controls autoplay></video>`;
+      modal.classList.remove('hidden');
+    };
+    $$('.video-card, .video-thumb-btn').forEach(b => b.addEventListener('click', () => { window.__currentVideo = b.getAttribute('data-play') || ''; }));
+    $$('button[aria-label*="ijro etish"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); play(window.__currentVideo); }));
+    // Sertifikat lightbox'ida rasm
+    const lb = document.getElementById('cert-lightbox');
+    if (lb) $$('.cert-card').forEach(c => c.addEventListener('click', () => {
+      let img = $('#lb-img', lb); const src = c.getAttribute('data-img');
+      if (!img) { img = document.createElement('img'); img.id = 'lb-img'; img.className = 'w-full max-h-[50vh] object-contain rounded-sm border border-border-subtle'; $('#lb-title', lb).parentElement.before(img); }
+      img.src = src || ''; img.classList.toggle('hidden', !src);
+    }));
+    // Kontakt formasi -> email
+    const form = document.getElementById('contact-form');
+    if (form) form.addEventListener('submit', () => {
+      const v = $$('input', form).map(i => i.value);
+      const email = ($('a[href^="mailto:"]') || {}).href || '';
+      if (email) window.open(`${email}?subject=${encodeURIComponent('Saytdan murojaat: ' + (v[2] || ''))}&body=${encodeURIComponent(`Ism: ${v[0]}\nTelefon: ${v[1]}\nMavzu: ${v[2]}`)}`);
+    }, true); // capture: Stitch formani tozalashidan oldin o'qiymiz
+  };
+})();
