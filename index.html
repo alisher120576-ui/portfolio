@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{ism} — Huquqshunos portfoliosi</title>
+<meta name="description" content="Adliya, sud va biznes ombudsman tizimidagi tajriba: maqolalar, videolar, sertifikatlar.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="nav" id="nav"></header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1 id="h1"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="features">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3"><path d="M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Adliya tizimi</div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a4 3 0 0 0 6 0zm14 0-3 7a4 3 0 0 0 6 0z"/></svg>Sud tizimi</div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Biznes ombudsman</div>
+      </div>
+      <div class="hero-cta">
+        <a href="faoliyat.html" class="btn btn-gold">Portfolioni ko'rish →</a>
+        <a href="video.html" class="play"><i>▶</i>Video chiqishlar</a>
+      </div>
+    </div>
+    <div class="hero-art" id="art">
+      <svg viewBox="0 0 400 460" fill="none">
+        <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="460"><stop offset="0" stop-color="#F0D59A"/><stop offset=".5" stop-color="#C9A35B"/><stop offset="1" stop-color="#6E5428"/></linearGradient></defs>
+        <g stroke="url(#g)" stroke-width="3" stroke-linecap="round">
+          <path d="M200 40v360"/><circle cx="200" cy="34" r="10" fill="url(#g)"/>
+          <path d="M60 110h280"/><path d="M200 110l-10-30h20z" fill="url(#g)"/>
+          <path d="M80 110 40 230M80 110l40 120M320 110l-40 120M320 110l40 120"/>
+          <path d="M30 230q50 50 100 0z" fill="#C9A35B22"/><path d="M270 230q50 50 100 0z" fill="#C9A35B22"/>
+          <path d="M140 400h120M120 430h160" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-title"><h2>Faoliyat yo'li</h2><p>Har bir davr bo'yicha maqola, video va sertifikatlar alohida jamlangan</p></div>
+    <div class="grid g4" id="career"></div>
+  </div>
+</section>
+
+<section id="haqimda">
+  <div class="wrap about">
+    <div class="txt">
+      <h2>Men haqimda</h2>
+      <p id="bio"></p>
+      <ul class="checks" id="checks"></ul>
+      <a href="faoliyat.html" class="btn btn-line">To'liq faoliyat →</a>
+    </div>
+    <div class="portrait" id="portrait"></div>
+    <div class="doc-card">
+      <h3>Rasmiy hujjatlar</h3>
+      <p class="muted" style="margin-bottom:22px">Rezyume, diplom va malaka hujjatlari</p>
+      <a href="#" class="btn btn-line btn-sm" id="cv" target="_blank">Rezyume (PDF) →</a>
+      <a href="sertifikatlar.html" class="btn btn-line btn-sm" style="margin-top:10px">Sertifikatlar →</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats" id="stats"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title"><h2>Maqolalar</h2></div>
+    <div class="chips" id="achips"></div>
+    <div class="grid g3" id="articles"></div>
+    <div class="center"><a href="maqolalar.html" class="btn btn-line">Barcha maqolalar →</a></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-title"><h2>Video</h2></div>
+    <div class="grid g3" id="videos"></div>
+    <div class="center"><a href="video.html" class="btn btn-line">Barcha videolar →</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title"><h2>Sertifikatlar va mukofotlar</h2></div>
+    <div class="grid g4" id="certs"></div>
+    <div class="center"><a href="sertifikatlar.html" class="btn btn-line">Barcha sertifikatlar →</a></div>
+  </div>
+</section>
+
+<div class="contact" id="kontakt">
+  <div class="wrap">
+    <div><h2>Savolingiz bormi?</h2><p class="muted">Xabar qoldiring — tez orada javob beraman</p></div>
+    <form class="form" id="cform">
+      <input name="ism" placeholder="Ismingiz" required>
+      <input name="tel" placeholder="Telefon" required>
+      <input name="mavzu" placeholder="Mavzu" required>
+      <button class="btn btn-gold">Yuborish →</button>
+      <label class="consent"><input type="checkbox" required style="width:auto"> Shaxsiy ma'lumotlarni qayta ishlashga roziman</label>
+    </form>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+<script src="assets/js/app.js"></script>
+<script>homePage();</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin panel</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+body{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#080b11;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
+aside .logo{margin-bottom:30px}
+aside button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:#cfc8ba;padding:11px 12px;font:500 13px var(--sans);cursor:pointer;text-align:left;border-left:2px solid transparent}
+aside button.on,aside button:hover{color:var(--gold);background:#141A26;border-left-color:var(--gold)}
+main{padding:28px 34px;overflow:auto}
+h1{font-family:var(--serif);font-size:32px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.kpi{background:var(--card);border:1px solid var(--line);padding:20px}
+.kpi b{font-family:var(--serif);font-size:40px;display:block;line-height:1}
+.kpi span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#18202E}
+.badge{display:inline-block;padding:3px 9px;font-size:11px;font-weight:600;border-radius:2px;white-space:nowrap}
+.b-red{background:#E06B5B22;color:var(--red)}.b-amber{background:#E0A84B22;color:var(--amber)}.b-green{background:#5BBE8A22;color:var(--green)}.b-gray{background:#ffffff10;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line-gold);padding:22px;margin-bottom:22px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.f label.w{grid-column:1/-1}
+.f input,.f select,.f textarea{background:#0e131c;border:1px solid var(--line);color:var(--text);padding:10px;font:13px var(--sans)}
+.f textarea{min-height:80px;resize:vertical}
+.x{background:none;border:1px solid var(--line);color:var(--muted);padding:5px 9px;cursor:pointer;font-size:12px;margin:2px}
+.x:hover{color:var(--gold);border-color:var(--gold)}
+.msg{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--gold);padding:12px 18px;display:none;z-index:9}
+.note{background:#141A26;border:1px solid var(--line);padding:14px 18px;font-size:13px;color:#cfc8ba;margin-bottom:20px}
+.sub{font-size:12px;color:var(--muted);margin-top:4px}
+@media(max-width:900px){body{grid-template-columns:1fr}aside{position:static;height:auto}.kpis{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><span class="mono">A</span><span><b>Admin</b><small>Boshqaruv paneli</small></span></div>
+  <nav id="side"></nav>
+</aside>
+<main id="main"></main>
+<div class="msg" id="msg"></div>
+
+<script>
+/* ================== SOZLAMALAR ==================
+   Token va repo nomlari faqat shu brauzerning localStorage'ida saqlanadi.
+   Murojaat/topshiriqlar MAXFIY (private) repoda turadi — ochiq saytga chiqmaydi. */
+const CFG = JSON.parse(localStorage.getItem('adminCfg')||'{}');
+const saveCfg = () => localStorage.setItem('adminCfg', JSON.stringify(CFG));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tashkent'})).toISOString().slice(0,10);
+const daysLeft = d => d ? Math.round((new Date(d) - new Date(today()))/864e5) : null;
+const toast = t => { const m=document.getElementById('msg'); m.textContent=t; m.style.display='block'; setTimeout(()=>m.style.display='none',3500); };
+
+/* ---------- GitHub API ---------- */
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function gh(path, opts={}){
+  const r = await fetch(`https://api.github.com${path}`, {...opts, headers:{Authorization:`Bearer ${CFG.token}`, Accept:'application/vnd.github+json', ...(opts.headers||{})}});
+  if(!r.ok) throw new Error(`${r.status}: ${(await r.json().catch(()=>({}))).message||''}`);
+  return r.json();
+}
+const repoOf = where => where==='private' ? CFG.privRepo : CFG.pubRepo;
+const cache = {};
+async function readJSON(where, file){
+  const j = await gh(`/repos/${CFG.owner}/${repoOf(where)}/contents/${file}`);
+  cache[where+file] = j.sha; return JSON.parse(b64d(j.content));
+}
+async function writeJSON(where, file, data, msg){
+  const j = await gh(`/repos/${CFG.owner}/${repoOf(where)}/contents/${file}`, {method:'PUT', body:JSON.stringify({
+    message: msg, content: b64e(JSON.stringify(data,null,2)+'\n'), sha: cache[where+file]})});
+  cache[where+file] = j.content.sha;
+}
+async function uploadFile(file){
+  const buf = new Uint8Array(await file.arrayBuffer()); let bin=''; for(let i=0;i<buf.length;i+=0x8000) bin+=String.fromCharCode(...buf.subarray(i,i+0x8000));
+  const name = `uploads/${Date.now()}-${file.name.replace(/[^\w.-]+/g,'_')}`;
+  await gh(`/repos/${CFG.owner}/${CFG.pubRepo}/contents/${name}`, {method:'PUT', body:JSON.stringify({message:`Fayl yuklandi: ${file.name}`, content:btoa(bin)})});
+  return name;
+}
+
+/* ---------- Bo'lim sxemalari ---------- */
+const DAVR = ['adliya','sud','ombudsman','hozirgi'];
+const HOLAT = ['yangi','jarayonda','bajarildi','yopildi','bekor'];
+const SCHEMA = {
+  murojaatlar:{where:'private', file:'data/murojaatlar.json', title:'Murojaatlar', prefix:'M',
+    fields:[['kelgan_sana','date'],['raqam'],['murojaatchi'],['muddat','date'],['mavzu','textarea'],['qisqa_tahlil','textarea'],['ustuvorlik','select',['past','o\'rta','yuqori']],['holat','select',HOLAT],['muddat_asosi'],['izoh','textarea']],
+    cols:['id','kelgan_sana','murojaatchi','mavzu']},
+  topshiriqlar:{where:'private', file:'data/topshiriqlar.json', title:'Topshiriqlar', prefix:'T',
+    fields:[['berilgan_sana','date'],['hujjat'],['kim_bergan'],['muddat','date'],['mazmun','textarea'],['ustuvorlik','select',['past','o\'rta','yuqori']],['holat','select',HOLAT],['izoh','textarea']],
+    cols:['id','berilgan_sana','kim_bergan','mazmun']},
+  maqolalar:{where:'public', file:'data/maqolalar.json', title:'Maqolalar',
+    fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['qisqa','textarea'],['havola'],['manba'],['rasm','file'],['fayl','file']], cols:['sana','davr','sarlavha']},
+  videolar:{where:'public', file:'data/videolar.json', title:'Video',
+    fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['manba'],['youtube'],['davomiylik'],['muqova','file'],['fayl','file']], cols:['sana','davr','sarlavha']},
+  sertifikatlar:{where:'public', file:'data/sertifikatlar.json', title:'Sertifikatlar',
+    fields:[['davr','select',DAVR],['turi','select',['malaka','xalqaro','mukofot']],['yil'],['sarlavha','text','w'],['beruvchi'],['rasm','file']], cols:['yil','davr','sarlavha']},
+};
+const LABEL = {kelgan_sana:'Kelgan sana',berilgan_sana:'Berilgan sana',raqam:'Kiruvchi raqam',murojaatchi:'Murojaatchi',muddat:'Muddat',mavzu:'Mavzu',qisqa_tahlil:'Qisqa tahlil',ustuvorlik:'Ustuvorlik',holat:'Holat',muddat_asosi:'Muddat asosi',izoh:'Izoh',hujjat:'Hujjat (raqam/sana)',kim_bergan:'Kim bergan',mazmun:'Mazmuni',davr:'Davr',sana:'Sana',sarlavha:'Sarlavha',qisqa:'Qisqacha',havola:'Havola (URL)',manba:'Manba',rasm:'Rasm',fayl:'Fayl (PDF/video)',youtube:'YouTube havola',davomiylik:'Davomiyligi',muqova:'Muqova rasmi',turi:'Turi',yil:'Yil',beruvchi:'Beruvchi tashkilot',id:'ID'};
+
+function badge(it){
+  if(['bajarildi','yopildi','bekor'].includes(it.holat)) return `<span class="badge b-green">${esc(it.holat)}</span>`;
+  const d = daysLeft(it.muddat); if(d===null) return '<span class="badge b-gray">—</span>';
+  const c = d<0?'b-red':d<=5?'b-amber':'b-green';
+  return `<span class="badge ${c}">${d<0?`${-d} kun o'tgan`:d===0?'BUGUN':d+' kun'}</span>`;
+}
+
+/* ---------- Ekranlar ---------- */
+const TABS = [['dash','◈ Boshqaruv paneli'],['murojaatlar','✉ Murojaatlar'],['topshiriqlar','☰ Topshiriqlar'],['maqolalar','§ Maqolalar'],['videolar','▶ Video'],['sertifikatlar','✦ Sertifikatlar'],['cfg','⚙ Sozlamalar']];
+let tab = CFG.token ? 'dash' : 'cfg';
+const main = document.getElementById('main');
+function side(){ document.getElementById('side').innerHTML = TABS.map(([k,t])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${t}</button>`).join(''); }
+function go(k){ tab=k; side(); render(); }
+
+async function render(){
+  if(tab==='cfg') return cfgView();
+  if(!CFG.token) return go('cfg');
+  main.innerHTML = '<p class="muted">Yuklanmoqda…</p>';
+  try{ tab==='dash' ? await dashView() : await listView(tab); }
+  catch(e){ main.innerHTML = `<div class="note">Xatolik: ${esc(e.message)}<br>Sozlamalarni tekshiring.</div>`; }
+}
+
+function cfgView(){
+  main.innerHTML = `<h1>Sozlamalar</h1>
+  <div class="note">GitHub'da <b>Settings → Developer settings → Fine-grained tokens</b> orqali token yarating: faqat ikkita repo (sayt va maxfiy kuzatuv repo) uchun <b>Contents: Read and write</b> ruxsati. Token faqat shu brauzerda saqlanadi.</div>
+  <form class="f" id="cf">
+    <label>GitHub foydalanuvchi nomi<input name="owner" value="${esc(CFG.owner||'')}" required></label>
+    <label>GitHub token<input name="token" type="password" value="${esc(CFG.token||'')}" required></label>
+    <label>Sayt repo (ochiq)<input name="pubRepo" value="${esc(CFG.pubRepo||'portfolio')}" required></label>
+    <label>Kuzatuv repo (maxfiy)<input name="privRepo" value="${esc(CFG.privRepo||'ish-kuzatuv')}" required></label>
+    <div><button class="btn btn-gold">Saqlash</button> <button type="button" class="btn btn-line" onclick="localStorage.removeItem('adminCfg');location.reload()">Chiqish (tokenni o'chirish)</button></div>
+  </form>`;
+  document.getElementById('cf').onsubmit = e => { e.preventDefault(); Object.assign(CFG, Object.fromEntries(new FormData(e.target))); saveCfg(); toast('Saqlandi'); go('dash'); };
+}
+
+async function dashView(){
+  const [m,t] = await Promise.all([readJSON('private','data/murojaatlar.json'), readJSON('private','data/topshiriqlar.json')]);
+  const all = [...m.map(x=>({...x,_t:'Murojaat',_txt:x.mavzu})), ...t.map(x=>({...x,_t:'Topshiriq',_txt:x.mazmun}))];
+  const open = all.filter(x=>!['bajarildi','yopildi','bekor'].includes(x.holat));
+  const soon = open.filter(x=>{const d=daysLeft(x.muddat); return d!==null&&d>=0&&d<=3;});
+  const over = open.filter(x=>daysLeft(x.muddat)<0);
+  open.sort((a,b)=>(a.muddat||'9').localeCompare(b.muddat||'9'));
+  main.innerHTML = `<h1>Boshqaruv paneli</h1>
+  <div class="kpis">
+    <div class="kpi"><b>${open.length}</b><span>Ochiq ishlar (${m.length} murojaat / ${t.length} topshiriq jami)</span></div>
+    <div class="kpi"><b style="color:var(--amber)">${soon.length}</b><span>Muddati yaqin (≤3 kun)</span></div>
+    <div class="kpi"><b style="color:var(--red)">${over.length}</b><span>Muddati o'tgan</span></div>
+    <div class="kpi"><b style="color:var(--green)">${all.length-open.length}</b><span>Bajarilgan</span></div>
+  </div>
+  <table><tr><th>ID</th><th>Turi</th><th>Mazmuni</th><th>Muddat</th><th>Qolgan</th><th>Keyingi ish</th></tr>
+  ${open.map(x=>{const nx=(x.talab_etiladigan_ishlar||[]).find(i=>!i.bajarildi);
+    return `<tr><td>${esc(x.id)}</td><td>${x._t}</td><td>${esc(x._txt)}</td><td>${esc(x.muddat)}</td><td>${badge(x)}</td><td>${nx?`${esc(nx.matn)}<div class="sub">${esc(nx.muddat||'')}</div>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Ochiq ish yo\'q</td></tr>'}
+  </table>`;
+}
+
+let editIdx = null;
+async function listView(k){
+  const S = SCHEMA[k]; const data = await readJSON(S.where, S.file);
+  const isTask = S.where==='private';
+  const rows = [...data.keys()].sort((a,b)=>String(data[b][S.cols[0]]).localeCompare(String(data[a][S.cols[0]])));
+  main.innerHTML = `<h1>${S.title}</h1>
+  ${isTask?'<div class="note">Asosiy usul: hujjatni Claude\'ga bering — u tahlil qilib shu yerga qo\'shadi. Bu forma qo\'lda tuzatish uchun.</div>':''}
+  <div class="row"><button class="btn btn-gold btn-sm" onclick="editItem('${k}',-1)">+ Yangi qo'shish</button></div>
+  <div id="form"></div>
+  <table><tr>${S.cols.map(c=>`<th>${LABEL[c]}</th>`).join('')}${isTask?'<th>Muddat</th><th>Holat</th>':''}<th></th></tr>
+  ${rows.map(i=>{const it=data[i]; return `<tr>${S.cols.map(c=>`<td>${esc(String(it[c]??'').slice(0,120))}</td>`).join('')}
+    ${isTask?`<td>${esc(it.muddat)}</td><td>${badge(it)}</td>`:''}
+    <td style="white-space:nowrap">${isTask&&!['bajarildi','yopildi'].includes(it.holat)?`<button class="x" onclick="done('${k}',${i})">✓ Bajarildi</button>`:''}
+    <button class="x" onclick="editItem('${k}',${i})">Tahrir</button><button class="x" onclick="del('${k}',${i})">O'chirish</button></td></tr>`}).join('')||'<tr><td colspan="9" class="muted">Bo\'sh</td></tr>'}
+  </table>`;
+  window._data = data;
+}
+
+function editItem(k, i){
+  const S = SCHEMA[k]; const it = i>=0 ? window._data[i] : {}; editIdx = i;
+  const isTask = S.where==='private';
+  const fld = ([n,type='text',opt]) => {
+    const v = it[n] ?? (type==='select' && Array.isArray(opt) ? '' : '');
+    const cls = type==='textarea'||opt==='w' ? 'w' : '';
+    if(type==='select') return `<label>${LABEL[n]}<select name="${n}">${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
+    if(type==='textarea') return `<label class="w">${LABEL[n]}<textarea name="${n}">${esc(v)}</textarea></label>`;
+    if(type==='file') return `<label>${LABEL[n]}<input name="${n}" value="${esc(v)}" placeholder="URL yoki fayl tanlang"><input type="file" data-for="${n}"></label>`;
+    return `<label class="${cls}">${LABEL[n]}<input type="${type==='date'?'date':'text'}" name="${n}" value="${esc(v)}"></label>`;
+  };
+  const ishlar = (it.talab_etiladigan_ishlar||[]).map(x=>`${x.bajarildi?'[x]':'[ ]'} ${x.muddat||''} | ${x.matn}`).join('\n');
+  document.getElementById('form').innerHTML = `<form class="f" id="ef">${S.fields.map(fld).join('')}
+    ${isTask?`<label class="w">Bajariladigan ishlar (har qatorda: <code>[ ] 2026-12-05 | ish matni</code>, bajarilgani <code>[x]</code>)<textarea name="_ishlar" style="min-height:110px">${esc(ishlar)}</textarea></label>`:''}
+    <div><button class="btn btn-gold">Saqlash</button> <button type="button" class="btn btn-line" onclick="document.getElementById('form').innerHTML=''">Bekor</button></div></form>`;
+  document.getElementById('ef').onsubmit = async e => {
+    e.preventDefault(); const btn=e.target.querySelector('button'); btn.disabled=true; btn.textContent='Saqlanmoqda…';
+    try{
+      const f = new FormData(e.target); const obj = {...it};
+      for(const [n,type] of S.fields){ if(type!=='file') obj[n]=f.get(n); }
+      for(const inp of e.target.querySelectorAll('input[type=file]')){
+        const n=inp.dataset.for; obj[n]=f.get(n);
+        if(inp.files[0]) obj[n] = await uploadFile(inp.files[0]);
+      }
+      if(isTask) obj.talab_etiladigan_ishlar = String(f.get('_ishlar')||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+        const m=l.match(/^\[(x| )\]\s*(\d{4}-\d{2}-\d{2})?\s*\|?\s*(.*)$/i)||[,' ','',l];
+        return {matn:m[3].trim(), muddat:m[2]||'', bajarildi:m[1].toLowerCase()==='x'};});
+      const data = window._data;
+      if(i<0){ obj.id = S.prefix ? nextId(data,S.prefix) : slug(obj.sarlavha); data.push(obj); } else data[i]=obj;
+      await writeJSON(S.where, S.file, data, `${S.title}: ${i<0?'qo\'shildi':'tahrirlandi'} ${obj.id}`);
+      toast('Saqlandi ✓'); listView(k);
+    }catch(err){ toast('Xato: '+err.message); btn.disabled=false; btn.textContent='Saqlash'; }
+  };
+  scrollTo(0,0);
+}
+const slug = s => (s||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'-'+Date.now().toString(36);
+function nextId(data, p){ const y=new Date().getFullYear(); const n=Math.max(0,...data.filter(x=>String(x.id).startsWith(`${p}-${y}-`)).map(x=>+x.id.split('-')[2]))+1; return `${p}-${y}-${String(n).padStart(3,'0')}`; }
+async function done(k,i){ const S=SCHEMA[k]; const d=window._data; d[i].holat='bajarildi'; d[i].bajarilgan_sana=today();
+  await writeJSON(S.where,S.file,d,`${d[i].id} bajarildi`); toast('Belgilandi ✓'); listView(k); }
+async function del(k,i){ const S=SCHEMA[k]; const d=window._data; if(!confirm(`"${d[i].id}" o'chirilsinmi?`)) return;
+  const [r]=d.splice(i,1); await writeJSON(S.where,S.file,d,`${S.title}: o'chirildi ${r.id}`); toast('O\'chirildi'); listView(k); }
+
+side(); render();
+</script>
+</body>
+</html>

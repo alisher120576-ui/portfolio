@@ -1,0 +1,38 @@
+[
+  {
+    "id": "adliya",
+    "nomi": "Adliya vazirligi",
+    "yillar": "20XX – 20XX",
+    "lavozim": "Lavozim nomi",
+    "tavsif": "Adliya organlarida normativ-huquqiy hujjatlar ekspertizasi va huquqiy targ'ibot bilan shug'ullangan davr.",
+    "yutuqlar": ["Yutuq 1", "Yutuq 2"],
+    "ikon": "building"
+  },
+  {
+    "id": "sud",
+    "nomi": "Sud tizimi",
+    "yillar": "20XX – 20XX",
+    "lavozim": "Lavozim nomi",
+    "tavsif": "Sud tizimida ishlar ko'rilishi, sud amaliyotini umumlashtirish bilan bog'liq faoliyat.",
+    "yutuqlar": ["Yutuq 1", "Yutuq 2"],
+    "ikon": "scales"
+  },
+  {
+    "id": "ombudsman",
+    "nomi": "Biznes ombudsman",
+    "yillar": "20XX – 20XX",
+    "lavozim": "Lavozim nomi",
+    "tavsif": "Tadbirkorlik subyektlarining huquq va qonuniy manfaatlarini himoya qilish, murojaatlar bilan ishlash.",
+    "yutuqlar": ["Yutuq 1", "Yutuq 2"],
+    "ikon": "shield"
+  },
+  {
+    "id": "hozirgi",
+    "nomi": "Hozirgi faoliyat",
+    "yillar": "20XX – h.v.",
+    "lavozim": "Lavozim nomi",
+    "tavsif": "Hozirgi ish joyidagi faoliyat: murojaatlar va topshiriqlar ijrosi.",
+    "yutuqlar": ["Yutuq 1"],
+    "ikon": "star"
+  }
+]
