@@ -71,9 +71,13 @@
     if (link) { link.href = url || '#'; if (url) { link.target = '_blank'; link.rel = 'noopener'; } }
   }
 
+  // Video turkumlari (davrdan tashqari, mazmun bo'yicha)
+  const TURKUM = { muloqot: "Ochiq muloqot", seminar: "Seminar va brifing", shorts: "Shorts", murojaat: "Video murojaat" };
+
   function videoAttrs(n, v) {
     const dvr = DAVR[v.davr];
     n.setAttribute('data-period', v.davr);
+    n.setAttribute('data-turkum', v.turkum || '');
     ['data-src', 'data-video-src'].forEach(k => n.hasAttribute(k) && n.setAttribute(k, cover(v)));
     n.setAttribute('data-cat', `${davrNomi(v.davr)} · ${yil(v.sana)}`);
     n.setAttribute('data-dur', v.davomiylik || ''); n.setAttribute('data-video-duration', v.davomiylik || '');
@@ -84,7 +88,7 @@
     if ($('img', n) && /oardefault|shorts/.test(cover(v) + v.youtube)) $('img', n).style.objectPosition = '50% 18%';
     const lab = $$('span[data-design-text-token]', n);
     // [0]=davomiylik, [1]=davr
-    setText(lab[0], v.davomiylik || ''); setText(lab[1], dvr ? dvr.nomi : v.davr);
+    setText(lab[0], v.davomiylik || ''); setText(lab[1], TURKUM[v.turkum] || (dvr ? dvr.nomi : v.davr));
     setText($('h3, h4', n), v.sarlavha); setText($('p', n), v.tavsif || v.manba || '');
   }
 
@@ -186,7 +190,63 @@
   if (page === 'video' && videolar.length) {
     setFeatured(videolar[0], { img: 'player-img', title: 'player-title', desc: 'player-desc', dur: 'player-duration', cat: 'player-cat' });
     fill($$('section .grid').find(g => $('.video-card', g)), '.video-card', videolar, videoAttrs);
+    // Turkum filtri (davr tablari ostida)
+    const firstTab = $('.video-tab');
+    const used = Object.keys(TURKUM).filter(k => videolar.some(v => v.turkum === k));
+    if (firstTab && used.length) {
+      const row = document.createElement('div');
+      row.className = firstTab.parentElement.className;
+      const off = 'px-4 py-2 rounded bg-surface-card text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-on-surface transition-colors duration-state-change';
+      row.innerHTML = '<span class="font-label text-label-sm text-primary uppercase mr-2">Turkum:</span>' +
+        [['all', 'Barchasi'], ...used.map(k => [k, TURKUM[k]])].map(([k, t]) =>
+          `<button type="button" data-turkum-tab="${k}" aria-pressed="${k === 'all'}" class="turkum-tab ${off}"><span class="font-label text-label-md">${t}</span></button>`).join('');
+      firstTab.parentElement.after(row);
+    }
   }
+
+  // Bosh sahifa: turkum bo'limlari ("Ochiq muloqot", "Seminar va brifing")
+  const SECTIONS = [
+    { turkum: 'muloqot', id: 'muloqot', title: 'Tadbirkorlar bilan ochiq muloqot',
+      text: 'Tumanlarda tadbirkorlar bilan bevosita uchrashuvlar: muammolar joyida tinglanadi, murojaatlar qabul qilinadi.', btn: 'Barcha uchrashuvlar' },
+    { turkum: 'seminar', id: 'seminar', title: 'Seminar va brifinglar',
+      text: "O'quv seminarlari, hisobot brifinglari va ommaviy axborot vositalari uchun chiqishlar.", btn: 'Barcha seminar va brifinglar' },
+  ];
+  let anchorSec = document.getElementById('video');
+  if (page === 'home' && anchorSec) SECTIONS.forEach((S, si) => {
+    const list = videolar.filter(v => v.turkum === S.turkum);
+    if (!list.length) return;
+    const sec = document.createElement('section');
+    sec.id = S.id;
+    sec.className = (si % 2 ? 'bg-surface-alt' : 'bg-surface') + ' py-20 lg:py-24 border-b border-border-subtle';
+    sec.innerHTML = `
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-3xl">
+            <span class="font-label text-label-sm text-primary uppercase">Biznes ombudsman · Andijon viloyati</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">${S.title}</h2>
+            <p class="font-body text-body-md text-on-surface-muted">${S.text}</p>
+          </div>
+          <a href="video.html?turkum=${S.turkum}" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-primary rounded border border-border-gold hover:bg-primary-container hover:text-primary-hover transition-colors duration-state-change shrink-0">
+            <span class="font-label text-label-lg">${S.btn} →</span></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          ${list.slice(0, 4).map(v => `
+          <button type="button" data-play="${v.youtube || v.fayl}" class="muloqot-card text-left bg-surface-card border border-border-subtle hover:border-border-gold rounded overflow-hidden flex flex-col transition-colors duration-state-change group">
+            <div class="relative aspect-video w-full overflow-hidden">
+              <img src="${cover(v)}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute inset-0 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined">play_arrow</span></span></span>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-surface text-primary border border-border-subtle font-label text-label-sm tabular-nums">${v.davomiylik || ''}</span>
+            </div>
+            <div class="p-5 flex flex-col gap-2 flex-1">
+              <span class="font-label text-label-sm text-primary uppercase">${sana(v.sana)}</span>
+              <h3 class="font-title text-title-md text-on-surface">${v.sarlavha}</h3>
+            </div>
+          </button>`).join('')}
+        </div>
+      </div>`;
+    anchorSec.after(sec);
+    anchorSec = sec;
+  });
 
   if (page === 'sertifikatlar' && sertifikatlar.length) {
     fill($$('section .grid').find(g => $('.cert-card', g)), '.cert-card', sertifikatlar, certFill);
@@ -254,6 +314,28 @@
         : { img: 'featured-video-img', title: 'featured-video-title', desc: 'featured-video-desc', dur: 'featured-video-duration' });
     }));
     $$('button[aria-label*="ijro etish"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); play(window.__currentVideo); }));
+    // "Ochiq muloqot" kartalari — bosilganda video oynada ochiladi
+    $$('.muloqot-card').forEach(b => b.addEventListener('click', () => play(b.getAttribute('data-play'))));
+    // Video sahifasi: davr + turkum filtrlarini birgalikda qo'llash
+    const tTabs = $$('.turkum-tab');
+    if (tTabs.length) {
+      let selT = new URLSearchParams(location.search).get('turkum') || 'all';
+      const styleTab = (t, on) => {
+        t.setAttribute('aria-pressed', on);
+        ['bg-primary', 'text-on-primary', 'border-border-gold'].forEach(c => t.classList.toggle(c, on));
+        ['bg-surface-card', 'text-on-surface-muted', 'border-border-subtle'].forEach(c => t.classList.toggle(c, !on));
+      };
+      const apply = () => {
+        const selP = ($('.video-tab[aria-pressed="true"]') || {}).dataset?.period || 'all';
+        tTabs.forEach(t => styleTab(t, t.dataset.turkumTab === selT));
+        $$('.video-card').forEach(c => c.classList.toggle('hidden',
+          !((selP === 'all' || c.dataset.period === selP) && (selT === 'all' || c.dataset.turkum === selT))));
+      };
+      tTabs.forEach(t => t.addEventListener('click', () => { selT = t.dataset.turkumTab; apply(); }));
+      $$('.video-tab').forEach(t => t.addEventListener('click', () => setTimeout(apply, 0)));
+      apply();
+      if (selT !== 'all') { const first = $$('.video-card').find(c => !c.classList.contains('hidden')); if (first) first.click(); }
+    }
     // Hero'dagi "Video murojaat" — shaxsiy video murojaatni darhol ochadi
     const vm = D.videolar.find(v => v.id === 'video-murojaat');
     if (vm) $$('a').filter(a => /Video murojaat/i.test(a.textContent)).forEach(a => a.addEventListener('click', e => {

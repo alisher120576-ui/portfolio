@@ -9,7 +9,8 @@
     "youtube": "",
     "fayl": "assets/video/video-murojaat.mp4",
     "muqova": "assets/video/video-murojaat-poster.jpg",
-    "davomiylik": "1:30"
+    "davomiylik": "1:30",
+    "turkum": "murojaat"
   },
   {
     "id": "yt-XTYBSM5tzmY",
@@ -21,7 +22,8 @@
     "youtube": "https://www.youtube.com/shorts/XTYBSM5tzmY",
     "fayl": "",
     "muqova": "https://i.ytimg.com/vi/XTYBSM5tzmY/oardefault.jpg",
-    "davomiylik": "2:46"
+    "davomiylik": "2:46",
+    "turkum": "shorts"
   },
   {
     "id": "yt-0mqnV_4_d8g",
@@ -33,7 +35,8 @@
     "youtube": "https://www.youtube.com/shorts/0mqnV_4_d8g",
     "fayl": "",
     "muqova": "https://i.ytimg.com/vi/0mqnV_4_d8g/oardefault.jpg",
-    "davomiylik": "2:40"
+    "davomiylik": "2:40",
+    "turkum": "shorts"
   },
   {
     "id": "yt-JSD6d2hptIQ",
@@ -45,7 +48,8 @@
     "youtube": "https://www.youtube.com/shorts/JSD6d2hptIQ",
     "fayl": "",
     "muqova": "https://i.ytimg.com/vi/JSD6d2hptIQ/oardefault.jpg",
-    "davomiylik": "2:26"
+    "davomiylik": "2:26",
+    "turkum": "shorts"
   },
   {
     "id": "yt-9mQ32XEv6I4",
@@ -57,7 +61,8 @@
     "youtube": "https://www.youtube.com/shorts/9mQ32XEv6I4",
     "fayl": "",
     "muqova": "https://i.ytimg.com/vi/9mQ32XEv6I4/oardefault.jpg",
-    "davomiylik": "1:35"
+    "davomiylik": "1:35",
+    "turkum": "shorts"
   },
   {
     "id": "yt-ylJXTpMik08",
@@ -69,6 +74,85 @@
     "youtube": "https://www.youtube.com/shorts/ylJXTpMik08",
     "fayl": "",
     "muqova": "https://i.ytimg.com/vi/ylJXTpMik08/oardefault.jpg",
-    "davomiylik": "2:09"
+    "davomiylik": "2:09",
+    "turkum": "shorts"
+  },
+  {
+    "id": "yt-YnRDoZv48OU",
+    "davr": "ombudsman",
+    "turkum": "muloqot",
+    "sana": "2026-11-16",
+    "sarlavha": "Tadbirkorlar bilan ochiq muloqot — Andijon viloyat sudi va «Buyuk ipak yo'li» EIZga minnatdorchilik",
+    "tavsif": "Tadbirkorlar bilan ochiq muloqotdan lavhalar: hamkorlik uchun Andijon viloyat sudi va «Buyuk ipak yo'li» erkin iqtisodiy zonasiga minnatdorchilik.",
+    "manba": "YouTube",
+    "youtube": "https://www.youtube.com/watch?v=YnRDoZv48OU",
+    "fayl": "",
+    "muqova": "https://i.ytimg.com/vi/YnRDoZv48OU/hq720.jpg",
+    "davomiylik": "2:31"
+  },
+  {
+    "id": "yt-3_zoaJozJrI",
+    "davr": "ombudsman",
+    "turkum": "muloqot",
+    "sana": "2026-11-23",
+    "sarlavha": "Buloqboshi tumanida tadbirkorlar bilan ochiq muloqot",
+    "tavsif": "Buloqboshi tumani tadbirkorlarining muammolari va takliflari joyida tinglandi.",
+    "manba": "YouTube",
+    "youtube": "https://www.youtube.com/watch?v=3_zoaJozJrI",
+    "fayl": "",
+    "muqova": "https://i.ytimg.com/vi/3_zoaJozJrI/hq720.jpg",
+    "davomiylik": "2:58"
+  },
+  {
+    "id": "yt-Su7eo33I4o8",
+    "davr": "ombudsman",
+    "turkum": "muloqot",
+    "sana": "2026-11-30",
+    "sarlavha": "Tadbirkorlar bilan ochiq muloqot — Andijon MTRK reportaji",
+    "tavsif": "30-noyabr kuni tadbirkorlar bilan o'tkazilgan ochiq muloqot haqida «Andijon» teleradiokanali reportaji.",
+    "manba": "YouTube",
+    "youtube": "https://www.youtube.com/watch?v=Su7eo33I4o8",
+    "fayl": "",
+    "muqova": "https://i.ytimg.com/vi/Su7eo33I4o8/hq720.jpg",
+    "davomiylik": "2:55"
+  },
+  {
+    "id": "yt-t8ufiAbc1WE",
+    "davr": "ombudsman",
+    "turkum": "muloqot",
+    "sana": "2026-09-07",
+    "sarlavha": "Tadbirkorlar bilan sayyor uchrashuvlar",
+    "tavsif": "Biznes ombudsman Andijon shu'basi tomonidan tumanlarda tashkil etilgan sayyor uchrashuvlardan lavhalar.",
+    "manba": "YouTube",
+    "youtube": "https://www.youtube.com/watch?v=t8ufiAbc1WE",
+    "fayl": "",
+    "muqova": "https://i.ytimg.com/vi/t8ufiAbc1WE/hq720.jpg",
+    "davomiylik": "2:16"
+  },
+  {
+    "id": "yt-a6QnvZp2oQY",
+    "davr": "ombudsman",
+    "turkum": "seminar",
+    "sana": "2026-11-19",
+    "sarlavha": "Andijon FVBda o'quv seminari — tibbiy madaniyat va zararli odatlarga qarshi kurash",
+    "tavsif": "Andijon viloyati Favqulodda vaziyatlar boshqarmasida o'tkazilgan o'quv seminari («Andijon axboroti»).",
+    "manba": "YouTube",
+    "youtube": "https://www.youtube.com/watch?v=a6QnvZp2oQY",
+    "fayl": "",
+    "muqova": "https://i.ytimg.com/vi/a6QnvZp2oQY/hq720.jpg",
+    "davomiylik": "2:20"
+  },
+  {
+    "id": "yt-XeeKPHIVtS0",
+    "davr": "ombudsman",
+    "turkum": "seminar",
+    "sana": "2026-11-30",
+    "sarlavha": "Tadbirkorlar foydasiga 577 mln so'm: Biznes ombudsman Andijon shu'basining 9 oylik hisoboti",
+    "tavsif": "Brifing: shu'baning 9 oylik faoliyati natijalari, jumladan tadbirkorlar foydasiga 577 mln so'm.",
+    "manba": "YouTube",
+    "youtube": "https://www.youtube.com/watch?v=XeeKPHIVtS0",
+    "fayl": "",
+    "muqova": "https://i.ytimg.com/vi/XeeKPHIVtS0/hqdefault.jpg",
+    "davomiylik": "2:02"
   }
 ]
