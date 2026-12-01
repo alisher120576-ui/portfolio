@@ -81,6 +81,7 @@
     n.setAttribute('data-desc', v.tavsif || v.manba || ''); n.setAttribute('data-video-desc', v.tavsif || v.manba || '');
     n.setAttribute('data-play', v.youtube || v.fayl || '');
     setImg($('img', n), cover(v), v.sarlavha);
+    if ($('img', n) && /oardefault|shorts/.test(cover(v) + v.youtube)) $('img', n).style.objectPosition = '50% 18%';
     const lab = $$('span[data-design-text-token]', n);
     // [0]=davomiylik, [1]=davr
     setText(lab[0], v.davomiylik || ''); setText(lab[1], dvr ? dvr.nomi : v.davr);
@@ -93,6 +94,13 @@
     setText(document.getElementById(ids.desc), v.tavsif || v.manba || '');
     setText(document.getElementById(ids.dur), v.davomiylik || '');
     if (ids.cat) setText(document.getElementById(ids.cat), `${davrNomi(v.davr)} · ${yil(v.sana)}`);
+    const im = document.getElementById(ids.img);
+    if (im) im.style.objectPosition = /oardefault|shorts/.test(cover(v) + v.youtube) ? '50% 18%' : '';
+    // Stitch'dagi to'qima statistika o'rniga haqiqiy ma'lumot
+    $$('span').filter(s => /ko'rish$|^HD 1080p$|^Manba:|^(YouTube|Video fayl)$/.test(s.textContent.trim())).forEach(s => {
+      if (/ko'rish$|^Manba:/.test(s.textContent.trim())) s.textContent = v.manba ? 'Manba: ' + v.manba : '';
+      else s.textContent = v.youtube ? 'YouTube' : 'Video fayl';
+    });
     window.__currentVideo = v.youtube || v.fayl || '';
   }
 
@@ -238,7 +246,13 @@
         : `<video class="w-full h-full" src="${src}" controls autoplay></video>`;
       modal.classList.remove('hidden');
     };
-    $$('.video-card, .video-thumb-btn').forEach(b => b.addEventListener('click', () => { window.__currentVideo = b.getAttribute('data-play') || ''; }));
+    $$('.video-card, .video-thumb-btn').forEach(b => b.addEventListener('click', () => {
+      window.__currentVideo = b.getAttribute('data-play') || '';
+      const v = D.videolar.find(x => (x.youtube || x.fayl) && (x.youtube || x.fayl) === window.__currentVideo);
+      if (v) setFeatured(v, page === 'video'
+        ? { img: 'player-img', title: 'player-title', desc: 'player-desc', dur: 'player-duration', cat: 'player-cat' }
+        : { img: 'featured-video-img', title: 'featured-video-title', desc: 'featured-video-desc', dur: 'featured-video-duration' });
+    }));
     $$('button[aria-label*="ijro etish"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); play(window.__currentVideo); }));
     // Hero'dagi "Video murojaat" — shaxsiy video murojaatni darhol ochadi
     const vm = D.videolar.find(v => v.id === 'video-murojaat');
