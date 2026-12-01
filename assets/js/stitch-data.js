@@ -112,6 +112,16 @@
   const TURI = { mukofot: 'Davlat mukofotlari', til: 'Til sertifikatlari', malaka: 'Malaka oshirish', xalqaro: 'Xalqaro' };
   const dmy = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return d ? `${d}.${m}.${y}` : m ? `${m}.${y}` : y; };
   const certDate = c => dmy(c.sana) || c.yil || '';
+  // Sertifikat kartasiga guvohnoma rasmini qo'shish
+  function certThumb(n, c) {
+    const inner = n.firstElementChild || n;
+    const old = $('.cert-thumb', n); if (old) old.remove();
+    if (!c.rasm) return;
+    const box = document.createElement('div');
+    box.className = 'cert-thumb w-full aspect-[4/3] rounded-sm overflow-hidden bg-surface border border-border-subtle mb-1';
+    box.innerHTML = `<img src="${c.rasm}" alt="" loading="lazy" class="w-full h-full object-contain">`;
+    inner.prepend(box);
+  }
   function certFill(n, c) {
     n.setAttribute('data-type', c.turi || 'malaka');
     n.setAttribute('data-title', c.sarlavha); n.setAttribute('data-issuer', c.beruvchi || '');
@@ -120,6 +130,7 @@
     const icon = $('.material-symbols-outlined', n); if (icon) icon.textContent = ICON[c.turi] || 'verified';
     setText($$('span[data-design-text-token]', n)[0], certDate(c));
     setText($('h2, h3', n), c.sarlavha); setText($('p', n), c.beruvchi || '');
+    certThumb(n, c);
   }
 
   function careerFill(n, d) {
@@ -180,6 +191,8 @@
       $('.material-symbols-outlined', n).textContent = ICON[c.turi] || 'verified';
       setText($('span[data-design-text-token="label-sm"]', n), certDate(c));
       setText($('h3', n), c.sarlavha); setText($('p', n), c.beruvchi);
+      certThumb(n, c);
+      if (c.rasm) { n.style.cursor = 'pointer'; n.addEventListener('click', () => { location.href = 'sertifikatlar.html'; }); }
     }, 4);
   }
 
