@@ -22,7 +22,7 @@
   const DAVR = Object.fromEntries(D.davrlar.map(d => [d.id, d]));
   const davrNomi = id => (DAVR[id] && DAVR[id].nomi) || id || '';
   const OY = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
-  const sana = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return d ? `${d} ${OY[+m - 1]}, ${y}` : s; };
+  const sana = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return d ? `${d} ${OY[+m - 1]}, ${y}` : m ? `${OY[+m - 1]}, ${y}` : y; };
   const yil = s => (s || '').slice(0, 4);
   const ytId = u => ((u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
   const cover = v => v.muqova || (ytId(v.youtube) ? `https://i.ytimg.com/vi/${ytId(v.youtube)}/hqdefault.jpg` : '');
@@ -59,6 +59,14 @@
     const spans = $$('span[data-design-text-token]', n);
     setText(spans[0], davrNomi(a.davr)); setText(spans[1], sana(a.sana));
     setText($('h2, h3', n), a.sarlavha); setText($('p', n), a.qisqa);
+    if (a.manba && $('p', n)) {
+      const m = document.createElement('span');
+      m.className = 'font-label text-label-md text-primary/80 flex items-center gap-1.5';
+      m.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px">menu_book</span>';
+      m.appendChild(document.createTextNode(a.manba));
+      $('p', n).before(m);
+    }
+    const lnk = $('a', n); if (lnk && a.fayl && !a.havola) { const s = $('span', lnk); if (s) s.textContent = "PDF o'qish →"; }
     const link = $('a', n); const url = a.havola || a.fayl;
     if (link) { link.href = url || '#'; if (url) { link.target = '_blank'; link.rel = 'noopener'; } }
   }
