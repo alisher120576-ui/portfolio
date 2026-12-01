@@ -72,7 +72,7 @@
   }
 
   // Video turkumlari (davrdan tashqari, mazmun bo'yicha)
-  const TURKUM = { muloqot: "Ochiq muloqot", seminar: "Seminar va brifing", shorts: "Shorts", murojaat: "Video murojaat" };
+  const TURKUM = { muloqot: "Ochiq muloqot", seminar: "Seminar va brifing", shorts: "Shorts", murojaat: "Video murojaat", arxiv: "Arxiv" };
 
   function videoAttrs(n, v) {
     const dvr = DAVR[v.davr];
@@ -330,11 +330,16 @@
         tTabs.forEach(t => styleTab(t, t.dataset.turkumTab === selT));
         $$('.video-card').forEach(c => c.classList.toggle('hidden',
           !((selP === 'all' || c.dataset.period === selP) && (selT === 'all' || c.dataset.turkum === selT))));
+        // Pleyerdagi video filtrga tushmasa — filtrdagi birinchi videoni ko'rsatamiz
+        const vis = $$('.video-card').filter(c => !c.classList.contains('hidden'));
+        if (vis.length && !vis.some(c => c.getAttribute('data-play') === window.__currentVideo)) {
+          const v = D.videolar.find(x => (x.youtube || x.fayl) === vis[0].getAttribute('data-play'));
+          if (v) setFeatured(v, { img: 'player-img', title: 'player-title', desc: 'player-desc', dur: 'player-duration', cat: 'player-cat' });
+        }
       };
       tTabs.forEach(t => t.addEventListener('click', () => { selT = t.dataset.turkumTab; apply(); }));
       $$('.video-tab').forEach(t => t.addEventListener('click', () => setTimeout(apply, 0)));
       apply();
-      if (selT !== 'all') { const first = $$('.video-card').find(c => !c.classList.contains('hidden')); if (first) first.click(); }
     }
     // Hero'dagi "Video murojaat" — shaxsiy video murojaatni darhol ochadi
     const vm = D.videolar.find(v => v.id === 'video-murojaat');
