@@ -152,7 +152,13 @@
     fill($('#maqolalar .grid'), '.article-card', maqolalar, articleFill, 3);
     if (videolar.length) {
       setFeatured(videolar[0], { img: 'featured-video-img', title: 'featured-video-title', desc: 'featured-video-desc', dur: 'featured-video-duration' });
-      fill($('#video .lg\\:col-span-4'), '.video-thumb-btn', videolar.slice(1).concat(videolar.length < 4 ? [] : []), videoAttrs, 3);
+      const thumbs = $('#video .lg\\:col-span-4');
+      if (videolar.length > 1) fill(thumbs, '.video-thumb-btn', videolar.slice(1), videoAttrs, 3);
+      else if (thumbs) { // bitta video — namunaviy kichik kartalarni yashirib, asosiy videoni kengaytiramiz
+        thumbs.classList.add('hidden');
+        const feat = thumbs.previousElementSibling;
+        if (feat) { feat.classList.remove('lg:col-span-8'); feat.classList.add('lg:col-span-10', 'lg:col-start-2'); }
+      }
     }
     const certGrid = $('#sertifikatlar .grid');
     if (certGrid && sertifikatlar.length) fill(certGrid, 'article', sertifikatlar, (n, c) => {
@@ -234,6 +240,11 @@
     };
     $$('.video-card, .video-thumb-btn').forEach(b => b.addEventListener('click', () => { window.__currentVideo = b.getAttribute('data-play') || ''; }));
     $$('button[aria-label*="ijro etish"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); play(window.__currentVideo); }));
+    // Hero'dagi "Video murojaat" — shaxsiy video murojaatni darhol ochadi
+    const vm = D.videolar.find(v => v.id === 'video-murojaat');
+    if (vm) $$('a').filter(a => /Video murojaat/i.test(a.textContent)).forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); play(vm.youtube || vm.fayl);
+    }));
     // Sertifikat lightbox'ida rasm
     const lb = document.getElementById('cert-lightbox');
     if (lb) $$('.cert-card').forEach(c => c.addEventListener('click', () => {
