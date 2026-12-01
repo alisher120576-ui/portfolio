@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "id": "shuhrat-medali-2010",
+    "davr": "adliya",
+    "turi": "mukofot",
+    "sana": "2010-08-26",
+    "yil": "2010",
+    "sarlavha": "«Shuhrat» medali",
+    "beruvchi": "O'zbekiston Respublikasi Prezidentining 2010 yil 26 avgustdagi Farmoni",
+    "raqam": "Medal № 178773",
+    "rasm": "uploads/mukofot-shuhrat-medali-2010.jpg"
+  },
+  {
+    "id": "mustaqillik-15-yil-2006",
+    "davr": "adliya",
+    "turi": "mukofot",
+    "sana": "2006",
+    "yil": "2006",
+    "sarlavha": "«O'zbekiston Respublikasi mustaqilligiga 15 yil» esdalik nishoni",
+    "beruvchi": "O'zbekiston Respublikasi Prezidentining 2006 yil 19 iyundagi Farmoni asosida",
+    "raqam": "",
+    "rasm": "uploads/mukofot-mustaqillik-15-yil-2006.jpg"
+  },
+  {
+    "id": "turk-tili-b2-2024",
+    "davr": "sud",
+    "turi": "til",
+    "sana": "2024-01-10",
+    "yil": "2024",
+    "sarlavha": "Turk tili — B2 daraja",
+    "beruvchi": "Bilim va malakalarni baholash agentligi · umumiy ball 79.38 · amal qilish muddati 09.01.2026",
+    "raqam": "24BBA1103163AA",
+    "rasm": "uploads/sertifikat-turk-tili-b2.jpg"
+  }
+]

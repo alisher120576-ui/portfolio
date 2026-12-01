@@ -108,14 +108,17 @@
     window.__currentVideo = v.youtube || v.fayl || '';
   }
 
-  const ICON = { xalqaro: 'military_tech', mukofot: 'workspace_premium', malaka: 'verified' };
+  const ICON = { xalqaro: 'military_tech', mukofot: 'workspace_premium', malaka: 'verified', til: 'translate' };
+  const TURI = { mukofot: 'Davlat mukofotlari', til: 'Til sertifikatlari', malaka: 'Malaka oshirish', xalqaro: 'Xalqaro' };
+  const dmy = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return d ? `${d}.${m}.${y}` : m ? `${m}.${y}` : y; };
+  const certDate = c => dmy(c.sana) || c.yil || '';
   function certFill(n, c) {
     n.setAttribute('data-type', c.turi || 'malaka');
     n.setAttribute('data-title', c.sarlavha); n.setAttribute('data-issuer', c.beruvchi || '');
-    n.setAttribute('data-year', c.yil || ''); n.setAttribute('data-code', c.raqam || '—');
+    n.setAttribute('data-year', certDate(c)); n.setAttribute('data-code', c.raqam || '—');
     n.setAttribute('data-img', c.rasm || '');
     const icon = $('.material-symbols-outlined', n); if (icon) icon.textContent = ICON[c.turi] || 'verified';
-    setText($$('span[data-design-text-token]', n)[0], c.yil || '');
+    setText($$('span[data-design-text-token]', n)[0], certDate(c));
     setText($('h2, h3', n), c.sarlavha); setText($('p', n), c.beruvchi || '');
   }
 
@@ -175,7 +178,7 @@
     const certGrid = $('#sertifikatlar .grid');
     if (certGrid && sertifikatlar.length) fill(certGrid, 'article', sertifikatlar, (n, c) => {
       $('.material-symbols-outlined', n).textContent = ICON[c.turi] || 'verified';
-      setText($('span[data-design-text-token="label-sm"]', n), c.yil);
+      setText($('span[data-design-text-token="label-sm"]', n), certDate(c));
       setText($('h3', n), c.sarlavha); setText($('p', n), c.beruvchi);
     }, 4);
   }
@@ -250,6 +253,15 @@
 
   if (page === 'sertifikatlar' && sertifikatlar.length) {
     fill($$('section .grid').find(g => $('.cert-card', g)), '.cert-card', sertifikatlar, certFill);
+    // turkum tablarini haqiqiy turlarga moslash
+    const tabs = $$('.cert-tab').filter(b => b.getAttribute('data-type') !== 'all');
+    const used = Object.keys(TURI).filter(k => sertifikatlar.some(c => c.turi === k));
+    used.forEach((k, i) => {
+      let b = tabs[i];
+      if (!b) { b = tabs[tabs.length - 1].cloneNode(true); tabs[tabs.length - 1].after(b); tabs.push(b); }
+      b.classList.remove('hidden'); b.setAttribute('data-type', k); ($('span', b) || b).textContent = TURI[k];
+    });
+    tabs.slice(used.length).forEach(b => b.classList.add('hidden'));
   }
 
   if (page === 'faoliyat') {

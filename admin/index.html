@@ -215,7 +215,7 @@ const SCHEMA = {
     fields:[['davr','select',DAVR],['sana','date'],['sarlavha','text','w'],['tavsif','textarea'],['manba'],['youtube'],['davomiylik'],['muqova','file'],['fayl','file']],
     cols:[['sana','Sana'],['davr','Davr'],['sarlavha','Sarlavha']]},
   sertifikatlar: {where:'public', file:'data/sertifikatlar.json', title:'Sertifikatlar', one:'sertifikat', icon:'verified',
-    fields:[['davr','select',DAVR],['turi','select',['malaka','xalqaro','mukofot']],['yil'],['raqam'],['sarlavha','text','w'],['beruvchi'],['rasm','file']],
+    fields:[['davr','select',DAVR],['turi','select',['mukofot','til','malaka','xalqaro']],['sana','date'],['yil'],['raqam'],['sarlavha','text','w'],['beruvchi'],['rasm','file']],
     cols:[['yil','Yil'],['davr','Davr'],['sarlavha','Sarlavha']]},
 };
 const LABEL = {kelgan_sana:'Kelgan sana',berilgan_sana:'Berilgan sana',raqam:'Raqam',murojaatchi:'Murojaatchi',muddat:'Muddat',mavzu:'Mavzu',qisqa_tahlil:'Qisqa tahlil',ustuvorlik:'Ustuvorlik',holat:'Holat',muddat_asosi:'Muddat asosi',izoh:'Izoh',hujjat:'Hujjat (raqam/sana)',kim_bergan:'Kim bergan',mazmun:'Mazmuni',davr:'Davr',sana:'Sana',sarlavha:'Sarlavha',qisqa:'Qisqacha',tavsif:'Tavsif',havola:'Havola (URL)',manba:'Manba',rasm:'Rasm',fayl:'Fayl (PDF/video)',youtube:'YouTube havola',davomiylik:'Davomiyligi',muqova:'Muqova rasmi',turi:'Turi',yil:'Yil',beruvchi:'Beruvchi tashkilot'};
