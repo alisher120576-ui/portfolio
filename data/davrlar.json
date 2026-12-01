@@ -1,38 +1,53 @@
 [
   {
     "id": "adliya",
-    "nomi": "Adliya vazirligi",
-    "yillar": "2011 – 2016",
-    "lavozim": "Katta huquqiy maslahatchi",
-    "tavsif": "Qonun loyihalarini huquqiy ekspertizadan o'tkazish va normativ-huquqiy bazani tizimlashtirish.",
-    "yutuqlar": [],
+    "nomi": "Adliya tizimi",
+    "yillar": "2002 – 2012",
+    "lavozim": "Andijon viloyat adliya boshqarmasi",
+    "tavsif": "Yetakchi maslahatchidan boshqarma boshlig'ining o'rinbosarigacha bo'lgan yo'l: normativ-huquqiy hujjatlar ekspertizasi va huquqiy targ'ibot.",
+    "yutuqlar": [
+      "Yetakchi maslahatchi, katta maslahatchi",
+      "Bo'lim boshlig'i",
+      "Boshqarma boshlig'ining o'rinbosari",
+      "2010 yil — «Shuhrat» medali bilan taqdirlangan"
+    ],
     "ikon": "account_balance"
+  },
+  {
+    "id": "bank",
+    "nomi": "Bank sohasi",
+    "yillar": "2012 – 2015",
+    "lavozim": "«Asaka» ATB Andijon viloyat filiali",
+    "tavsif": "Yetakchi huquqiy maslahatchi: bank operatsiyalari, kredit va shartnomaviy munosabatlarni huquqiy ta'minlash.",
+    "yutuqlar": [
+      "Yetakchi huquqiy maslahatchi"
+    ],
+    "ikon": "account_balance_wallet"
   },
   {
     "id": "sud",
     "nomi": "Sud tizimi",
-    "yillar": "2016 – 2020",
-    "lavozim": "Iqtisodiy sud sudyasi",
-    "tavsif": "Korporativ, soliq va shartnomaviy nizolarni odil sudlov tamoyillari asosida ko'rib chiqish.",
-    "yutuqlar": [],
+    "yillar": "2015 – 2026",
+    "lavozim": "Farg'ona viloyat sudi raisining o'rinbosari",
+    "tavsif": "11 yil iqtisodiy sudlarda: sudyalikdan sud raisi va viloyat sudi iqtisodiy ishlar bo'yicha sudlov hay'ati raisigacha.",
+    "yutuqlar": [
+      "2015–2020 — Namangan viloyat iqtisodiy sudi sudyasi",
+      "2020–2021 — Asaka tumanlararo iqtisodiy sudi raisi",
+      "2021–2023 — Andijon viloyat sudining iqtisodiy ishlar bo'yicha sudyasi",
+      "2023–2026 — Farg'ona viloyat sudi raisining o'rinbosari — iqtisodiy ishlar bo'yicha sudlov hay'ati raisi"
+    ],
     "ikon": "gavel"
   },
   {
     "id": "ombudsman",
     "nomi": "Biznes ombudsman",
-    "yillar": "2020 – 2023",
-    "lavozim": "Bo'lim boshlig'i",
-    "tavsif": "Investorlar va tadbirkorlarning qonuniy manfaatlarini davlat organlari oldida himoya qilish.",
-    "yutuqlar": [],
+    "yillar": "2026 – HOZIR",
+    "lavozim": "Andijon viloyatidagi shu'ba mudiri",
+    "tavsif": "O'zbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish bo'yicha vakil devoni.",
+    "yutuqlar": [
+      "2026 yil 28 iyuldan — Andijon viloyatidagi shu'ba mudiri",
+      "Tadbirkorlar murojaatlarini ko'rib chiqish va huquqlarini himoya qilish"
+    ],
     "ikon": "verified_user"
-  },
-  {
-    "id": "hozirgi",
-    "nomi": "Hozirgi faoliyat",
-    "yillar": "2023 – HOZIR",
-    "lavozim": "Mustaqil ekspert · Advokat",
-    "tavsif": "Murakkab korporativ nizolar, xalqaro arbitraj va strategik huquqiy konsalting xizmatlari.",
-    "yutuqlar": [],
-    "ikon": "workspace_premium"
   }
 ]

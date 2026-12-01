@@ -109,6 +109,32 @@
 
   const page = window.PAGE;
 
+  // Davr filtr tablarini davrlar.json ga moslash (Stitch'dagi qattiq yozilgan tablar o'rniga)
+  if (D.davrlar.length) {
+    const groups = {};
+    $$('button[data-period], button[data-filter]').forEach(b => {
+      if (b.closest('article') || b.classList.contains('video-card') || b.classList.contains('video-thumb-btn')) return;
+      const key = b.className.split(' ')[0];
+      (groups[key] = groups[key] || []).push(b);
+    });
+    Object.values(groups).forEach(btns => {
+      const attr = btns[0].hasAttribute('data-period') ? 'data-period' : 'data-filter';
+      const rest = btns.filter(b => b.getAttribute(attr) !== 'all');
+      rest.forEach((b, i) => {
+        const d = D.davrlar[i];
+        if (!d) { b.classList.add('hidden'); return; }
+        b.setAttribute(attr, d.id);
+        const lab = $('span', b) || b; lab.textContent = d.nomi;
+      });
+      // tab yetishmasa — oxirgisini klonlab qo'shamiz
+      for (let i = rest.length; i < D.davrlar.length; i++) {
+        const c = rest[rest.length - 1].cloneNode(true); const d = D.davrlar[i];
+        c.classList.remove('hidden'); c.setAttribute(attr, d.id); ($('span', c) || c).textContent = d.nomi;
+        rest[rest.length - 1].after(c);
+      }
+    });
+  }
+
   if (page === 'home') {
     const career = $('#faoliyat .grid');
     if (career && D.davrlar.length) {
