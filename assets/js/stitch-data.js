@@ -143,6 +143,29 @@
 
   const page = window.PAGE;
 
+  // Mobil menyu: Stitch sarlavhasida xl dan kichik ekranlarda menyu yo'q edi
+  (function mobileMenu() {
+    const nav = $('header nav'); const right = nav && nav.parentElement.lastElementChild;
+    if (!nav || !right || $('#mobile-menu-btn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'mobile-menu-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Menyu');
+    btn.className = 'xl:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-border-gold text-primary shrink-0';
+    btn.innerHTML = '<span class="material-symbols-outlined">menu</span>';
+    right.appendChild(btn);
+    const panel = document.createElement('div');
+    panel.id = 'mobile-menu';
+    panel.className = 'xl:hidden hidden absolute left-0 right-0 top-full bg-surface border-b border-border-subtle shadow-2xl';
+    const links = $$('a', nav).map(a => `<a href="${a.getAttribute('href')}" class="block px-6 py-4 border-t border-border-subtle font-label text-label-lg ${a.classList.contains('border-primary') ? 'text-primary' : 'text-on-surface'}">${a.textContent.trim()}</a>`).join('');
+    const tel = $('a[href^="tel:"]');
+    panel.innerHTML = links + (tel ? `<a href="${tel.getAttribute('href')}" class="flex items-center gap-2 px-6 py-4 border-t border-border-subtle font-label text-label-lg text-primary"><span class="material-symbols-outlined">call</span>${tel.textContent.trim()}</a>` : '');
+    const header = $('header'); header.classList.add('relative'); header.appendChild(panel);
+    btn.addEventListener('click', () => {
+      const open = panel.classList.toggle('hidden') === false;
+      btn.firstElementChild.textContent = open ? 'close' : 'menu';
+    });
+    panel.addEventListener('click', e => { if (e.target.closest('a')) { panel.classList.add('hidden'); btn.firstElementChild.textContent = 'menu'; } });
+  })();
+
   // Davr filtr tablarini davrlar.json ga moslash (Stitch'dagi qattiq yozilgan tablar o'rniga)
   if (D.davrlar.length) {
     const groups = {};

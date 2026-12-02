@@ -108,6 +108,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
+<style id="responsive-fix">
+  html, body { overflow-x: clip; max-width: 100%; }
+  img, video, iframe { max-width: 100%; }
+  header .shrink-0 { min-width: 0; }
+  @media (max-width: 639px) {
+    header a[href*="kontaktlar"][data-component-id="button-secondary"] { display: none; }
+    header .font-headline.text-title-lg { font-size: 16px; line-height: 20px; letter-spacing: .03em; }
+    header svg[width="36"] { width: 30px; height: 34px; }
+  }
+  @media (max-width: 380px) {
+    header .font-headline.text-title-lg { font-size: 14px; }
+  }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
@@ -139,12 +152,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </nav>
 
         <div class="flex items-center gap-5 shrink-0">
-          <div class="hidden 2xl:flex flex-col items-end">
+          <div class="hidden min-[1700px]:flex flex-col items-end">
             <a href="tel:+998972303464" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">+998 97 230 34 64</a>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted whitespace-nowrap">Dush–Juma 9:00 – 18:00</span>
           </div>
 
-          <div class="hidden 2xl:flex items-center gap-1.5 border-l border-border-subtle pl-4" role="group" aria-label="Tilni tanlash">
+          <div class="hidden min-[1700px]:flex items-center gap-1.5 border-l border-border-subtle pl-4" role="group" aria-label="Tilni tanlash">
             <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">UZ</button>
             <span class="text-border-subtle">|</span>
             <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface uppercase transition-colors duration-state-change">RU</button>
@@ -258,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script>window.PAGE="faoliyat";</script><script src="assets/js/stitch-data.js?v=59feb8e6"></script>
+  <script>window.PAGE="faoliyat";</script><script src="assets/js/stitch-data.js?v=20456c8e"></script>
 
 
 <script>window.stitchAfter && stitchAfter();</script>
