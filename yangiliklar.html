@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="uz" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yangiliklar — Alisher Abduraxmanov · Huquqshunos Ekspert</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A35B',
+        'on-primary': '#0B0F17',
+        'primary-hover': '#E0BE7A',
+        'primary-container': '#271900',
+        'on-primary-container': '#E0BE7A',
+        'surface': '#0B0F17',
+        'on-surface': '#EDE6D8',
+        'surface-alt': '#111723',
+        'surface-card': '#141A26',
+        'on-surface-muted': '#A3A8B2',
+        'border-subtle': '#272C37',
+        'border-gold': '#C9A35B',
+        'success': '#4ADE80',
+        'success-container': '#0B2917',
+        'warning': '#FBBF24',
+        'warning-container': '#2B1E06',
+        'error': '#F87171',
+        'error-container': '#2E0E12',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '2.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body, .font-display, .font-headline, .font-title {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<style id="responsive-fix">
+  html, body { overflow-x: clip; max-width: 100%; }
+  img, video, iframe { max-width: 100%; }
+  header .shrink-0 { min-width: 0; }
+  @media (min-width: 1280px) and (max-width: 1439px) {
+    header nav { gap: 16px !important; }
+    header > div { gap: 16px !important; }
+  }
+  @media (max-width: 639px) {
+    header a[href*="kontaktlar"][data-component-id="button-secondary"] { display: none; }
+    header .font-headline.text-title-lg { font-size: 16px; line-height: 20px; letter-spacing: .03em; }
+    header svg[width="36"] { width: 30px; height: 34px; }
+  }
+  @media (max-width: 380px) {
+    header .font-headline.text-title-lg { font-size: 14px; }
+  }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-border-subtle">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+          <svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path d="M18 2L33 7.5V19.5C33 28.8 26.6 35.9 18 38.5C9.4 35.9 3 28.8 3 19.5V7.5L18 2Z" stroke="#C9A35B" stroke-width="1.5" fill="#141A26"></path>
+            <path d="M18 5.5L29.5 9.8V19.3C29.5 26.8 24.4 32.6 18 34.8C11.6 32.6 6.5 26.8 6.5 19.3V9.8L18 5.5Z" stroke="#C9A35B" stroke-opacity="0.35" stroke-width="1"></path>
+            <text x="18" y="24" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600" letter-spacing="1">AA</text>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase tracking-wider leading-none">ALISHER ABDURAXMANOV</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted leading-tight">Huquqshunos · Ekspert</span>
+          </div>
+        </a>
+
+        <nav aria-label="Asosiy navigatsiya" class="hidden xl:flex items-center gap-6">
+          <a href="index.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Bosh sahifa</a>
+          <a href="index.html#men-haqimda" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Men haqimda</a>
+          <a href="faoliyat.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Faoliyat</a>
+          <a href="yangiliklar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Yangiliklar</a>
+          <a href="maqolalar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface border-b-2 border-primary py-1 whitespace-nowrap">Maqolalar</a>
+          <a href="video.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Video</a>
+          <a href="sertifikatlar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Sertifikatlar</a>
+          <a href="index.html#kontaktlar" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Kontaktlar</a>
+        </nav>
+
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden min-[1700px]:flex flex-col items-end">
+            <a href="tel:+998972303464" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">+998 97 230 34 64</a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted whitespace-nowrap">Dush–Juma 9:00 – 18:00</span>
+          </div>
+
+          <div class="hidden min-[1700px]:flex items-center gap-1.5 border-l border-border-subtle pl-4" role="group" aria-label="Tilni tanlash">
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">UZ</button>
+            <span class="text-border-subtle">|</span>
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface uppercase transition-colors duration-state-change">RU</button>
+            <span class="text-border-subtle">|</span>
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface uppercase transition-colors duration-state-change">EN</button>
+          </div>
+
+          <a href="index.html#kontaktlar" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-primary rounded border border-border-gold hover:bg-primary-container hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Bog&#39;lanish</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- PAGE HEADER + BREADCRUMB + SEARCH -->
+      <section class="bg-surface-alt border-b border-border-subtle py-14">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-8">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-on-surface-muted">
+            <a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm hover:text-primary transition-colors duration-state-change">Bosh sahifa</a>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Yangiliklar</span>
+          </nav>
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">YANGILIKLAR</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Biznes ombudsman Andijon viloyati shu'basining faoliyati: tadbirlar, sayyor qabullar, qonunchilikdagi yangiliklar sharhi. Manba — shu'baning rasmiy Telegram kanali.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="bg-surface py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <label class="relative flex items-center w-full md:w-96">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-primary">search</span>
+              <input id="news-search" type="search" placeholder="Yangiliklar bo'yicha qidirish..." class="w-full pl-11 pr-4 py-3 rounded bg-surface-card text-on-surface placeholder-on-surface-muted border border-border-subtle focus:border-border-gold focus:ring-1 focus:ring-primary focus:outline-none font-body text-body-md">
+            </label>
+            <a href="https://t.me/biznesombudsmanandijan" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-border-gold text-primary hover:bg-primary-container transition-colors"><span class="material-symbols-outlined">send</span><span class="font-label text-label-lg">Telegram kanalga obuna bo'lish</span></a>
+          </div>
+          <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+          <div class="flex justify-center"><button id="news-more" type="button" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded border border-border-gold text-primary hover:bg-primary-container transition-colors font-label text-label-lg">Yana ko'rsatish</button></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-border-subtle relative overflow-hidden pt-16 pb-10">
+      <svg aria-hidden="true" width="280" height="220" viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none select-none absolute -bottom-8 right-10 opacity-5">
+        <text x="140" y="185" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="210" font-weight="700" letter-spacing="8">AA</text>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10 flex flex-col gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+                <path d="M18 2L33 7.5V19.5C33 28.8 26.6 35.9 18 38.5C9.4 35.9 3 28.8 3 19.5V7.5L18 2Z" stroke="#C9A35B" stroke-width="1.5" fill="#141A26"></path>
+                <text x="18" y="24" text-anchor="middle" fill="#C9A35B" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600" letter-spacing="1">AA</text>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase tracking-wider leading-none">ALISHER ABDURAXMANOV</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Huquqshunos · Ekspert</span>
+              </div>
+            </div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary italic">
+              &#34;Qonun — hamma uchun teng&#34;
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-4">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Navigatsiya</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Bosh sahifa</a></li>
+              <li><a href="index.html#men-haqimda" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Men haqimda</a></li>
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Faoliyat</a></li>
+              <li><a href="yangiliklar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Yangiliklar</a></li>
+              <li><a href="sertifikatlar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Sertifikatlar</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Bo&#39;limlar</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Adliya tizimi</a></li>
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Sud tizimi</a></li>
+              <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Biznes ombudsman</a></li>
+              <li><a href="video.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Video tahlillar</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Kontaktlar</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">call</span>
+                <a href="tel:+998972303464" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">+998 97 230 34 64</a>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">mail</span>
+                <a href="mailto:alisher120676@gmail.com" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">alisher120676@gmail.com</a>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">send</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Telegram: +998 97 230 34 64</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-primary text-body-md mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Andijon sh.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-border-subtle pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026. Barcha huquqlar himoyalangan.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Andijon · O&#39;zbekiston</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>window.PAGE="yangiliklar";</script><script src="assets/js/stitch-data.js?v=0b8ce80e"></script>
+
+
+<script>window.stitchAfter && stitchAfter();</script>
+</body></html>

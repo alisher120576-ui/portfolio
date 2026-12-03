@@ -1,0 +1,48 @@
+name: Telegram yangiliklar
+
+# Har kuni Telegram kanaldagi yangi postlarni saytning "Yangiliklar" bo'limiga qo'shadi.
+on:
+  schedule:
+    - cron: "0 5 * * *"    # 10:00 Toshkent
+    - cron: "0 14 * * *"   # 19:00 Toshkent
+  workflow_dispatch:        # qo'lda ishga tushirish
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: telegram-yangiliklar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pillow
+        run: pip install --quiet pillow
+      - name: Kanaldan yangi postlarni olish
+        run: python tools/telegram_sync.py
+      - name: O'zgarish bo'lsa — commit va push
+        id: commit
+        run: |
+          git config user.name "telegram-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/yangiliklar.json uploads/tg
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Yangi post yo'q"
+          else
+            git commit -m "Yangiliklar: Telegram kanaldan yangi postlar"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Saytni qayta nashr qilish
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

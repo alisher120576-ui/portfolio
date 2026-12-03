@@ -18,6 +18,7 @@
     maqolalar: load('maqolalar') || [],
     videolar: load('videolar') || [],
     sertifikatlar: load('sertifikatlar') || [],
+    yangiliklar: load('yangiliklar') || [],
   };
   const DAVR = Object.fromEntries(D.davrlar.map(d => [d.id, d]));
   const davrNomi = id => (DAVR[id] && DAVR[id].nomi) || id || '';
@@ -329,6 +330,76 @@
       a.classList.toggle('text-on-surface-muted', !on);
     });
   }
+
+
+  // ===== YANGILIKLAR (Telegram kanaldan, tools/telegram_sync.py) =====
+  const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const newsDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${String(d.getDate()).padStart(2, '0')} ${OY[d.getMonth()]}, ${d.getFullYear()}`; };
+  const excerpt = (t, n) => { const b = String(t || '').replace(/\s+/g, ' ').trim(); return b.length > n ? b.slice(0, n).replace(/\s\S*$/, '') + '…' : b; };
+  function newsCard(x) {
+    const tb = x.sarlavha.replace(/…$/, ''), ti = (x.matn || '').indexOf(tb);
+    const body = ti > -1 && ti < 12 ? x.matn.slice(ti + tb.length).replace(/^[\s.:!—-]+/, '') : x.matn;
+    const media = x.rasm
+      ? `<img src="${x.rasm}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">`
+      : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-surface-alt to-surface"><span class="material-symbols-outlined text-primary" style="font-size:44px">article</span></div>`;
+    return `<a href="${x.havola}" target="_blank" rel="noopener" class="news-card group bg-surface-card border border-border-subtle hover:border-border-gold rounded overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+      <div class="relative aspect-video w-full overflow-hidden bg-surface-alt">${media}
+        ${x.video ? `<span class="absolute inset-0 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined">play_arrow</span></span></span>${x.davomiylik ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-surface text-primary border border-border-subtle font-label text-label-sm">${escH(x.davomiylik)}</span>` : ''}` : ''}
+        ${x.rasmlar_soni > 1 ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-sm bg-surface/90 text-primary font-label text-label-sm flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">photo_library</span>${x.rasmlar_soni}</span>` : ''}
+      </div>
+      <div class="p-6 flex flex-col gap-3 flex-1">
+        <span class="font-label text-label-sm text-primary uppercase">${newsDate(x.sana)}</span>
+        <h3 class="font-title text-title-md text-on-surface">${escH(x.sarlavha)}</h3>
+        ${body ? `<p class="font-body text-body-sm text-on-surface-muted">${escH(excerpt(body, 170))}</p>` : ''}
+        <span class="mt-auto pt-2 inline-flex items-center gap-1 text-primary font-label text-label-md">Telegramda o'qish →</span>
+      </div>
+    </a>`;
+  }
+  const yangiliklar = D.yangiliklar.slice().sort((a, b) => String(b.sana).localeCompare(String(a.sana)));
+
+  if (page === 'yangiliklar') {
+    const grid = $('#news-grid'), more = $('#news-more'), q = $('#news-search');
+    let shown = 12;
+    const draw = () => {
+      const term = (q && q.value || '').toLowerCase().trim();
+      const list = yangiliklar.filter(x => !term || (x.sarlavha + ' ' + x.matn).toLowerCase().includes(term));
+      grid.innerHTML = list.slice(0, shown).map(newsCard).join('') ||
+        '<p class="font-body text-body-md text-on-surface-muted col-span-full text-center py-10">Hech narsa topilmadi</p>';
+      if (more) more.classList.toggle('hidden', list.length <= shown);
+    };
+    if (more) more.addEventListener('click', () => { shown += 12; draw(); });
+    if (q) q.addEventListener('input', () => { shown = 12; draw(); });
+    draw();
+  }
+
+  if (page === 'home' && yangiliklar.length) {
+    const before = document.getElementById('maqolalar');
+    if (before) {
+      const sec = document.createElement('section');
+      sec.id = 'yangiliklar';
+      sec.className = 'bg-surface-alt py-20 lg:py-24 border-b border-border-subtle';
+      sec.innerHTML = `<div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-3xl">
+            <span class="font-label text-label-sm text-primary uppercase">Biznes ombudsman · Andijon viloyati</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">So'nggi yangiliklar</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Shu'baning faoliyati va tadbirkorlar uchun muhim yangiliklar — rasmiy Telegram kanaldan.</p>
+          </div>
+          <a href="yangiliklar.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-primary rounded border border-border-gold hover:bg-primary-container transition-colors shrink-0"><span class="font-label text-label-lg">Barcha yangiliklar (${yangiliklar.length}) →</span></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">${yangiliklar.slice(0, 3).map(newsCard).join('')}</div>
+      </div>`;
+      before.before(sec);
+    }
+  }
+
+  // Sahifaga mos menyu bandini faol qilish (faoliyat, yangiliklar — Stitch'da yo'q sahifalar)
+  const ACTIVE = { faoliyat: 'faoliyat.html', yangiliklar: 'yangiliklar.html' }[page];
+  if (ACTIVE) $$('header nav a').forEach(a => {
+    const on = a.getAttribute('href') === ACTIVE;
+    ['text-on-surface', 'border-b-2', 'border-primary'].forEach(c => a.classList.toggle(c, on));
+    a.classList.toggle('text-on-surface-muted', !on);
+  });
 
   /* ---- Stitch skriptlaridan keyin ishlaydi ---- */
   window.stitchAfter = function () {

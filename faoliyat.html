@@ -112,6 +112,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   html, body { overflow-x: clip; max-width: 100%; }
   img, video, iframe { max-width: 100%; }
   header .shrink-0 { min-width: 0; }
+  @media (min-width: 1280px) and (max-width: 1439px) {
+    header nav { gap: 16px !important; }
+    header > div { gap: 16px !important; }
+  }
   @media (max-width: 639px) {
     header a[href*="kontaktlar"][data-component-id="button-secondary"] { display: none; }
     header .font-headline.text-title-lg { font-size: 16px; line-height: 20px; letter-spacing: .03em; }
@@ -145,6 +149,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="index.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Bosh sahifa</a>
           <a href="index.html#men-haqimda" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Men haqimda</a>
           <a href="faoliyat.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Faoliyat</a>
+          <a href="yangiliklar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Yangiliklar</a>
           <a href="maqolalar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface border-b-2 border-primary py-1 whitespace-nowrap">Maqolalar</a>
           <a href="video.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Video</a>
           <a href="sertifikatlar.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface py-1 transition-colors duration-state-change whitespace-nowrap">Sertifikatlar</a>
@@ -226,6 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <li><a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Bosh sahifa</a></li>
               <li><a href="index.html#men-haqimda" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Men haqimda</a></li>
               <li><a href="faoliyat.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Faoliyat</a></li>
+              <li><a href="yangiliklar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Yangiliklar</a></li>
               <li><a href="sertifikatlar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Sertifikatlar</a></li>
             </ul>
           </div>
@@ -271,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script>window.PAGE="faoliyat";</script><script src="assets/js/stitch-data.js?v=20456c8e"></script>
+  <script>window.PAGE="faoliyat";</script><script src="assets/js/stitch-data.js?v=0b8ce80e"></script>
 
 
 <script>window.stitchAfter && stitchAfter();</script>
