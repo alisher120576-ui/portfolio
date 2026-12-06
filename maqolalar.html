@@ -112,6 +112,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   html, body { overflow-x: clip; max-width: 100%; }
   img, video, iframe { max-width: 100%; }
   header .shrink-0 { min-width: 0; }
+  @media (max-width: 1699px) {
+    header a[href*="kontaktlar"][data-component-id="button-secondary"] { display: none; }
+  }
   @media (min-width: 1280px) and (max-width: 1439px) {
     header nav { gap: 16px !important; }
     header > div { gap: 16px !important; }
@@ -120,6 +123,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     header a[href*="kontaktlar"][data-component-id="button-secondary"] { display: none; }
     header .font-headline.text-title-lg { font-size: 16px; line-height: 20px; letter-spacing: .03em; }
     header svg[width="36"] { width: 30px; height: 34px; }
+    header div:has(> #lang-switch) { gap: 8px !important; }
+    header > div { gap: 10px !important; padding-left: 16px !important; padding-right: 16px !important; }
   }
   @media (max-width: 380px) {
     header .font-headline.text-title-lg { font-size: 14px; }
@@ -551,4 +556,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 <script>window.stitchAfter && stitchAfter();</script>
+<script src="assets/js/i18n.js?v=20a89413"></script>
 </body></html>
