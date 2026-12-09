@@ -19,6 +19,7 @@
     videolar: load('videolar') || [],
     sertifikatlar: load('sertifikatlar') || [],
     yangiliklar: load('yangiliklar') || [],
+    qollanmalar: load('qollanmalar') || [],
   };
   const DAVR = Object.fromEntries(D.davrlar.map(d => [d.id, d]));
   const davrNomi = id => (DAVR[id] && DAVR[id].nomi) || id || '';
@@ -393,8 +394,54 @@
     }
   }
 
+  // ===== QO'LLANMALAR (bukletlar, data/qollanmalar.json) =====
+  if (page === 'qollanmalar') {
+    const grid = $('#guide-grid');
+    const list = D.qollanmalar.slice().sort(byDate);
+    grid.innerHTML = list.map((g, i) => `<article class="guide-card bg-surface-card border border-border-subtle hover:border-border-gold rounded overflow-hidden grid grid-cols-1 sm:grid-cols-[220px_1fr] transition-colors duration-state-change">
+        <button type="button" data-guide="${i}" class="guide-open relative bg-surface-alt flex items-center justify-center p-4 h-80 sm:h-full group" aria-label="Ko'rish">
+          <img src="${g.muqova}" alt="${escH(g.sarlavha)}" loading="lazy" class="max-h-72 sm:max-h-[340px] w-auto object-contain shadow-lg group-hover:scale-[1.03] transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">${escH(g.turi || '')}</span>
+        </button>
+        <div class="p-6 lg:p-8 flex flex-col gap-4">
+          <span class="font-label text-label-sm text-primary uppercase">${escH(davrNomi(g.davr))} · ${escH(yil(g.sana))}</span>
+          <h3 class="font-title text-title-lg text-on-surface">${escH(g.sarlavha)}</h3>
+          <p class="font-body text-body-md text-on-surface-muted">${escH(g.tavsif)}</p>
+          ${g.asos ? `<p class="font-body text-body-sm text-on-surface-muted border-l-2 border-border-gold pl-3"><span class="text-primary">Huquqiy asos:</span> ${escH(g.asos)}</p>` : ''}
+          <div class="flex flex-wrap gap-x-5 gap-y-1 font-label text-label-md text-on-surface-muted">
+            <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary" style="font-size:18px">edit_note</span>Tayyorlovchi: A. Abduraxmanov</span>
+            ${g.adadi ? `<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary" style="font-size:18px">print</span>Adadi: ${escH(g.adadi)}</span>` : ''}
+          </div>
+          <div class="mt-auto pt-2 flex flex-wrap gap-3">
+            <button type="button" data-guide="${i}" class="guide-open inline-flex items-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:opacity-90 transition-opacity font-label text-label-lg"><span class="material-symbols-outlined">visibility</span>Ko'rish</button>
+            ${g.pdf ? `<a href="${g.pdf}" download class="inline-flex items-center gap-2 px-5 py-3 rounded border border-border-gold text-primary hover:bg-primary-container transition-colors font-label text-label-lg"><span class="material-symbols-outlined">download</span>PDF yuklab olish</a>` : ''}
+          </div>
+        </div>
+      </article>`).join('') ||
+      '<p class="font-body text-body-md text-on-surface-muted text-center py-10">Hozircha qo\'llanmalar yo\'q</p>';
+    // Ko'rish oynasi — buklet sahifalari rasm sifatida
+    const box = document.createElement('div');
+    box.className = 'hidden fixed inset-0 z-[60] bg-surface/95 overflow-y-auto';
+    box.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-16 flex flex-col gap-6">
+        <button type="button" class="guide-close fixed top-4 right-4 w-11 h-11 rounded-full bg-surface-card border border-border-gold text-primary flex items-center justify-center" aria-label="Yopish"><span class="material-symbols-outlined">close</span></button>
+        <h3 class="guide-title font-title text-title-lg text-on-surface pr-12"></h3>
+        <div class="guide-pages flex flex-col gap-6"></div>
+      </div>`;
+    document.body.appendChild(box);
+    const close = () => { box.classList.add('hidden'); document.documentElement.style.overflow = ''; };
+    box.addEventListener('click', e => { if (e.target === box || e.target.closest('.guide-close')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    $$('.guide-open', grid).forEach(b => b.addEventListener('click', () => {
+      const g = list[+b.dataset.guide];
+      $('.guide-title', box).textContent = g.sarlavha;
+      $('.guide-pages', box).innerHTML = (g.sahifalar || []).map((s, k) =>
+        `<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${k + 1}" class="w-full h-auto rounded border border-border-subtle bg-white"></a>`).join('');
+      box.classList.remove('hidden'); box.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
+    }));
+  }
+
   // Sahifaga mos menyu bandini faol qilish (faoliyat, yangiliklar — Stitch'da yo'q sahifalar)
-  const ACTIVE = { faoliyat: 'faoliyat.html', yangiliklar: 'yangiliklar.html' }[page];
+  const ACTIVE = { faoliyat: 'faoliyat.html', yangiliklar: 'yangiliklar.html', qollanmalar: 'qollanmalar.html' }[page];
   if (ACTIVE) $$('header nav a').forEach(a => {
     const on = a.getAttribute('href') === ACTIVE;
     ['text-on-surface', 'border-b-2', 'border-primary'].forEach(c => a.classList.toggle(c, on));
