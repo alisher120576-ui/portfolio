@@ -465,11 +465,15 @@
   if (page === 'qollanmalar') {
     const grid = $('#guide-grid');
     const list = D.qollanmalar.slice().sort(byDate);
+    // Bukletlar sahifama-sahifa rasm bo'lib, ko'p betli qo'llanmalar (sahifalar bo'sh) PDF bo'lib ochiladi
+    const opener = (g, i, cls, inner, label) => (g.sahifalar || []).length || !g.pdf
+      ? `<button type="button" data-guide="${i}" class="guide-open ${cls}"${label}>${inner}</button>`
+      : `<a href="${g.pdf}" target="_blank" rel="noopener" class="${cls}"${label}>${inner}</a>`;
     grid.innerHTML = list.map((g, i) => `<article class="guide-card bg-surface-card border border-border-subtle hover:border-border-gold rounded overflow-hidden grid grid-cols-1 sm:grid-cols-[220px_1fr] transition-colors duration-state-change">
-        <button type="button" data-guide="${i}" class="guide-open relative bg-surface-alt flex items-center justify-center p-4 h-80 sm:h-full group" aria-label="Ko'rish">
+        ${opener(g, i, 'relative bg-surface-alt flex items-center justify-center p-4 h-80 sm:h-full group', `
           <img src="${g.muqova}" alt="${escH(g.sarlavha)}" loading="lazy" class="max-h-72 sm:max-h-[340px] w-auto object-contain shadow-lg group-hover:scale-[1.03] transition-transform duration-surface-enter">
           <span class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">${escH(g.turi || '')}</span>
-        </button>
+        `, ' aria-label="Ko\'rish"')}
         <div class="p-6 lg:p-8 flex flex-col gap-4">
           <span class="font-label text-label-sm text-primary uppercase">${escH(davrNomi(g.davr))} · ${escH(yil(g.sana))}</span>
           <h3 class="font-title text-title-lg text-on-surface">${escH(g.sarlavha)}</h3>
@@ -478,9 +482,10 @@
           <div class="flex flex-wrap gap-x-5 gap-y-1 font-label text-label-md text-on-surface-muted">
             <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary" style="font-size:18px">edit_note</span>Tayyorlovchi: A. Abduraxmanov</span>
             ${g.adadi ? `<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary" style="font-size:18px">print</span>Adadi: ${escH(g.adadi)}</span>` : ''}
+            ${g.hajmi ? `<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary" style="font-size:18px">menu_book</span>Hajmi: ${escH(g.hajmi)}</span>` : ''}
           </div>
           <div class="mt-auto pt-2 flex flex-wrap gap-3">
-            <button type="button" data-guide="${i}" class="guide-open inline-flex items-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:opacity-90 transition-opacity font-label text-label-lg"><span class="material-symbols-outlined">visibility</span>Ko'rish</button>
+            ${opener(g, i, 'inline-flex items-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:opacity-90 transition-opacity font-label text-label-lg', `<span class="material-symbols-outlined">visibility</span>Ko'rish`, '')}
             ${g.pdf ? `<a href="${g.pdf}" download class="inline-flex items-center gap-2 px-5 py-3 rounded border border-border-gold text-primary hover:bg-primary-container transition-colors font-label text-label-lg"><span class="material-symbols-outlined">download</span>PDF yuklab olish</a>` : ''}
           </div>
         </div>

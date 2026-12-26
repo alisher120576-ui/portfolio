@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-ombudsman-40-himoya-keys",
+    "davr": "ombudsman",
+    "sana": "2026-12-26",
+    "turi": "Amaliy qo'llanma",
+    "sarlavha": "Biznes ombudsman amaliyotida tadbirkor huquqlarini himoya qilish: 40 ta keys",
+    "tavsif": "Biznes ombudsman Telegram kanalining 2024–2026 yillardagi 4 053 ta posti asosida 40 ta umumlashgan keys: soliq, bank, kommunal, tekshiruvlar, yer va mulk, shartnoma qarzlari, davlat xizmatlari. Tadbirkorlar va shu'ba xodimlari uchun.",
+    "asos": "",
+    "adadi": "",
+    "hajmi": "33 bet",
+    "muqova": "uploads/qollanmalar/40-keys-muqova.jpg",
+    "sahifalar": [],
+    "pdf": "uploads/20261226-ombudsman-40-keys-qollanma.pdf"
+  },
+  {
+    "id": "2026-ombudsman-28-keys",
+    "davr": "ombudsman",
+    "sana": "2026-12-26",
+    "turi": "Amaliy qo'llanma",
+    "sarlavha": "Biznes ombudsman vakolatiga taalluqli da'volar bo'yicha 28 ta keys",
+    "tavsif": "Iqtisodiy sud amaliyotidan 28 ta ish tahlili: jarimalar, yer va ijara, qurilish, soliq, davlat xaridlari, elektr energiyasi va bank. Har birida holat, sud xulosasi, huquqiy asos va amaliy tavsiya.",
+    "asos": "",
+    "adadi": "",
+    "hajmi": "24 bet",
+    "muqova": "uploads/qollanmalar/28-keys-muqova.jpg",
+    "sahifalar": [],
+    "pdf": "uploads/20261226-ombudsman-kazuslar-qollanma.pdf"
+  },
+  {
+    "id": "2026-sudda-tadbirkor-huquqi-qollanma",
+    "davr": "ombudsman",
+    "sana": "2026-12-24",
+    "turi": "Amaliy qo'llanma",
+    "sarlavha": "Sudda tadbirkor huquqini himoya qilish: amaliy qo'llanma",
+    "tavsif": "Biznes-ombudsman xodimlari uchun: tadbirkor bilan birinchi uchrashuvdan sud majlisi yakunigacha. Da'vo turini tanlash, davlat xaridlari bo'yicha nizolar, suddagi nutq va 7 ta tayyor ilova.",
+    "asos": "",
+    "adadi": "",
+    "hajmi": "19 bet",
+    "muqova": "uploads/qollanmalar/sud-muqova.jpg",
+    "sahifalar": [],
+    "pdf": "uploads/20261226-sudda-tadbirkor-huquqi-qollanma.pdf"
+  },
+  {
     "id": "buklet-pf-175",
     "davr": "ombudsman",
     "sana": "2026",
@@ -9,7 +51,10 @@
     "asos": "O'zbekiston Respublikasi Prezidentining «Tadbirkorlar bilan VI ochiq muloqotida belgilangan vazifalarni amalga oshirish chora-tadbirlari to'g'risida»gi PF-175-son Farmoni",
     "adadi": "200 nusxa",
     "muqova": "uploads/qollanmalar/pf175-muqova.jpg",
-    "sahifalar": ["uploads/qollanmalar/pf175-1.jpg", "uploads/qollanmalar/pf175-2.jpg"],
+    "sahifalar": [
+      "uploads/qollanmalar/pf175-1.jpg",
+      "uploads/qollanmalar/pf175-2.jpg"
+    ],
     "pdf": "uploads/20261209-buklet-pf-175-ochiq-muloqot.pdf"
   },
   {
@@ -22,7 +67,10 @@
     "asos": "O'zbekiston Respublikasi Prezidentining 2026-yil 17-apreldagi «Tadbirkorlik faoliyatiga noqonuniy aralashuvlarni cheklash va nazorat tadbirlarining shaffofligini oshirish chora-tadbirlari to'g'risida»gi PF-63-son Farmoni",
     "adadi": "200 nusxa",
     "muqova": "uploads/qollanmalar/pf63-muqova.jpg",
-    "sahifalar": ["uploads/qollanmalar/pf63-1.jpg", "uploads/qollanmalar/pf63-2.jpg"],
+    "sahifalar": [
+      "uploads/qollanmalar/pf63-1.jpg",
+      "uploads/qollanmalar/pf63-2.jpg"
+    ],
     "pdf": "uploads/20261209-buklet-pf-63-biznes-himoya.pdf"
   }
 ]

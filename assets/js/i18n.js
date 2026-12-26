@@ -14,11 +14,9 @@
     // ---- 28 ta keys qo'llanmasi (26.12.2026) ----
     "Biznes ombudsman vakolatiga taalluqli da'volar bo'yicha 28 ta keys": ["28 кейсов по искам, относящимся к компетенции Бизнес-омбудсмана", "28 cases on claims within the Business Ombudsman's remit", "İş Ombudsmanının yetki alanındaki davalara ilişkin 28 vaka"],
     "Iqtisodiy sud amaliyotidan 28 ta ish tahlili: jarimalar, yer va ijara, qurilish, soliq, davlat xaridlari, elektr energiyasi va bank. Har birida holat, sud xulosasi, huquqiy asos va amaliy tavsiya.": ["Разбор 28 дел из практики экономических судов: штрафы, земля и аренда, строительство, налоги, госзакупки, электроэнергия и банки. По каждому — обстоятельства, вывод суда, правовое основание и практическая рекомендация.", "Analysis of 28 cases from economic court practice: fines, land and leases, construction, tax, public procurement, electricity and banking. Each covers the facts, the court's conclusion, the legal basis and a practical recommendation.", "Ekonomi mahkemeleri uygulamasından 28 davanın analizi: para cezaları, arazi ve kira, inşaat, vergi, kamu alımları, elektrik ve bankacılık. Her birinde olay, mahkemenin sonucu, hukuki dayanak ve pratik öneri yer alır."],
-    "Amaliy qo'llanma, 2026-yil dekabr": ["Практическое пособие, декабрь 2026 года", "Practical guide, December 2026", "Pratik kılavuz, Aralık 2026"],
     // ---- sud qo'llanmasi (24.12.2026) ----
     "Sudda tadbirkor huquqini himoya qilish: amaliy qo'llanma": ["Защита прав предпринимателя в суде: практическое пособие", "Protecting entrepreneurs' rights in court: a practical guide", "Mahkemede girişimci haklarının korunması: pratik kılavuz"],
     "Biznes-ombudsman xodimlari uchun: tadbirkor bilan birinchi uchrashuvdan sud majlisi yakunigacha. Da'vo turini tanlash, davlat xaridlari bo'yicha nizolar, suddagi nutq va 7 ta tayyor ilova.": ["Для сотрудников Бизнес-омбудсмана: от первой встречи с предпринимателем до завершения судебного заседания. Выбор вида иска, споры по государственным закупкам, выступление в суде и 7 готовых приложений.", "For Business Ombudsman staff: from the first meeting with an entrepreneur to the end of the court hearing. Choosing the type of claim, public procurement disputes, speaking in court and 7 ready-to-use annexes.", "İş Ombudsmanı çalışanları için: girişimciyle ilk görüşmeden duruşmanın sonuna kadar. Dava türünün seçimi, kamu alımı uyuşmazlıkları, mahkemede konuşma ve 7 hazır ek."],
-    "Amaliy qo'llanma, 2026-yil 24-dekabr": ["Практическое пособие, 24 декабря 2026 года", "Practical guide, 24 December 2026", "Pratik kılavuz, 24 Aralık 2026"],
     "Savol-javob": ["Вопросы и ответы", "Q&A", "Soru-cevap"],
     "Tekshiruvlar, jarimalar va tadbirkor huquqlari haqida qisqa javoblar. Bu umumiy ma'lumot: aniq vaziyat bo'yicha murojaat qiling.": ["Короткие ответы о проверках, штрафах и правах предпринимателя. Это общая информация: по конкретной ситуации обратитесь к нам.", "Short answers on inspections, fines and entrepreneurs' rights. This is general information: please contact us about your specific case.", "Denetimler, cezalar ve girişimci hakları hakkında kısa cevaplar. Bu genel bilgidir: somut durumunuz için bize başvurun."],
     // ---- telefon tugmalari, Shorts, aloqa formasi ----
@@ -53,6 +51,10 @@
       "Буклеты и практические пособия для предпринимателей: новое законодательство простым языком. Можно бесплатно просмотреть и скачать в формате PDF.",
       "Booklets and practical guides for entrepreneurs: new legislation in plain language. Free to view and download as PDF.",
       "Girişimciler için hazırlanan broşürler ve pratik kılavuzlar: yeni mevzuat sade bir dille. Ücretsiz görüntüleyebilir ve PDF olarak indirebilirsiniz."],
+    "Amaliy qo'llanma": ["Практическое пособие", "Practical guide", "Pratik kılavuz"],
+    "Hajmi: 33 bet": ["Объём: 33 стр.", "Length: 33 pages", "Uzunluk: 33 sayfa"],
+    "Hajmi: 24 bet": ["Объём: 24 стр.", "Length: 24 pages", "Uzunluk: 24 sayfa"],
+    "Hajmi: 19 bet": ["Объём: 19 стр.", "Length: 19 pages", "Uzunluk: 19 sayfa"],
     "Buklet": ["Буклет", "Booklet", "Broşür"],
     "Ko'rish": ["Смотреть", "View", "Görüntüle"],
     "PDF yuklab olish": ["Скачать PDF", "Download PDF", "PDF indir"],
