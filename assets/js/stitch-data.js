@@ -51,7 +51,8 @@
   }
 
   const maqolalar = D.maqolalar.slice().sort(byDate);
-  const videolar = D.videolar.slice().sort(byDate);
+  // Shaxsiy video murojaat umumiy video ro'yxatida emas, "Men haqimda" bo'limidagi portretda ochiladi
+  const videolar = D.videolar.filter(v => v.id !== 'video-murojaat').sort(byDate);
   const sertifikatlar = D.sertifikatlar.slice().sort(byDate);
 
   function articleFill(n, a) {
@@ -512,6 +513,12 @@
     if (vm) $$('a').filter(a => /Video murojaat/i.test(a.textContent)).forEach(a => a.addEventListener('click', e => {
       e.preventDefault(); play(vm.youtube || vm.fayl);
     }));
+    // "Men haqimda"dagi portret bosilsa — video murojaat
+    const portret = document.getElementById('portret-video');
+    if (portret && vm) {
+      setText(document.getElementById('portret-video-dur'), vm.davomiylik || '');
+      portret.addEventListener('click', () => play(vm.youtube || vm.fayl));
+    }
     // Sertifikat lightbox'ida rasm
     const lb = document.getElementById('cert-lightbox');
     if (lb) $$('.cert-card').forEach(c => c.addEventListener('click', () => {
