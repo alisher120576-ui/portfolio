@@ -21,6 +21,7 @@
     yangiliklar: load('yangiliklar') || [],
     qollanmalar: load('qollanmalar') || [],
   };
+  if (window.PAGE === 'home') D.savollar = load('savollar') || [];
   const DAVR = Object.fromEntries(D.davrlar.map(d => [d.id, d]));
   const davrNomi = id => (DAVR[id] && DAVR[id].nomi) || id || '';
   const OY = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
@@ -513,6 +514,26 @@
     ['text-on-surface', 'border-b-2', 'border-primary'].forEach(c => a.classList.toggle(c, on));
     a.classList.toggle('text-on-surface-muted', !on);
   });
+
+  // Savol-javob (data/savollar.json): matnlar faylning o'zida 4 tilda, i18n lug'atidan o'tmaydi
+  const faq = document.getElementById('savol-javob');
+  if (faq) {
+    let til = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'uz';
+    if (!['uz', 'ru', 'en', 'tr'].includes(til)) til = 'uz';
+    const HUJJAT = { uz: (h, b) => `${h}, ${b}-band`, ru: (h, b) => `${h.replace('PF', 'УП')}, п. ${b}`, en: (h, b) => `Decree ${h}, para. ${b}`, tr: (h, b) => `${h} sayılı Kararname, md. ${b}` }[til];
+    const n = new Date(), bugun = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    const list = D.savollar.filter(x => !x.oxirgi_kun || x.oxirgi_kun >= bugun); // muddati o'tgan savol o'zi yashirinadi
+    if (!list.length) faq.remove();
+    else $('.faq-list', faq).innerHTML = list.map(x => `
+      <details id="savol-${x.id}" class="faq no-i18n bg-surface-card border border-border-subtle rounded">
+        <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer"><h3 class="font-title text-title-md text-on-surface">${escH(x.savol[til])}</h3>
+          <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">expand_more</span></summary>
+        <div class="px-5 pb-5 flex flex-col gap-3 font-body text-body-md text-on-surface-muted">
+          ${x.javob[til].map(p => Array.isArray(p) ? `<ul class="list-disc pl-5 flex flex-col gap-1">${p.map(i => `<li>${escH(i)}</li>`).join('')}</ul>` : `<p>${escH(p)}</p>`).join('')}
+          <p class="text-body-sm">${x.asos.map(a => `<a href="${a.havola}" target="_blank" rel="noopener" class="text-primary hover:text-primary-hover underline underline-offset-4">${escH(HUJJAT(a.hujjat, a.band))}</a>`).join(' · ')}</p>
+        </div>
+      </details>`).join('');
+  }
 
   if (page === 'home') ['#faoliyat', '#yangiliklar', '#maqolalar', '#muloqot', '#seminar', '#sertifikatlar'].forEach(id => {
     const g = $(id + ' .grid'); if (g) g.classList.add('m-scroll');

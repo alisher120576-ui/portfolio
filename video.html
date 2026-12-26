@@ -176,6 +176,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   /* bosh sahifa: sertifikatlar qatori */
   @media (min-width: 640px) { .cert-row { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; } .cert-row > * { scroll-snap-align: start; } }
   @media (min-width: 1024px) { .cert-row { grid-auto-columns: calc((100% - 72px) / 4); } }
+  /* savol-javob */
+  .faq summary { list-style: none; } .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:focus-visible { outline: 2px solid #C9A35B; outline-offset: 2px; }
+  .faq summary .material-symbols-outlined { transition: transform .2s; } .faq[open] summary .material-symbols-outlined { transform: rotate(180deg); }
+  .faq[open] { border-color: #C9A35B; }
 </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -401,6 +406,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <ul class="flex flex-col gap-2.5">
               <li><a href="index.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Bosh sahifa</a></li>
               <li><a href="maqolalar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Maqolalar</a></li>
+              <li><a href="yangiliklar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Yangiliklar</a></li>
+              <li><a href="qollanmalar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Qo'llanmalar</a></li>
+              <li><a href="index.html#savol-javob" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Savol-javob</a></li>
               <li><a href="video.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Video</a></li>
               <li><a href="sertifikatlar.html" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Sertifikatlar</a></li>
             </ul>
@@ -430,7 +438,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script>window.PAGE="video";</script><script src="assets/js/stitch-data.js?v=4f4664b3"></script>
+  <script>window.PAGE="video";</script><script src="assets/js/stitch-data.js?v=b3d4dd85"></script>
 <script>
     const vTabs = document.querySelectorAll('.video-tab');
     const vCards = document.querySelectorAll('.video-card');
@@ -473,5 +481,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 <script>window.stitchAfter && stitchAfter();</script>
-<script src="assets/js/i18n.js?v=fea71aae"></script>
+<script src="assets/js/i18n.js?v=4a47fd5c"></script>
 </body></html>

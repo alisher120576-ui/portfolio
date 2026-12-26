@@ -1,0 +1,348 @@
+[
+  {
+    "id": "moratoriy",
+    "asos": [
+      {
+        "hujjat": "PF-175",
+        "band": "1, 2",
+        "havola": "https://lex.uz/uz/docs/-8442717"
+      }
+    ],
+    "savol": {
+      "uz": "Kichik biznesni hozir tekshirish mumkinmi?",
+      "ru": "Можно ли сейчас проверять малый бизнес?",
+      "en": "Can small businesses be inspected right now?",
+      "tr": "Küçük işletmeler şu anda denetlenebilir mi?"
+    },
+    "javob": {
+      "uz": [
+        "Umumiy qoida bo'yicha yo'q, 3 yillik moratoriy amalda. Istisnolar:",
+        [
+          "jinoyat ishi;",
+          "inson sog'lig'iga ta'sirni o'rganish;",
+          "mehnat qonunchiligi;",
+          "fuqarolar va tadbirkorlarning murojaatlari;",
+          "QQSni qaytarish;",
+          "korxonani tugatish."
+        ]
+      ],
+      "ru": [
+        "По общему правилу нет: действует трёхлетний мораторий. Исключения:",
+        [
+          "уголовное дело;",
+          "изучение влияния на здоровье человека;",
+          "трудовое законодательство;",
+          "обращения граждан и предпринимателей;",
+          "возврат НДС;",
+          "ликвидация предприятия."
+        ]
+      ],
+      "en": [
+        "As a general rule, no: a three-year moratorium is in force. Exceptions:",
+        [
+          "criminal cases;",
+          "studying the impact on human health;",
+          "labour legislation;",
+          "complaints from citizens and entrepreneurs;",
+          "VAT refunds;",
+          "liquidation of the business."
+        ]
+      ],
+      "tr": [
+        "Genel kural olarak hayır, üç yıllık moratoryum yürürlüktedir. İstisnalar:",
+        [
+          "ceza davası;",
+          "insan sağlığına etkinin incelenmesi;",
+          "iş mevzuatı;",
+          "vatandaşların ve girişimcilerin başvuruları;",
+          "KDV iadesi;",
+          "işletmenin tasfiyesi."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "qr-kod",
+    "asos": [
+      {
+        "hujjat": "PF-63",
+        "band": "5",
+        "havola": "https://lex.uz/uz/docs/-8143771"
+      }
+    ],
+    "savol": {
+      "uz": "Tekshiruvchi keldi. Birinchi navbatda nima qilaman?",
+      "ru": "Пришёл проверяющий. Что делать в первую очередь?",
+      "en": "An inspector has arrived. What do I do first?",
+      "tr": "Denetçi geldi. İlk olarak ne yapmalıyım?"
+    },
+    "javob": {
+      "uz": [
+        "\"Biznes himoya\" QR-kodini skanerlashini so'rang. U tekshiruvni boshlashdan oldin tizimda ro'yxatga olishi shart. Ma'lumot kiritilmasa, uni hududingizga qo'ymaslikka haqlisiz."
+      ],
+      "ru": [
+        "Попросите отсканировать QR-код «Biznes himoya». Проверку он обязан зарегистрировать в системе до её начала. Если данные не внесены, вы вправе не пускать его на свою территорию."
+      ],
+      "en": [
+        "Ask them to scan the \"Biznes himoya\" QR code. The inspection must be registered in the system before it starts. If the data has not been entered, you have the right not to let them onto your premises."
+      ],
+      "tr": [
+        "\"Biznes himoya\" QR kodunu taratmasını isteyin. Denetimi başlamadan önce sisteme kaydetmek zorundadır. Bilgi girilmemişse onu iş yerinize almama hakkınız vardır."
+      ]
+    }
+  },
+  {
+    "id": "noqonuniy",
+    "asos": [
+      {
+        "hujjat": "PF-63",
+        "band": "7",
+        "havola": "https://lex.uz/uz/docs/-8143771"
+      }
+    ],
+    "savol": {
+      "uz": "Qanday tekshiruv noqonuniy hisoblanadi?",
+      "ru": "Какая проверка считается незаконной?",
+      "en": "Which inspections are unlawful?",
+      "tr": "Hangi denetim hukuka aykırı sayılır?"
+    },
+    "javob": {
+      "uz": [
+        "Xodim \"Yagona davlat nazorati\" tizimida ro'yxatdan o'tmagan, asos hujjatlarini kiritmagan yoki maxsus guvohnomasi yo'q bo'lsa. Shulardan bittasi yetarli."
+      ],
+      "ru": [
+        "Если сотрудник не зарегистрирован в системе «Единый государственный контроль», не внёс документы-основания или не имеет специального удостоверения. Достаточно одного из этих нарушений."
+      ],
+      "en": [
+        "Those where the officer is not registered in the \"Unified State Control\" system, has not uploaded the documents that justify the inspection, or has no special certificate. Any one of these is enough."
+      ],
+      "tr": [
+        "Görevli \"Birleşik Devlet Denetimi\" sistemine kayıtlı değilse, dayanak belgelerini girmemişse veya özel yetki belgesi yoksa. Bunlardan biri yeterlidir."
+      ]
+    }
+  },
+  {
+    "id": "suhbat",
+    "asos": [
+      {
+        "hujjat": "PF-63",
+        "band": "3, 5",
+        "havola": "https://lex.uz/uz/docs/-8143771"
+      }
+    ],
+    "savol": {
+      "uz": "Meni \"shunchaki suhbatga\" chaqirishdi. Bu qonuniymi?",
+      "ru": "Меня вызвали «просто поговорить». Это законно?",
+      "en": "I was called in \"just for a talk\". Is that lawful?",
+      "tr": "Beni \"sadece konuşmak için\" çağırdılar. Bu yasal mı?"
+    },
+    "javob": {
+      "uz": [
+        "Bunday chaqiruv ham \"muloqot\" sifatida oldindan tizimda qayd etilishi va asoslanishi kerak. Qayd etilmasa, muloqotga kirishmasligingiz mumkin. O'z munosabatingizni 3 kun ichida ilovaga yozishingiz mumkin.",
+        "Ochiq muloqot, sayyor qabul va tezkor-qidiruv tadbirlariga bu tartib tatbiq etilmaydi."
+      ],
+      "ru": [
+        "Такой вызов тоже считается «общением»: его нужно заранее зарегистрировать в системе и обосновать. Если он не зарегистрирован, вы можете не вступать в общение. Свой отзыв можно оставить в приложении в течение 3 дней.",
+        "На открытые диалоги, выездные приёмы и оперативно-розыскные мероприятия этот порядок не распространяется."
+      ],
+      "en": [
+        "Such a summons also counts as a \"contact\": it must be recorded in the system and justified beforehand. If it is not recorded, you may decline the contact. You can leave your own feedback in the app within 3 days.",
+        "This procedure does not apply to open dialogues, outreach receptions or operational-search activities."
+      ],
+      "tr": [
+        "Böyle bir çağrı da \"görüşme\" sayılır; önceden sisteme kaydedilmeli ve gerekçelendirilmelidir. Kaydedilmemişse görüşmeye girmeyebilirsiniz. Kendi değerlendirmenizi 3 gün içinde uygulamaya yazabilirsiniz.",
+        "Açık diyalog, yerinde kabul ve operasyonel arama faaliyetlerine bu usul uygulanmaz."
+      ]
+    }
+  },
+  {
+    "id": "asossiz-tashrif",
+    "asos": [
+      {
+        "hujjat": "PF-63",
+        "band": "3",
+        "havola": "https://lex.uz/uz/docs/-8143771"
+      }
+    ],
+    "savol": {
+      "uz": "Xodim asossiz kelaversa, unga qanday chora ko'riladi?",
+      "ru": "Что грозит сотруднику, который приходит без оснований?",
+      "en": "What happens to an officer who keeps coming without grounds?",
+      "tr": "Gerekçesiz gelmeye devam eden görevliye ne yapılır?"
+    },
+    "javob": {
+      "uz": [
+        "Bir yilda ikki va undan ortiq asossiz muloqot uchun xizmat tekshiruvi o'tkaziladi, xodim 12 oy sizni tekshirishda qatnasha olmaydi. Taqiqni buzsa, guvohnomasi 3 oygacha to'xtatiladi. Tartibni surunkali buzganlar 6 oyga \"Insofsiz tekshiruvchilar\" reyestriga kiritiladi."
+      ],
+      "ru": [
+        "За два и более необоснованных общения в течение года проводится служебная проверка, и сотрудник 12 месяцев не может участвовать в проверках у вас. При нарушении запрета его удостоверение приостанавливается на срок до 3 месяцев. Систематические нарушители на 6 месяцев вносятся в реестр недобросовестных проверяющих."
+      ],
+      "en": [
+        "Two or more unjustified contacts within a year lead to an internal investigation, and the officer cannot take part in inspections of your business for 12 months. If the ban is broken, their certificate is suspended for up to 3 months. Persistent offenders are entered in the register of unscrupulous inspectors for 6 months."
+      ],
+      "tr": [
+        "Bir yılda iki veya daha fazla gerekçesiz görüşme için idari soruşturma yapılır ve görevli 12 ay boyunca sizin denetimlerinize katılamaz. Yasağı ihlal ederse yetki belgesi 3 aya kadar askıya alınır. Sürekli ihlal edenler 6 ay süreyle \"Kötü niyetli denetçiler\" siciline alınır."
+      ]
+    }
+  },
+  {
+    "id": "takroriy",
+    "asos": [
+      {
+        "hujjat": "PF-175",
+        "band": "4",
+        "havola": "https://lex.uz/uz/docs/-8442717"
+      }
+    ],
+    "savol": {
+      "uz": "Bir yilda ikkinchi marta tekshirishlari mumkinmi?",
+      "ru": "Могут ли проверить второй раз за год?",
+      "en": "Can I be inspected twice in one year?",
+      "tr": "Bir yıl içinde ikinci kez denetlenebilir miyim?"
+    },
+    "javob": {
+      "uz": [
+        "2027-yil 1-yanvardan takroriy tekshiruv faqat Biznes-ombudsman ruxsati bilan o'tkaziladi. Kameral soliq tekshiruvi bundan mustasno."
+      ],
+      "ru": [
+        "С 1 января 2027 года повторная проверка проводится только с разрешения Бизнес-омбудсмана. Исключение — камеральная налоговая проверка."
+      ],
+      "en": [
+        "From 1 January 2027 a repeat inspection requires the permission of the Business Ombudsman. Desk tax audits are the exception."
+      ],
+      "tr": [
+        "1 Ocak 2027'den itibaren tekrar denetim yalnızca İş Ombudsmanının izniyle yapılır. Masa başı vergi denetimi bunun dışındadır."
+      ]
+    }
+  },
+  {
+    "id": "birinchi-xato",
+    "asos": [
+      {
+        "hujjat": "PF-175",
+        "band": "4",
+        "havola": "https://lex.uz/uz/docs/-8442717"
+      }
+    ],
+    "savol": {
+      "uz": "Birinchi xatoyim uchun darhol jarima solinadimi?",
+      "ru": "Сразу ли оштрафуют за первую ошибку?",
+      "en": "Will I be fined straight away for a first mistake?",
+      "tr": "İlk hatam için hemen ceza kesilir mi?"
+    },
+    "javob": {
+      "uz": [
+        "2027-yil 1-yanvardan moliyaviy jarima o'rniga avval kamchilikni tuzatishga 10 kun beriladi. Sharti: xato odamlar hayoti va sog'lig'iga yoki birovning mulkiga zarar yetkazmagan bo'lishi kerak."
+      ],
+      "ru": [
+        "С 1 января 2027 года вместо финансового штрафа сначала даётся 10 дней на устранение недостатка. Условие: ошибка не причинила вреда жизни и здоровью людей или чужому имуществу."
+      ],
+      "en": [
+        "From 1 January 2027 you first get 10 days to correct the shortcoming instead of a financial penalty. The condition is that the mistake caused no harm to people's life or health or to others' property."
+      ],
+      "tr": [
+        "1 Ocak 2027'den itibaren mali ceza yerine önce eksikliği gidermek için 10 gün verilir. Şart: hata insanların hayatına ve sağlığına veya başkasının malına zarar vermemiş olmalıdır."
+      ]
+    }
+  },
+  {
+    "id": "penya",
+    "oxirgi_kun": "2026-12-31",
+    "asos": [
+      {
+        "hujjat": "PF-175",
+        "band": "7",
+        "havola": "https://lex.uz/uz/docs/-8442717"
+      }
+    ],
+    "savol": {
+      "uz": "Soliq qarzim bor. Penyadan qutulsam bo'ladimi?",
+      "ru": "У меня налоговый долг. Можно ли избавиться от пени?",
+      "en": "I have a tax debt. Can the late-payment penalty be written off?",
+      "tr": "Vergi borcum var. Gecikme faizinden kurtulabilir miyim?"
+    },
+    "javob": {
+      "uz": [
+        "Kichik va o'rta biznes amnistiya e'lon qilingunga qadar yuzaga kelgan qarzning asosiy summasini 2026-yil 31-dekabrgacha to'liq to'lasa, penya hisobdan chiqariladi. 2027-yil 1-yanvar holatiga soliq qarzi qolmasligi shart."
+      ],
+      "ru": [
+        "Если малый или средний бизнес до 31 декабря 2026 года полностью уплатит основную сумму долга, возникшего до объявления амнистии, пеня списывается. На 1 января 2027 года налогового долга остаться не должно."
+      ],
+      "en": [
+        "If a small or medium-sized business pays the full principal of a debt that arose before the amnesty was announced by 31 December 2026, the penalty is written off. No tax debt may remain as of 1 January 2027."
+      ],
+      "tr": [
+        "Küçük ve orta ölçekli işletme, af ilan edilmeden önce doğan borcun ana tutarını 31 Aralık 2026'ya kadar tamamen öderse gecikme faizi silinir. 1 Ocak 2027 itibarıyla vergi borcu kalmamalıdır."
+      ]
+    }
+  },
+  {
+    "id": "haqlilik",
+    "asos": [
+      {
+        "hujjat": "PF-175",
+        "band": "11",
+        "havola": "https://lex.uz/uz/docs/-8442717"
+      }
+    ],
+    "savol": {
+      "uz": "Davlat organi bilan nizoda aybsizligimni o'zim isbotlaymanmi?",
+      "ru": "Должен ли я сам доказывать свою невиновность в споре с госорганом?",
+      "en": "In a dispute with a state body, do I have to prove my innocence?",
+      "tr": "Devlet kurumuyla uyuşmazlıkta suçsuzluğumu ben mi kanıtlarım?"
+    },
+    "javob": {
+      "uz": [
+        "Yo'q. Aksi isbotlanmaguncha siz haq hisoblanasiz, isbotlash majburiyati to'liq davlat organida. Bartaraf etib bo'lmaydigan noaniqliklar sizning foydangizga talqin qilinadi."
+      ],
+      "ru": [
+        "Нет. Пока не доказано обратное, вы считаетесь правым, а обязанность доказывания полностью лежит на государственном органе. Неустранимые неясности толкуются в вашу пользу."
+      ],
+      "en": [
+        "No. You are presumed to be in the right until proven otherwise, and the burden of proof lies entirely with the state body. Ambiguities that cannot be resolved are interpreted in your favour."
+      ],
+      "tr": [
+        "Hayır. Aksi kanıtlanana kadar haklı sayılırsınız; ispat yükü tamamen devlet kurumundadır. Giderilemeyen belirsizlikler sizin lehinize yorumlanır."
+      ]
+    }
+  },
+  {
+    "id": "yordam",
+    "asos": [
+      {
+        "hujjat": "PF-63",
+        "band": "3",
+        "havola": "https://lex.uz/uz/docs/-8143771"
+      },
+      {
+        "hujjat": "PF-175",
+        "band": "2",
+        "havola": "https://lex.uz/uz/docs/-8442717"
+      }
+    ],
+    "savol": {
+      "uz": "Biznes-ombudsman menga qanday yordam beradi?",
+      "ru": "Чем мне поможет Бизнес-омбудсман?",
+      "en": "How can the Business Ombudsman help me?",
+      "tr": "İş Ombudsmanı bana nasıl yardımcı olur?"
+    },
+    "javob": {
+      "uz": [
+        "Tizimdagi ma'lumotlarni doimiy kuzatadi, kerak bo'lsa huquqni muhofaza qiluvchi organlarga yuboradi. Noqonuniy tekshiruvda buzilgan huquqlaringizni tiklash choralarini ko'radi.",
+        "Murojaat uchun: 1100, Andijon shu'basi yoki \"Tadbirkorning virtual ofisi\"."
+      ],
+      "ru": [
+        "Он постоянно отслеживает данные в системе и при необходимости передаёт их правоохранительным органам. При незаконной проверке принимает меры по восстановлению ваших нарушенных прав.",
+        "Куда обращаться: 1100, Андижанский отдел или портал «Виртуальный офис предпринимателя»."
+      ],
+      "en": [
+        "The Ombudsman constantly monitors the data in the system and passes it to law enforcement when necessary. After an unlawful inspection, the Ombudsman takes steps to restore your violated rights.",
+        "Contact: 1100, the Andijan office or the \"Entrepreneur's Virtual Office\" portal."
+      ],
+      "tr": [
+        "Sistemdeki verileri sürekli izler, gerektiğinde kolluk kuvvetlerine iletir. Hukuka aykırı denetimde ihlal edilen haklarınızın iadesi için önlem alır.",
+        "Başvuru için: 1100, Andican şubesi veya \"Girişimcinin Sanal Ofisi\" portalı."
+      ]
+    }
+  }
+]

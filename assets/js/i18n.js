@@ -8,6 +8,8 @@
   const IDX = { ru: 0, en: 1, tr: 2 };
 
   const T = {
+    "Savol-javob": ["Вопросы и ответы", "Q&A", "Soru-cevap"],
+    "Tekshiruvlar, jarimalar va tadbirkor huquqlari haqida qisqa javoblar. Bu umumiy ma'lumot: aniq vaziyat bo'yicha murojaat qiling.": ["Короткие ответы о проверках, штрафах и правах предпринимателя. Это общая информация: по конкретной ситуации обратитесь к нам.", "Short answers on inspections, fines and entrepreneurs' rights. This is general information: please contact us about your specific case.", "Denetimler, cezalar ve girişimci hakları hakkında kısa cevaplar. Bu genel bilgidir: somut durumunuz için bize başvurun."],
     // ---- telefon tugmalari, Shorts, aloqa formasi ----
     "Qo'ng'iroq": ["Позвонить", "Call", "Ara"],
     "Qisqa videolar": ["Короткие видео", "Short videos", "Kısa videolar"],
