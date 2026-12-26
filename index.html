@@ -181,6 +181,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   /* bosh sahifa: sertifikatlar qatori */
   @media (min-width: 640px) { .cert-row { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; } .cert-row > * { scroll-snap-align: start; } }
   @media (min-width: 1024px) { .cert-row { grid-auto-columns: calc((100% - 72px) / 4); } }
+  /* bosh sahifa: qo'llanmalar */
+  .guide-mini-title { font-size: 18px; line-height: 23px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   /* savol-javob */
   .faq summary { list-style: none; } .faq summary::-webkit-details-marker { display: none; }
   .faq summary:focus-visible { outline: 2px solid #C9A35B; outline-offset: 2px; }
@@ -658,6 +660,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 7. VIDEO SECTION -->
+      <section id="qollanmalar" class="bg-surface py-20 lg:py-24 border-b border-border-subtle">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-2 max-w-3xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">Qo'llanmalar</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Tadbirkorlar va mutaxassislar uchun amaliy qo'llanmalar hamda bukletlar. Bepul o'qish va yuklab olish mumkin.</p>
+            </div>
+            <a href="qollanmalar.html" class="inline-flex items-center gap-1 text-primary hover:text-primary-hover transition-colors duration-state-change font-label text-label-lg whitespace-nowrap"><span>Barcha qo'llanmalar</span><span class="material-symbols-outlined">arrow_forward</span></a>
+          </div>
+          <div class="guide-row m-scroll grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 items-stretch"></div>
+        </div>
+      </section>
+
       <section id="video" class="bg-surface-alt py-20 lg:py-24 border-b border-border-subtle">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-10">
           <div class="flex flex-col gap-2">
@@ -952,7 +967,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script>window.PAGE="home";</script><script src="assets/js/stitch-data.js?v=f5fac4d3"></script>
+  <script>window.PAGE="home";</script><script src="assets/js/stitch-data.js?v=6f15914a"></script>
 <script>
     // Article category filter
     const filterButtons = document.querySelectorAll('.article-filter-btn');
@@ -1004,5 +1019,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 <script>window.stitchAfter && stitchAfter();</script>
-<script src="assets/js/i18n.js?v=e0bbc812"></script>
+<script src="assets/js/i18n.js?v=c6f52494"></script>
 </body></html>

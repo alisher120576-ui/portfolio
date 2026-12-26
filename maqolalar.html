@@ -176,6 +176,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   /* bosh sahifa: sertifikatlar qatori */
   @media (min-width: 640px) { .cert-row { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; } .cert-row > * { scroll-snap-align: start; } }
   @media (min-width: 1024px) { .cert-row { grid-auto-columns: calc((100% - 72px) / 4); } }
+  /* bosh sahifa: qo'llanmalar */
+  .guide-mini-title { font-size: 18px; line-height: 23px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   /* savol-javob */
   .faq summary { list-style: none; } .faq summary::-webkit-details-marker { display: none; }
   .faq summary:focus-visible { outline: 2px solid #C9A35B; outline-offset: 2px; }
@@ -569,7 +571,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <script>window.PAGE="maqolalar";</script><script src="assets/js/stitch-data.js?v=f5fac4d3"></script>
+  <script>window.PAGE="maqolalar";</script><script src="assets/js/stitch-data.js?v=6f15914a"></script>
 <script>
     const tabs = document.querySelectorAll('.archive-tab');
     const cards = document.querySelectorAll('.archive-card');
@@ -611,5 +613,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 <script>window.stitchAfter && stitchAfter();</script>
-<script src="assets/js/i18n.js?v=e0bbc812"></script>
+<script src="assets/js/i18n.js?v=c6f52494"></script>
 </body></html>

@@ -198,6 +198,8 @@
     "Adolat qaror topadigan maskan": ["Место, где утверждается справедливость", "Where justice prevails", "Adaletin hüküm sürdüğü yer"],
     "«Huquqshunos» jurnali, 2024, №2 (5), 20–21-betlar": ["Журнал «Huquqshunos», 2024, №2 (5), с. 20–21", "Huquqshunos journal, 2024, No. 2 (5), pp. 20–21", "Huquqshunos dergisi, 2024, No. 2 (5), s. 20–21"],
     "Sudya shaxsi, adolat tushunchasining milliy va ma'naviy ildizlari, ustoz-shogird an'anasi va odil sudlovga ishonchni oshirish haqida mulohazalar.": ["Размышления о личности судьи, национальных и духовных корнях понятия справедливости, традиции наставничества и укреплении доверия к правосудию.", "Reflections on the judge as a person, the national and spiritual roots of justice, the tradition of mentorship and building trust in the courts.", "Hâkimin kişiliği, adalet kavramının milli ve manevi kökleri, usta-çırak geleneği ve yargıya güvenin artırılması üzerine düşünceler."],
+    "Barcha qo'llanmalar": ["Все пособия", "All guides", "Tüm kılavuzlar"],
+    "Tadbirkorlar va mutaxassislar uchun amaliy qo'llanmalar hamda bukletlar. Bepul o'qish va yuklab olish mumkin.": ["Практические пособия и буклеты для предпринимателей и специалистов. Можно бесплатно читать и скачать.", "Practical guides and booklets for entrepreneurs and specialists. Free to read and download.", "Girişimciler ve uzmanlar için pratik kılavuzlar ve broşürler. Ücretsiz okuyabilir ve indirebilirsiniz."],
     "Barcha maqolalar": ["Все статьи", "All articles", "Tüm makaleler"],
 
     // ---- video ----

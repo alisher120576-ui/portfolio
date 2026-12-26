@@ -32,6 +32,7 @@
   const byDate = (a, b) => String(b.sana || b.yil || '').localeCompare(String(a.sana || a.yil || ''));
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const setText = (el, t) => { if (el) el.textContent = t; };
   const setImg = (img, src, alt) => { if (img && src) { img.src = src; if (alt) img.alt = alt; } };
 
@@ -240,6 +241,16 @@
       D.davrlar.slice(0, cards.length).forEach((d, i) => careerFill(cards[i], d));
     }
     fill($('#maqolalar .grid'), '.article-card', maqolalar, articleFill, 3);
+    const guideRow = $('#qollanmalar .guide-row');
+    if (guideRow && D.qollanmalar.length) guideRow.innerHTML = D.qollanmalar.slice().sort(byDate).slice(0, 5).map(g => `<a href="${g.pdf || 'qollanmalar.html'}"${g.pdf ? ' target="_blank" rel="noopener"' : ''} class="guide-mini group bg-surface-card border border-border-subtle hover:border-border-gold rounded overflow-hidden flex flex-col transition-colors duration-state-change">
+        <span class="bg-surface-alt flex items-center justify-center p-4 h-72"><img src="${g.muqova}" alt="${escH(g.sarlavha)}" loading="lazy" class="max-h-full max-w-full object-contain shadow-lg group-hover:scale-[1.03] transition-transform duration-surface-enter"></span>
+        <span class="p-5 flex flex-col gap-3 flex-1">
+          <span class="font-label text-label-sm text-primary uppercase">${escH(g.turi || '')}</span>
+          <span class="guide-mini-title font-title text-title-md text-on-surface">${escH(g.sarlavha)}</span>
+          <span class="mt-auto pt-2 font-label text-label-md text-primary">PDF o'qish →</span>
+        </span>
+      </a>`).join('');
+    else $('#qollanmalar')?.classList.add('hidden');
     if (videolar.length) {
       setFeatured(videolar[0], { img: 'featured-video-img', title: 'featured-video-title', desc: 'featured-video-desc', dur: 'featured-video-duration' });
       const thumbs = $('#video .lg\\:col-span-4');
@@ -401,7 +412,6 @@
 
 
   // ===== YANGILIKLAR (Telegram kanaldan, tools/telegram_sync.py) =====
-  const escH = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const newsDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${String(d.getDate()).padStart(2, '0')} ${OY[d.getMonth()]}, ${d.getFullYear()}`; };
   const excerpt = (t, n) => { const b = String(t || '').replace(/\s+/g, ' ').trim(); return b.length > n ? b.slice(0, n).replace(/\s\S*$/, '') + '…' : b; };
   function newsCard(x) {
