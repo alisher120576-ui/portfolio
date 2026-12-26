@@ -80,6 +80,7 @@
     "Biznes ombudsman": ["Бизнес-омбудсман", "Business ombudsman", "İş ombudsmanı"],
     "Bank sohasi": ["Банковская сфера", "Banking", "Bankacılık"],
     "Portfolioni ko'rish →": ["Смотреть портфолио →", "View portfolio →", "Portfolyoyu gör →"],
+    "Video murojaatni ko'rish": ["Смотреть видеообращение", "Watch the video address", "Video mesajını izle"],
     "Video murojaat": ["Видеообращение", "Video address", "Video mesajı"],
     "Qadimgi bronza Adolat ma'budasi haykali va huquqiy kutubxona": ["Бронзовая статуя Фемиды и юридическая библиотека", "Bronze statue of Lady Justice and a law library", "Bronz Adalet heykeli ve hukuk kütüphanesi"],
 
