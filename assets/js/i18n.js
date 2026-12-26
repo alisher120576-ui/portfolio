@@ -8,6 +8,20 @@
   const IDX = { ru: 0, en: 1, tr: 2 };
 
   const T = {
+    // ---- telefon tugmalari, Shorts, aloqa formasi ----
+    "Qo'ng'iroq": ["Позвонить", "Call", "Ara"],
+    "Qisqa videolar": ["Короткие видео", "Short videos", "Kısa videolar"],
+    "Yangi qonunlar va tadbirkor huquqlari — ikki daqiqada, sodda tilda.": ["Новые законы и права предпринимателя — за две минуты, простым языком.", "New laws and entrepreneurs' rights in two minutes, in plain language.", "Yeni yasalar ve girişimci hakları — iki dakikada, sade bir dille."],
+    "Barcha qisqa videolar →": ["Все короткие видео →", "All short videos →", "Tüm kısa videolar →"],
+    "Bu bo'limda hozircha video yo'q": ["В этом разделе пока нет видео", "No videos in this section yet", "Bu bölümde henüz video yok"],
+    "Savolingiz": ["Ваш вопрос", "Your question", "Sorunuz"],
+    "Vaziyatni qisqacha yozing": ["Кратко опишите ситуацию", "Briefly describe the situation", "Durumu kısaca yazın"],
+    "Telegram orqali yuborish": ["Отправить через Telegram", "Send via Telegram", "Telegram ile gönder"],
+    "Pochta orqali": ["По почте", "By email", "E-posta ile"],
+    "Tugma bosilganda yozganlaringiz tayyor xabar bo'lib ochiladi. Uni o'zingiz yuborasiz.": ["После нажатия откроется готовое сообщение с вашим текстом. Отправляете его вы сами.", "The button opens a ready message with your text. You send it yourself.", "Düğmeye basınca metniniz hazır mesaj olarak açılır. Mesajı siz gönderirsiniz."],
+    "Telegram ochildi: matn tayyor, endi «Yuborish» tugmasini bosing.": ["Telegram открыт: текст готов, нажмите «Отправить».", "Telegram is open: your text is ready, now press Send.", "Telegram açıldı: metin hazır, şimdi «Gönder» düğmesine basın."],
+    "Pochta dasturi ochildi: matn tayyor, endi xatni jo'nating.": ["Почта открыта: текст готов, отправьте письмо.", "Your mail app is open: the text is ready, now send the email.", "E-posta uygulaması açıldı: metin hazır, şimdi gönderin."],
+    "Alisher Abduraxmanov ish kabinetida": ["Алишер Абдурахманов в рабочем кабинете", "Alisher Abdurakhmanov in his office", "Alişer Abdurahmanov çalışma odasında"],
     // ---- menyu, sarlavha, umumiy ----
     "ALISHER ABDURAXMANOV": ["АЛИШЕР АБДУРАХМАНОВ", "ALISHER ABDURAKHMANOV", "ALİŞER ABDURAHMANOV"],
     "Alisher Abduraxmanov": ["Алишер Абдурахманов", "Alisher Abdurakhmanov", "Alişer Abdurahmanov"],

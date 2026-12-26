@@ -34,6 +34,34 @@
   const setText = (el, t) => { if (el) el.textContent = t; };
   const setImg = (img, src, alt) => { if (img && src) { img.src = src; if (alt) img.alt = alt; } };
 
+  const TG_LINK = 'https://t.me/+998972303464';
+  const isShort = v => v.turkum === 'shorts' || /\/shorts\//.test(v.youtube || '');
+
+  // Tik (vertikal) rasmlar kesilmasin: to'liq ko'rsatiladi, orqasida o'sha rasmning xira foni
+  document.addEventListener('load', e => {
+    const im = e.target;
+    if (!im || im.tagName !== 'IMG' || !im.closest('.news-card, .video-card, .muloqot-card') && !/^(player-img|featured-video-img)$/.test(im.id)) return;
+    const box = im.parentElement, tall = im.naturalWidth / im.naturalHeight < 1.2;
+    let bg = box.querySelector(':scope > .tall-bg');
+    if (!tall) { if (bg) bg.remove(); im.style.objectFit = ''; return; }
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    if (!bg) { bg = document.createElement('div'); bg.className = 'tall-bg'; bg.setAttribute('aria-hidden', 'true'); box.prepend(bg); }
+    bg.style.backgroundImage = `url("${im.currentSrc || im.src}")`;
+    im.style.objectFit = 'contain'; if (getComputedStyle(im).position === 'static') im.style.position = 'relative';
+  }, true);
+
+  // Telefonda doimiy tugmalar: qo'ng'iroq va Telegram
+  (function callBar() {
+    const tel = $('a[href^="tel:"]'); if (!tel) return;
+    const bar = document.createElement('div');
+    bar.id = 'call-bar';
+    bar.className = 'lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 px-4 pt-3 bg-surface border-t border-border-subtle';
+    const c = 'inline-flex items-center justify-center gap-2 h-12 rounded border border-border-gold font-label text-label-lg';
+    bar.innerHTML = `<a href="${tel.getAttribute('href')}" class="${c} text-primary bg-surface-card"><span class="material-symbols-outlined" aria-hidden="true">call</span><span>Qo'ng'iroq</span></a>
+      <a href="${TG_LINK}" target="_blank" rel="noopener" class="${c} bg-primary text-on-primary"><span class="material-symbols-outlined" aria-hidden="true">send</span><span>Telegram</span></a>`;
+    document.body.appendChild(bar); document.body.classList.add('has-call-bar');
+  })();
+
   /** Konteynerdagi shablon kartochkalarni ma'lumot bilan almashtiradi */
   function fill(container, selector, items, filler, limit) {
     if (!container || !items.length) return false;
@@ -195,6 +223,15 @@
     });
   }
 
+  // Yozuvi yo'q davrlarning filtri ko'rsatilmaydi (bosilganda bo'sh sahifa chiqmasin)
+  const TAB_DATA = { home: maqolalar, maqolalar, video: videolar }[page];
+  if (TAB_DATA && TAB_DATA.length) {
+    const has = new Set(TAB_DATA.map(x => x.davr));
+    const tabs = $$('.archive-tab, .video-tab, .article-filter-btn');
+    tabs.forEach(b => { const k = b.getAttribute('data-period') || b.getAttribute('data-filter'); if (k !== 'all' && !has.has(k)) b.classList.add('hidden'); });
+    if (has.size < 2) tabs.forEach(b => b.classList.add('hidden')); // bitta davr — filtr kerak emas
+  }
+
   if (page === 'home') {
     const career = $('#faoliyat .grid');
     if (career && D.davrlar.length) {
@@ -219,7 +256,14 @@
       setText($('h3', n), c.sarlavha); setText($('p', n), c.beruvchi);
       certThumb(n, c);
       if (c.rasm) { n.style.cursor = 'pointer'; n.addEventListener('click', () => { location.href = 'sertifikatlar.html'; }); }
-    }, 4);
+    }, 12);
+    if (certGrid) { // strelkalar qatorni suradi
+      certGrid.classList.add('cert-row');
+      [['Oldingi sertifikat', -1], ['Keyingi sertifikat', 1]].forEach(([l, k]) => {
+        const b = $(`#sertifikatlar button[aria-label="${l}"]`), card = $('article', certGrid);
+        if (b && card) b.addEventListener('click', () => certGrid.scrollBy({ left: k * (card.offsetWidth + 16), behavior: 'smooth' }));
+      });
+    }
   }
 
   if (page === 'maqolalar') {
@@ -254,6 +298,28 @@
       text: "O'quv seminarlari, hisobot brifinglari va ommaviy axborot vositalari uchun chiqishlar.", btn: 'Barcha seminar va brifinglar' },
   ];
   let anchorSec = document.getElementById('video');
+  const shorts = videolar.filter(isShort);
+  if (page === 'home' && anchorSec && shorts.length) {
+    const sec = document.createElement('section');
+    sec.id = 'shorts';
+    sec.className = 'bg-surface-alt py-20 lg:py-24 border-b border-border-subtle';
+    sec.innerHTML = `<div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-3xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">Qisqa videolar</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Yangi qonunlar va tadbirkor huquqlari — ikki daqiqada, sodda tilda.</p>
+        </div>
+        <a href="video.html?turkum=shorts" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-primary rounded border border-border-gold hover:bg-primary-container transition-colors shrink-0"><span class="font-label text-label-lg">Barcha qisqa videolar →</span></a>
+      </div>
+      <div class="shorts-row">${shorts.slice(0, 10).map(v => `
+        <button type="button" data-play="${v.youtube || v.fayl}" class="short-card group text-left rounded overflow-hidden border border-border-subtle hover:border-border-gold bg-surface-card">
+          <img src="${cover(v)}" alt="" loading="lazy">
+          <span class="short-play"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></span>
+          <span class="short-cap"><span class="font-label text-label-sm text-primary tabular-nums">${v.davomiylik || ''}</span><span class="font-title text-title-md text-on-surface">${v.sarlavha}</span></span>
+        </button>`).join('')}</div></div>`;
+    anchorSec.after(sec);
+    anchorSec = sec;
+  }
   if (page === 'home' && anchorSec) SECTIONS.forEach((S, si) => {
     const list = videolar.filter(v => v.turkum === S.turkum);
     if (!list.length) return;
@@ -318,10 +384,9 @@
           <p class="font-body text-body-sm text-primary">${d.lavozim}</p>
           <p class="font-body text-body-md text-on-surface-muted">${d.tavsif}</p>
           ${(d.yutuqlar || []).length ? `<ul class="flex flex-col gap-2">${d.yutuqlar.map(y => `<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-title-md shrink-0">check_circle</span><span class="font-body text-body-md text-on-surface">${y}</span></li>`).join('')}</ul>` : ''}
-          <div class="flex flex-wrap gap-2 pt-2 border-t border-border-subtle">
-            <a href="maqolalar.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">Maqolalar (${cnt(D.maqolalar, d.id)})</a>
-            <a href="video.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">Video (${cnt(D.videolar, d.id)})</a>
-            <a href="sertifikatlar.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">Sertifikatlar (${cnt(D.sertifikatlar, d.id)})</a>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-border-subtle empty:hidden">
+            ${[['maqolalar', 'Maqolalar', D.maqolalar], ['video', 'Video', videolar], ['sertifikatlar', 'Sertifikatlar', D.sertifikatlar]].filter(([, , l]) => cnt(l, d.id)).map(([u, t, l]) =>
+              `<a href="${u}.html?davr=${d.id}" class="px-4 py-2 rounded bg-surface text-on-surface-muted border border-border-subtle hover:border-border-gold hover:text-primary font-label text-label-md">${t} (${cnt(l, d.id)})</a>`).join('')}
           </div>
         </article>
       </li>`).join('');
@@ -449,11 +514,15 @@
     a.classList.toggle('text-on-surface-muted', !on);
   });
 
+  if (page === 'home') ['#faoliyat', '#yangiliklar', '#maqolalar', '#muloqot', '#seminar', '#sertifikatlar'].forEach(id => {
+    const g = $(id + ' .grid'); if (g) g.classList.add('m-scroll');
+  });
+
   /* ---- Stitch skriptlaridan keyin ishlaydi ---- */
   window.stitchAfter = function () {
     // ?davr=sud -> tegishli tabni bosish
     const davr = new URLSearchParams(location.search).get('davr');
-    if (davr) {
+    if (davr && !(TAB_DATA && !TAB_DATA.some(x => x.davr === davr))) {
       const tab = $(`button[data-period="${davr}"]`) || $(`button[data-filter="${davr}"]`);
       if (tab) tab.click();
       else $$('.cert-card').forEach(c => { const it = D.sertifikatlar.find(s => s.sarlavha === c.getAttribute('data-title')); if (it && it.davr !== davr) c.classList.add('hidden'); });
@@ -461,13 +530,14 @@
     // Video: play tugmasi haqiqiy videoni ochadi
     const modal = document.createElement('div');
     modal.className = 'hidden fixed inset-0 z-[60] bg-surface/95 flex items-center justify-center p-6';
-    modal.innerHTML = '<div class="w-full max-w-5xl relative"><button type="button" aria-label="Yopish" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-surface-card border border-border-gold text-primary flex items-center justify-center"><span class="material-symbols-outlined">close</span></button><div class="vbox aspect-video bg-black border border-border-gold rounded overflow-hidden"></div></div>';
+    modal.innerHTML = '<div class="vwrap w-full max-w-5xl relative"><button type="button" aria-label="Yopish" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-surface-card border border-border-gold text-primary flex items-center justify-center"><span class="material-symbols-outlined">close</span></button><div class="vbox aspect-video bg-black border border-border-gold rounded overflow-hidden"></div></div>';
     document.body.appendChild(modal);
     const close = () => { modal.classList.add('hidden'); $('.vbox', modal).innerHTML = ''; };
     modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('button')) close(); });
     const play = src => {
       if (!src) return;
       const id = ytId(src);
+      $('.vwrap', modal).classList.toggle('tall', /\/shorts\//.test(src));
       $('.vbox', modal).innerHTML = id
         ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
         : `<video class="w-full h-full" src="${src}" controls autoplay></video>`;
@@ -481,8 +551,9 @@
         : { img: 'featured-video-img', title: 'featured-video-title', desc: 'featured-video-desc', dur: 'featured-video-duration' });
     }));
     $$('button[aria-label*="ijro etish"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); play(window.__currentVideo); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     // "Ochiq muloqot" kartalari — bosilganda video oynada ochiladi
-    $$('.muloqot-card').forEach(b => b.addEventListener('click', () => play(b.getAttribute('data-play'))));
+    $$('.muloqot-card, .short-card').forEach(b => b.addEventListener('click', () => play(b.getAttribute('data-play'))));
     // Video sahifasi: davr + turkum filtrlarini birgalikda qo'llash
     const tTabs = $$('.turkum-tab');
     if (tTabs.length) {
@@ -492,11 +563,21 @@
         ['bg-primary', 'text-on-primary', 'border-border-gold'].forEach(c => t.classList.toggle(c, on));
         ['bg-surface-card', 'text-on-surface-muted', 'border-border-subtle'].forEach(c => t.classList.toggle(c, !on));
       };
+      const STEP = 9; let shown = STEP;
+      const vgrid = $('.video-card').parentElement;
+      const foot = document.createElement('div');
+      foot.className = 'flex flex-col items-center gap-4 pt-10';
+      foot.innerHTML = `<p class="hidden font-body text-body-md text-on-surface-muted">Bu bo'limda hozircha video yo'q</p>
+        <button type="button" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded border border-border-gold text-primary hover:bg-primary-container transition-colors font-label text-label-lg">Yana ko'rsatish</button>`;
+      vgrid.after(foot);
       const apply = () => {
         const selP = ($('.video-tab[aria-pressed="true"]') || {}).dataset?.period || 'all';
         tTabs.forEach(t => styleTab(t, t.dataset.turkumTab === selT));
-        $$('.video-card').forEach(c => c.classList.toggle('hidden',
-          !((selP === 'all' || c.dataset.period === selP) && (selT === 'all' || c.dataset.turkum === selT))));
+        const match = $$('.video-card').filter(c => (selP === 'all' || c.dataset.period === selP) && (selT === 'all' || c.dataset.turkum === selT));
+        $$('.video-card').forEach(c => { const i = match.indexOf(c); c.classList.toggle('hidden', i < 0 || i >= shown); });
+        vgrid.classList.toggle('shorts-grid', selT === 'shorts');
+        foot.firstElementChild.classList.toggle('hidden', match.length > 0);
+        foot.lastElementChild.classList.toggle('hidden', match.length <= shown);
         // Pleyerdagi video filtrga tushmasa — filtrdagi birinchi videoni ko'rsatamiz
         const vis = $$('.video-card').filter(c => !c.classList.contains('hidden'));
         if (vis.length && !vis.some(c => c.getAttribute('data-play') === window.__currentVideo)) {
@@ -504,8 +585,14 @@
           if (v) setFeatured(v, { img: 'player-img', title: 'player-title', desc: 'player-desc', dur: 'player-duration', cat: 'player-cat' });
         }
       };
-      tTabs.forEach(t => t.addEventListener('click', () => { selT = t.dataset.turkumTab; apply(); }));
-      $$('.video-tab').forEach(t => t.addEventListener('click', () => setTimeout(apply, 0)));
+      foot.lastElementChild.addEventListener('click', () => { shown += STEP; apply(); });
+      tTabs.forEach(t => t.addEventListener('click', () => { selT = t.dataset.turkumTab; shown = STEP; apply(); }));
+      $$('.video-tab').forEach(t => t.addEventListener('click', () => { shown = STEP; setTimeout(apply, 0); }));
+      // Shorts rejimida karta bosilsa — video darhol ochiladi
+      vgrid.addEventListener('click', e => {
+        const c = e.target.closest('.video-card');
+        if (c && vgrid.classList.contains('shorts-grid')) { e.stopPropagation(); play(c.getAttribute('data-play')); }
+      }, true);
       apply();
     }
     // Hero'dagi "Video murojaat" — shaxsiy video murojaatni darhol ochadi
@@ -526,12 +613,36 @@
       if (!img) { img = document.createElement('img'); img.id = 'lb-img'; img.className = 'w-full max-h-[50vh] object-contain rounded-sm border border-border-subtle'; $('#lb-title', lb).parentElement.before(img); }
       img.src = src || ''; img.classList.toggle('hidden', !src);
     }));
-    // Kontakt formasi -> email
+    // Maqolalar: ko'rinayotgan kartalar soni
+    if (page === 'maqolalar') {
+      const info = $('nav[aria-label="Sahifalash"] span');
+      const count = () => setTimeout(() => {
+        const n = $$('.archive-card').filter(c => !c.classList.contains('hidden')).length;
+        if (info) info.textContent = n ? `Jami ${n} ta maqola` : 'Hech narsa topilmadi';
+      }, 0);
+      $$('.archive-tab').forEach(t => t.addEventListener('click', count));
+      const q = document.getElementById('article-search'); if (q) q.addEventListener('input', count);
+    }
+    // Kontakt formasi: tayyor matn Telegram'da (yoki pochtada) ochiladi, odam o'zi yuboradi.
+    // Sayt hech narsani o'zi jo'natmaydi — shuning uchun "qabul qilindi" deb yozilmaydi.
     const form = document.getElementById('contact-form');
-    if (form) form.addEventListener('submit', () => {
-      const v = $$('input', form).map(i => i.value);
-      const email = ($('a[href^="mailto:"]') || {}).href || '';
-      if (email) window.open(`${email}?subject=${encodeURIComponent('Saytdan murojaat: ' + (v[2] || ''))}&body=${encodeURIComponent(`Ism: ${v[0]}\nTelefon: ${v[1]}\nMavzu: ${v[2]}`)}`);
-    }, true); // capture: Stitch formani tozalashidan oldin o'qiymiz
+    if (form) {
+      const status = document.getElementById('form-status');
+      const val = id => (document.getElementById(id).value || '').trim();
+      const text = () => `Saytdan murojaat\nIsm: ${val('f-ism')}\nTelefon: ${val('f-tel')}\nMavzu: ${val('f-mavzu')}\n\n${val('f-matn')}`;
+      const say = t => { if (status) { status.textContent = t; status.classList.remove('hidden'); } };
+      form.addEventListener('submit', e => {
+        e.preventDefault(); e.stopImmediatePropagation(); // Stitch'ning "qabul qilindi" yozuvi ishlamasin
+        window.open(`${TG_LINK}?text=${encodeURIComponent(text())}`, '_blank', 'noopener');
+        say("Telegram ochildi: matn tayyor, endi «Yuborish» tugmasini bosing.");
+      }, true);
+      const mail = document.getElementById('f-email');
+      if (mail) mail.addEventListener('click', () => {
+        if (!form.reportValidity()) return;
+        const email = ($('a[href^="mailto:"]') || {}).href || '';
+        location.href = `${email}?subject=${encodeURIComponent('Saytdan murojaat: ' + val('f-mavzu'))}&body=${encodeURIComponent(text())}`;
+        say("Pochta dasturi ochildi: matn tayyor, endi xatni jo'nating.");
+      });
+    }
   };
 })();
